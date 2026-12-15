@@ -202,23 +202,79 @@ svg { flex-shrink: 0; }
 .video-error { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #070913dd; color: white; font-size: 14px; }
 .video-error button { display: flex; gap: 16px; align-items: center; border-bottom: 1px solid; padding: 8px; }
 
-/* A real game moment, with its trailer loaded only on request. */
-.game-section { display: grid; grid-template-columns: 1.25fr .85fr; gap: clamp(35px, 6vw, 100px); align-items: center; padding-block: 85px 95px; border-top: 1px solid var(--line); }
-.game-copy { grid-column: 2; grid-row: 1; }
-.game-copy h2 { font-size: clamp(40px, 4.7vw, 74px); line-height: 1.02; letter-spacing: -.05em; font-weight: 450; margin-top: 25px; max-width: 450px; }
-.game-copy > p:not(.eyebrow) { max-width: 390px; margin-top: 24px; font-size: 15px; line-height: 1.7; color: var(--muted); }
-.game-copy .text-link { margin-top: 24px; }
-.game-visual { grid-column: 1; grid-row: 1; min-width: 0; }
-.game-media { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; background: #231c15; text-align: left; color: white; }
-.game-media picture, .game-media img { width: 100%; height: 100%; }
-.game-media img { object-fit: cover; transition: transform .8s var(--ease); }
-.game-media:hover img { transform: scale(1.035); }
-.game-play { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 15px; padding: 40px 22px 20px; background: linear-gradient(0deg, #070913d9, transparent); font-size: 15px; }
-.game-play-icon { display: grid; place-items: center; width: 46px; height: 46px; flex-shrink: 0; border: 1px solid #ffffffa6; border-radius: 50%; background: #07091350; transition: background .25s, border-color .25s; }
-.game-play-icon svg { width: 16px; height: 16px; margin-left: 2px; }
-.game-media:hover .game-play-icon { background: var(--blue); border-color: var(--blue); }
-.game-duration { display: block; margin-top: 5px; font: 8px/1.5 var(--mono); text-transform: uppercase; color: #d5dbea; }
-.game-play > svg { width: 23px; height: 23px; margin-left: auto; }
+/* The game showcase borrows its palette from the trailer artwork. */
+.game-section {
+  --game-accent: #f3c58e;
+  --game-text: #fbf1e7;
+  --game-muted: #d1bfb0;
+  padding-block: clamp(42px, 4.5vw, 80px) clamp(38px, 5vw, 76px);
+  background: radial-gradient(ellipse at 85% 18%, #38231c 0%, #201510 55%, #15100e 100%);
+  color: var(--game-text);
+}
+.game-inner { max-width: 1240px; margin-inline: auto; }
+.game-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: clamp(26px, 4vw, 64px);
+  align-items: end;
+  padding-bottom: clamp(22px, 3vw, 44px);
+}
+.game-intro .eyebrow { color: var(--game-accent); }
+.game-intro .eyebrow > span { background: var(--game-accent); }
+.game-intro h2 {
+  margin-top: 16px;
+  font-size: clamp(46px, 6.25vw, 92px);
+  font-weight: 520;
+  line-height: .99;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.game-description { max-width: 36ch; }
+.game-description p { color: var(--game-muted); font-size: clamp(15px, 1.35vw, 19px); line-height: 1.55; }
+.game-store, .game-trailer-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0; }
+.game-store { margin-top: 5px; color: var(--game-accent); font-size: 15px; font-weight: 600; }
+.game-store svg, .game-trailer-link svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+.game-store:hover svg, .game-trailer-link[href]:hover svg { transform: translate(2px, -2px); }
+.game-store:hover, .game-trailer-link:hover { text-decoration: underline; text-underline-offset: .25em; }
+.game-screen { position: relative; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; background: #0d0a09; }
+.game-screen iframe, .game-preview { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.game-preview { overflow: hidden; padding: 0; }
+.game-preview img { width: 100%; height: 100%; object-fit: contain; transition: transform .7s var(--ease); }
+.game-preview:hover img { transform: scale(1.025); }
+.game-screen:focus-visible, .game-section :is(a, button):focus-visible { outline-color: var(--game-accent); }
+.game-play {
+  position: absolute;
+  top: 46%;
+  left: 53%;
+  translate: -50% -50%;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid #f3c58e7a;
+  border-radius: 99px;
+  background: #17100ded;
+  color: var(--game-text);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: background .25s, color .25s, border-color .25s;
+}
+.game-play svg { width: 16px; height: 16px; }
+.game-preview:is(:hover, :focus-visible) .game-play { background: var(--game-accent); color: #201510; border-color: var(--game-accent); }
+.game-trailer-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  margin-top: 8px;
+  border-bottom: 1px solid #f3c58e38;
+  color: var(--game-muted);
+  font: 400 clamp(10px, 1vw, 12px)/1.4 var(--mono);
+}
+.game-trailer-link { color: var(--game-text); }
 
 /* Crisp product screens, one focal point. */
 .products-section { padding-block: 90px; border-top: 1px solid var(--line); display: grid; grid-template-columns: .72fr 1fr; gap: clamp(45px, 9vw, 150px); align-items: center; }
@@ -320,8 +376,6 @@ dialog::backdrop { background: #050712d9; backdrop-filter: blur(5px); }
 .film-dialog-header, .film-dialog-caption { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 15px 25px; }
 .film-dialog-header h2 { font-size: 24px; font-weight: 450; letter-spacing: -.03em; }
 .film-dialog video { width: 100%; max-height: calc(100dvh - 200px); background: black; }
-.film-embed { aspect-ratio: 16 / 9; max-height: calc(100dvh - 200px); margin-inline: auto; }
-.film-embed iframe { display: block; width: 100%; height: 100%; border: 0; background: black; }
 .film-dialog-caption { font: 9px/1.5 var(--mono); color: #bdc6df; }
 .film-dialog-caption a { display: flex; align-items: center; gap: 15px; }
 .film-dialog-caption svg { width: 16px; height: 16px; }
@@ -465,14 +519,11 @@ dialog::backdrop { background: #050712d9; backdrop-filter: blur(5px); }
   .film-control { width: 44px; height: 44px; }
   .film-title-row h3 { font-size: 37px; }
   .film-project > p { margin-top: 12px; font-size: 14px; max-width: 350px; }
-  .game-section { grid-template-columns: 1fr; gap: 30px; padding-block: 60px 65px; }
-  .game-copy, .game-visual { grid-column: auto; grid-row: auto; }
-  .game-copy h2 { font-size: clamp(40px, 10vw, 60px); margin-top: 22px; max-width: 390px; }
-  .game-copy > p:not(.eyebrow) { font-size: 14px; margin-top: 20px; }
-  .game-copy .text-link { margin-top: 20px; }
-  .game-play { gap: 12px; padding: 35px 14px 14px; font-size: 13px; }
-  .game-play-icon { width: 44px; height: 44px; }
-  .game-visual .film-project-meta { font-size: 7px; margin-top: 15px; }
+  .game-intro { grid-template-columns: 1fr; gap: 16px; }
+  .game-intro h2 { font-size: clamp(44px, 10.5vw, 70px); text-wrap: initial; }
+  .game-play { top: auto; bottom: 12px; left: 50%; translate: -50% 0; }
+  .game-trailer-caption { gap: 8px; }
+  .game-trailer-caption a { white-space: nowrap; }
   .products-section { padding-block: 63px; grid-template-columns: 1fr; gap: 30px; }
   .products-copy h2 { font-size: 60px; margin-top: 20px; }
   .products-copy > p:not(.eyebrow) { font-size: 14px; margin-top: 20px; }

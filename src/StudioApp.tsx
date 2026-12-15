@@ -140,15 +140,12 @@ function SystemSection() {
   </section>;
 }
 
-type FilmDetails = { name: string; body: string; poster: string; category: string; link?: string };
-type LocalFilm = FilmDetails & { src: string; youtubeId?: never };
-type YouTubeFilm = FilmDetails & { youtubeId: string; src?: never };
-type Film = LocalFilm | YouTubeFilm;
-const films: LocalFilm[] = [
+type Film = { name: string; body: string; src: string; poster: string; category: string; link?: string };
+const films: Film[] = [
   { name: "Hover the Edge", body: "A body-steered VR hoverboard game. Race a collapsing island, recover the artifact, and find your way out.", src: hoverVideo, poster: hoverPoster, category: "Unreal Engine / VR game", link: "https://www.youtube.com/watch?v=yD0MdJfYck0" },
   { name: "FlyboxVR", body: "A real wind tunnel. A virtual world. Your posture and balance become the controls of an entirely different kind of flight.", src: flyboxVideo, poster: flyboxPoster, category: "Location-based VR / Physical integration" },
 ];
-function AutoVideo({ film, onExpand, suspended }: { film: LocalFilm; onExpand: () => void; suspended: boolean }) {
+function AutoVideo({ film, onExpand, suspended }: { film: Film; onExpand: () => void; suspended: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const visible = useRef(false);
   const manuallyPaused = useRef(false);
@@ -172,21 +169,64 @@ function Experiences({ onFilm, filmOpen }: { onFilm: (film: Film) => void; filmO
   return <section className="experiences-section section-pad" aria-labelledby="experiences-title"><div className="section-intro"><Reveal><Label>More than a screen</Label><h2 id="experiences-title">Some things have<br />to be <em>felt.</em></h2></Reveal><Reveal className="intro-note"><p>From the edge of an island<br />to the middle of a wind tunnel.<br />Play, with the whole body.</p></Reveal></div><div className="film-grid">{films.map((film, index) => <Reveal className={`film-project film-project-${index}`} key={film.name} delay={index * 0.08}><AutoVideo film={film} suspended={filmOpen} onExpand={() => onFilm(film)} /><div className="film-project-meta"><span>{film.category}</span><span>0{index + 4}</span></div><div className="film-title-row"><h3>{film.name}</h3><button className="project-arrow" type="button" onClick={() => onFilm(film)} aria-label={`Watch ${film.name}`}><ArrowUpRight /></button></div><p>{film.body}</p></Reveal>)}</div></section>;
 }
 
-const catFilm: YouTubeFilm = {
-  name: "A Cat Among Thieves",
-  category: "Game / Stealth & exploration",
-  body: "A feline adventure through a guarded museum. Explore a world of exhibits, security beams and close encounters, all from a cat’s point of view.",
-  poster: "/assets/projects/a-cat-among-thieves.webp",
-  youtubeId: "NN9-i7ai9xY",
-  link: "https://www.youtube.com/watch?v=NN9-i7ai9xY",
-};
-function GameProject({ onFilm }: { onFilm: (film: Film) => void }) {
+const catTrailerId = "SBJc8ye6Zk4";
+const catTrailerUrl = `https://www.youtube.com/watch?v=${catTrailerId}`;
+const catQuestUrl = "https://www.meta.com/experiences/a-cat-among-thieves/1285750727964569/";
+
+function GameProject() {
+  const [trailer, setTrailer] = useState<"idle" | "playing" | "stopped">("idle");
+  const section = useRef<HTMLElement>(null);
+  const player = useRef<HTMLDivElement>(null);
+  const playButton = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
-    if (window.location.hash === "#a-cat-among-thieves") document.getElementById("a-cat-among-thieves")?.scrollIntoView({ behavior: "instant" });
+    if (window.location.hash === "#a-cat-among-thieves") section.current?.scrollIntoView({ behavior: "instant" });
   }, []);
-  return <section className="game-section section-pad" id="a-cat-among-thieves" aria-labelledby="cat-game-title">
-    <Reveal className="game-copy"><Label>06 — Games & interactive worlds</Label><h2 id="cat-game-title">A Cat Among Thieves</h2><p>{catFilm.body}</p><a className="text-link" href={catFilm.link} target="_blank" rel="noreferrer">Watch on YouTube <ArrowUpRight aria-hidden="true" /></a></Reveal>
-    <Reveal className="game-visual"><button className="game-media" type="button" onClick={() => onFilm(catFilm)} aria-label="Watch A Cat Among Thieves trailer"><Picture src={catFilm.poster} alt="A cat leaping beside a stone display plinth in the A Cat Among Thieves trailer" /><span className="project-image-note">Actual project footage</span><span className="game-play"><span className="game-play-icon"><Play weight="fill" aria-hidden="true" /></span><span>Watch trailer<span className="game-duration">1 min 24 sec</span></span><ArrowUpRight aria-hidden="true" /></span></button><div className="film-project-meta"><span>{catFilm.category}</span><span>Project trailer</span></div></Reveal>
+
+  useEffect(() => {
+    if (trailer === "playing") player.current?.focus({ preventScroll: true });
+    if (trailer === "stopped") playButton.current?.focus({ preventScroll: true });
+  }, [trailer]);
+
+  return <section ref={section} className="game-section section-pad" id="a-cat-among-thieves" aria-labelledby="cat-game-title">
+    <div className="game-inner">
+      <Reveal className="game-intro">
+        <div>
+          <Label light>Meta Quest / Hand-tracking adventure</Label>
+          <h2 id="cat-game-title">A Cat Among Thieves</h2>
+        </div>
+        <div className="game-description">
+          <p>Break into a gallery after hours with Miso, a Siamese cat who takes his cues from your hands. Slip past the scanners and send him where only a cat can go.</p>
+          <a className="game-store" href={catQuestUrl} target="_blank" rel="noreferrer">View on Meta Quest <ArrowUpRight aria-hidden="true" /></a>
+        </div>
+      </Reveal>
+      <Reveal delay={0.1}>
+        <figure className="game-trailer">
+          <div className="game-screen" ref={player} role="group" aria-label="Official trailer player" tabIndex={-1}>
+            {trailer === "playing" ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${catTrailerId}?autoplay=1&playsinline=1&rel=0`}
+                title="A Cat Among Thieves official trailer"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            ) : (
+              <button ref={playButton} className="game-preview" type="button" onClick={() => setTrailer("playing")} aria-label="Play the A Cat Among Thieves official trailer">
+                <img src="/assets/projects/a-cat-among-thieves.webp" alt="Miso sits on a robot vacuum in a red-walled gallery" width={1280} height={720} loading="lazy" decoding="async" />
+                <span className="game-play"><Play weight="fill" aria-hidden="true" /> Play trailer</span>
+              </button>
+            )}
+          </div>
+          <figcaption className="game-trailer-caption">
+            {trailer === "playing" ? (
+              <button className="game-trailer-link" type="button" onClick={() => setTrailer("stopped")}><X aria-hidden="true" /> Close player</button>
+            ) : <span>Official trailer · 1:47</span>}
+            <a className="game-trailer-link" href={catTrailerUrl} target="_blank" rel="noreferrer">Watch on YouTube <ArrowUpRight aria-hidden="true" /></a>
+          </figcaption>
+        </figure>
+      </Reveal>
+    </div>
   </section>;
 }
 
@@ -225,9 +265,9 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
 }
 function FilmDialog({ film, onClose }: { film: Film | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null); useEffect(() => { if (film && !ref.current?.open) ref.current?.showModal(); }, [film]);
-  return <dialog ref={ref} className="film-dialog" onClose={onClose} onClick={(event) => { if (event.target === event.currentTarget) ref.current?.close(); }} aria-labelledby="film-dialog-title">{film && <div className="film-dialog-content"><div className="film-dialog-header"><h2 id="film-dialog-title">{film.name}</h2><button className="icon-button" type="button" onClick={() => ref.current?.close()} aria-label="Close film" autoFocus><X /></button></div><div className={film.youtubeId ? "film-embed" : undefined}>{film.youtubeId ? <iframe key={film.youtubeId} src={`https://www.youtube-nocookie.com/embed/${film.youtubeId}?autoplay=1&rel=0`} title={`${film.name} trailer`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /> : <video key={film.src} src={film.src} controls autoPlay playsInline poster={film.poster} aria-label={`${film.name} film`} />}</div><div className="film-dialog-caption"><span>{film.youtubeId ? "Project trailer" : "Actual project footage"}</span>{film.link && <a href={film.link} target="_blank" rel="noreferrer">Watch on YouTube <ArrowUpRight /></a>}</div></div>}</dialog>;
+  return <dialog ref={ref} className="film-dialog" onClose={onClose} onClick={(event) => { if (event.target === event.currentTarget) ref.current?.close(); }} aria-labelledby="film-dialog-title">{film && <div className="film-dialog-content"><div className="film-dialog-header"><h2 id="film-dialog-title">{film.name}</h2><button className="icon-button" type="button" onClick={() => ref.current?.close()} aria-label="Close film" autoFocus><X /></button></div><video key={film.src} src={film.src} controls autoPlay playsInline poster={film.poster} aria-label={`${film.name} film`} /><div className="film-dialog-caption"><span>Actual project footage</span>{film.link && <a href={film.link} target="_blank" rel="noreferrer">Watch on YouTube <ArrowUpRight /></a>}</div></div>}</dialog>;
 }
 export default function StudioApp() {
   const [project, setProject] = useState<Project | null>(null); const [film, setFilm] = useState<Film | null>(null);
-  return <><Header /><main id="main"><Hero /><TemplateShowcase /><Work onSelect={setProject} /><SystemSection /><Experiences onFilm={setFilm} filmOpen={Boolean(film)} /><GameProject onFilm={setFilm} /><Products /><Studio /></main><Contact /><ProjectDialog project={project} onClose={() => setProject(null)} /><FilmDialog film={film} onClose={() => setFilm(null)} /></>;
+  return <><Header /><main id="main"><Hero /><TemplateShowcase /><Work onSelect={setProject} /><SystemSection /><Experiences onFilm={setFilm} filmOpen={Boolean(film)} /><GameProject /><Products /><Studio /></main><Contact /><ProjectDialog project={project} onClose={() => setProject(null)} /><FilmDialog film={film} onClose={() => setFilm(null)} /></>;
 }
