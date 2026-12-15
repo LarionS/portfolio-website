@@ -87,7 +87,10 @@ export function mountAnalytics() {
     }
     panel.hidden = true; manage.setAttribute('aria-expanded', 'false'); manage.focus();
   });
-  document.body.append(panel, manage);
+  const consent = document.querySelector("[data-consent]") ?? document.body;
+  const choices = document.querySelector("[data-privacy]") ?? document.body;
+  consent.append(panel);
+  choices.append(manage);
   const send = (event: string, data: Record<string, string>) => { if (active && choice === 'granted') win.gtag?.('event', event, { ...data, page_path: location.pathname, transport_type: 'beacon' }); };
   document.addEventListener('click', event => {
     if (!(event.target instanceof Element)) return;

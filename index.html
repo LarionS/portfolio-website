@@ -3,15 +3,15 @@
   <head>
     <meta name="google-site-verification" content="mZGU4tjFIBj_MDrZjcSobXdj6_hqZWQyWDAKKHl-ZVg" />
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#070913" />
     <meta name="color-scheme" content="dark" />
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
 
-    <title>Playframe — Unreal Engine &amp; VR Systems</title>
+    <title>Playframe — Unreal Engine &amp; VR Studio</title>
     <meta
       name="description"
-      content="Playframe builds Unreal Engine VR systems and editable vehicle templates. Explore boat, helicopter, car, jet ski and motorcycle packs, demos and custom development."
+      content="Playframe builds Unreal Engine VR systems and editable vehicle templates. Explore VR games, shared training simulations, seven vehicle templates and custom development."
     />
     <meta name="author" content="Playframe" />
     <meta
@@ -22,10 +22,10 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://playframe.qd.je/" />
-    <meta property="og:title" content="Playframe — Unreal Engine &amp; VR Systems" />
+    <meta property="og:title" content="Playframe — Unreal Engine &amp; VR Studio" />
     <meta
       property="og:description"
-      content="Immersive training engineered for reality: multiplayer Unreal Engine and VR systems connected to instructor control and physical hardware."
+      content="From real wind tunnels to VR games and multiplayer training, Playframe connects physical movement to virtual worlds."
     />
     <meta property="og:image" content="https://playframe.qd.je/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -33,15 +33,15 @@
     <meta property="og:image:alt" content="Playframe — Unreal Engine, VR and interactive systems" />
     <meta property="og:site_name" content="Playframe" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Playframe — Unreal Engine &amp; VR Systems" />
+    <meta name="twitter:title" content="Playframe — Unreal Engine &amp; VR Studio" />
     <meta
       name="twitter:description"
-      content="Immersive training engineered for reality: multiplayer Unreal Engine and VR systems connected to instructor control and physical hardware."
+      content="From real wind tunnels to VR games and multiplayer training, Playframe connects physical movement to virtual worlds."
     />
     <meta name="twitter:image" content="https://playframe.qd.je/og-image.jpg" />
     <meta name="twitter:image:alt" content="Playframe — Unreal Engine, VR and interactive systems" />
 
-    <link rel="icon" type="image/png" href="/playframe-favicon.png" />
+    <link rel="icon" href="/mark.svg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -61,7 +61,218 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
+  <symbol id="brand" viewBox="0 0 100 110"><path fill="currentColor" stroke="none" d="M43 5a5 5 0 0 1 6-4l40 14a10 10 0 0 1 7 10v58a6 6 0 0 1-8 6L62 79l18-12V31L43 18V5ZM57 105a5 5 0 0 1-6 4L11 95a10 10 0 0 1-7-10V27a6 6 0 0 1 8-6l26 10-18 12v36l37 13v13Z"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v20m-9-9 9 9 9-9"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3.1a1.6 1.6 0 0 1 2.45-1.35L21 10.62a1.65 1.65 0 0 1 0 2.76L7.45 22.25A1.6 1.6 0 0 1 5 20.9Z"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+  <symbol id="drag" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+  <symbol id="paw" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><ellipse cx="4" cy="10" rx="2.3" ry="3.2" transform="rotate(-27 4 10)"/><ellipse cx="20" cy="10" rx="2.3" ry="3.2" transform="rotate(27 20 10)"/><ellipse cx="9" cy="5" rx="2.2" ry="3.3"/><ellipse cx="15" cy="5" rx="2.2" ry="3.3"/><path d="M12 10c-3.8 0-8.5 6-7 9.5s4.3 1.4 7 1.4 5.5 2.1 7-1.4-3.2-9.5-7-9.5Z"/></g></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M2 12h20M13 3l9 9-9 9"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="3"/></symbol>
+  <symbol id="signal" viewBox="0 0 24 24"><path d="M5 5a10 10 0 0 0 0 14m14 0a10 10 0 0 0 0-14m-11 3a6 6 0 0 0 0 8m8 0a6 6 0 0 0 0-8"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="cycle" viewBox="0 0 24 24"><path d="M2 17 8 17 16 7 22 7M18 3 22 7 18 11M2 7H8L10 9.5M14 14.5 16 17 22 17M18 13 22 17 18 21"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v7h7M4.5 10A8 8 0 1 1 6 17"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to content</a>
+<header class="header" id="top">
+  <div class="wrap topbar">
+    <a href="#top" class="logo" aria-label="Playframe home"><svg><use href="#brand"/></svg><span>playframe<span>.</span></span></a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#about">Studio</a><a href="/templates/">VR templates <svg><use href="#arr"/></svg></a></nav>
+    <div class="top-tools"><button class="sound" aria-label="Enable sound" aria-pressed="false" title="Sound off"><i></i><i></i><i></i><i></i><i></i></button><a class="talk button" href="#contact">Let’s talk <svg><use href="#arr"/></svg></a></div>
+    <button class="mobile" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+  <nav id="mobile-nav" aria-label="Mobile" hidden>
+    <a href="#work">Work<svg><use href="#down"/></svg></a><a href="#about">Studio<svg><use href="#down"/></svg></a>
+    <a href="/templates/">VR templates<svg><use href="#arr"/></svg></a><a href="#contact">Contact<svg><use href="#down"/></svg></a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="headline">
+  <div class="scenery">
+    <div class="hero-shot visible"><img id="art" src="/assets/studio/flight.webp" srcset="/assets/studio/flight-1050.webp 1050w, /assets/studio/flight.webp 1840w" sizes="(max-width: 540px) 100vw, 100vw" fetchpriority="high" alt="FlyboxVR concept art showing a wind tunnel flyer soaring above the Earth"></div>
+    <div class="hero-shot real" aria-hidden="true"><img id="flight" src="/assets/journey/flybox/flybox-story-v2-poster.jpg" alt="The real wind tunnel in the FlyboxVR film"></div>
+    <div class="hero-shot real" aria-hidden="true"><img id="headset" src="/assets/studio/pov.jpg" alt="View of the Earth from inside the headset"></div>
+  </div>
+  <canvas id="stars" aria-hidden="true"></canvas><div class="wrap hero-layout">
+    <div class="lead">
+      <div class="eyeline mono"><i class="bars"></i>Unreal Engine <span class="divider">/</span> VR games &amp; training</div>
+      <h1 id="headline">Your body is<br>the <em>controller<span>.</span></em></h1>
+      <p>We’re Playframe. For FlyboxVR, we turned a real wind tunnel into a flight through space. Lean to steer.</p>
+      <div class="actions">
+        <button class="button primary" data-film="flyfilm"><svg><use href="#play"/></svg>Watch FlyboxVR <span class="duration">0:11</span></button>
+        <button class="text-action" data-project="fly">Inside the project <svg><use href="#arr"/></svg></button>
+      </div>
+    </div>
+    <div class="hero-base">
+      <a class="explore mono" href="#work" aria-label="Scroll to selected work"><span><svg><use href="#down"/></svg></span>Selected work</a>
+      <div class="angles" role="group" aria-label="Change the FlyboxVR view">
+        <button aria-pressed="true" data-view="art"><span><img alt=""></span>Key art</button>
+        <button aria-pressed="false" data-view="flight"><span><img alt=""></span>Tunnel</button>
+        <button aria-pressed="false" data-view="headset"><span><img alt=""></span>Headset</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="a-cat-among-thieves"></div>
+<section id="work" aria-label="Selected work">
+ <div class="theatre" data-current="cat" tabindex="0" aria-roledescription="Interactive project gallery">
+  <div class="theatre-top wrap">
+   <div class="eyeline mono"><svg class="badge"><use href="#brand"/></svg>Selected work <span class="idx" aria-live="polite">01 / 04</span></div>
+   <div class="stage-tools"><button class="pause-motion" aria-label="Pause motion"><svg><use href="#pause"/></svg><span>Pause motion</span></button><a href="#about" class="text-action jump-studio">Studio <svg><use href="#down"/></svg></a><a href="#contact" class="text-action stage-talk">Let’s talk <svg><use href="#arr"/></svg></a></div>
+  </div>
+  <nav class="reel wrap" aria-label="Choose a project">
+   <button class="skip-scene prev" aria-label="Previous project"><svg><use href="#right"/></svg></button>
+   <button class="skip-scene next" aria-label="Next project"><svg><use href="#right"/></svg></button>
+   <div class="reel-track">
+    <button class="cue" aria-current="true" aria-controls="world-cat" aria-label="A Cat Among Thieves"><img data-copy="galleryArt" alt=""><span>A Cat Among Thieves</span></button>
+    <button class="cue" aria-controls="world-hover" aria-label="Hover the Edge"><img data-copy="stormArt" alt=""><span>Hover the Edge</span></button>
+    <button class="cue" aria-controls="world-connected" aria-label="Connected training"><img data-copy="connected" alt=""><span>Connected training</span></button>
+    <button class="cue" aria-controls="world-clinical" aria-label="Clinical simulation"><img data-copy="clinical" alt=""><span>Clinical simulation</span></button>
+   </div>
+  </nav>
+  <div class="worlds">
+   <article class="world active" data-id="cat" id="world-cat" aria-labelledby="cat-title">
+    <div class="scene museum"><img id="galleryArt" src="/assets/studio/gallery.webp" srcset="/assets/studio/gallery-1050.webp 1050w, /assets/studio/gallery.webp 1840w" sizes="(max-width: 540px) 100vw, 100vw" decoding="async" fetchpriority="low" alt="Miso on his robot vacuum after hours at the gallery">
+     <div class="loot" data-found="0">
+      <button class="gem emerald" aria-label="Collect the emerald"><canvas aria-hidden="true"></canvas></button>
+      <button class="gem sapphire" aria-label="Collect the sapphire"><canvas aria-hidden="true"></canvas></button>
+      <button class="gem ruby" aria-label="Collect the ruby"><canvas aria-hidden="true"></canvas></button>
+      <button class="reward" hidden>Play again <svg><use href="#reset"/></svg></button>
+     </div>
+    </div>
+    <div class="wrap scene-content">
+     <div class="story">
+      <div class="mono eyeline"><i class="bars"></i>Meta Quest &nbsp; / &nbsp; Hand tracking</div>
+      <h2 id="cat-title">A Cat Among <br><em>Thieves</em></h2>
+      <p>We built hand tracking into a gallery heist. Guide Miso, your accomplice on a robot vacuum, past the scanners.</p>
+      <div class="scene-links"><button class="button" data-project="cat">Explore game <svg><use href="#arr"/></svg></button><a class="text-action" data-trailer href="https://www.youtube.com/watch?v=SBJc8ye6Zk4" target="_blank" rel="noopener"><svg><use href="#play"/></svg>Trailer</a></div>
+     </div>
+    </div>
+    <div class="demo-hint cat-hint"><span class="bag" aria-hidden="true"><i></i><i></i><i></i></span><span id="loot-message" aria-live="polite">Collect the three gems</span></div>
+   </article>
+   <article class="world" data-id="hover" id="world-hover" aria-labelledby="hover-title" inert>
+    <div class="scene tide"><div class="water-glow"></div><img id="stormArt" src="/assets/studio/storm.webp" srcset="/assets/studio/storm-1050.webp 1050w, /assets/studio/storm.webp 1840w" sizes="(max-width: 540px) 100vw, 100vw" decoding="async" fetchpriority="low" alt="Storm sweeping across an island in Hover the Edge concept art">
+      <div id="board" role="slider" aria-label="Bank the board, using left and right arrows" aria-valuemin="-45" aria-valuemax="45" aria-valuenow="0" tabindex="0">
+       <canvas aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="wrap scene-content">
+     <div class="story">
+      <div class="mono eyeline"><i class="bars"></i>Steam &nbsp; / &nbsp; Body-steered VR</div>
+      <h2 id="hover-title">Hover <br><em>the Edge</em></h2>
+      <p>We built a VR hoverboard you steer by leaning. Carve a path across a collapsing island to recover the artifact.</p>
+      <div class="scene-links"><button class="button" data-film="hoverfilm"><svg><use href="#play"/></svg>Gameplay</button><button class="text-action" data-project="hover">Inside the game <svg><use href="#arr"/></svg></button></div>
+     </div>
+    </div>
+    <div class="demo-hint board-hint"><svg><use href="#drag"/></svg><span>Drag to steer</span><output>0°</output></div>
+   </article>
+   <article class="world" data-id="connected" id="world-connected" aria-labelledby="connected-title" inert>
+    <div class="scene team">
+      <div class="stage-photo"><img id="connected" src="/assets/brand/photography/connected-training.webp" srcset="/assets/brand/photography/connected-training-960.webp 960w, /assets/brand/photography/connected-training.webp 1920w" sizes="(max-width: 800px) 100vw, 75vw" fetchpriority="low" alt="Illustration of six trainees sharing a virtual training room">
+        <svg viewBox="0 0 600 337" class="streams" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="wrap scene-content">
+     <div class="story">
+      <div class="mono eyeline"><i class="bars"></i>Multiplayer &nbsp; / &nbsp; Simulation</div>
+      <h2 id="connected-title">Connected <br><em>training</em></h2>
+      <p>We linked up to six headsets to one instructor’s tablet. A single tap changes the simulation for everyone.</p>
+      <div class="scene-links"><button class="button" id="sync"><svg><use href="#signal"/></svg>Sync headsets</button><button class="text-action" data-project="connected">View project <svg><use href="#arr"/></svg></button></div>
+     </div>
+    </div>
+    <div class="demo-hint team-hint"><span id="sync-label" role="status">Instructor view</span><span class="sim">Illustration</span></div>
+   </article>
+   <article class="world" data-id="clinical" id="world-clinical" aria-labelledby="clinical-title" inert>
+    <div class="scene care"><div class="stage-photo"><img id="clinical" src="/assets/brand/photography/clinical-training.webp" srcset="/assets/brand/photography/clinical-training-960.webp 960w, /assets/brand/photography/clinical-training.webp 1920w" sizes="(max-width: 800px) 100vw, 75vw" fetchpriority="low" alt="A clinical training session visualized in a simulation lab"></div>
+     <div class="monitor">
+      <div class="monitor-head"><span class="mono">Session replay</span><span class="mono" id="stamp">00:08</span></div>
+      <canvas class="trace" aria-hidden="true"></canvas>
+      <div class="transport"><button id="replay" aria-label="Play illustrated session"><svg><use href="#play"/></svg></button><input id="timeline" type="range" min="0" max="30" value="8" step="0.1" aria-label="Review illustrated training timeline"></div>
+      <p id="moment" aria-live="polite">Instructor changes the scenario.</p>
+     </div>
+    </div>
+    <div class="wrap scene-content">
+     <div class="story">
+      <div class="mono eyeline"><i class="bars"></i>Healthcare &nbsp; / &nbsp; Simulation</div>
+      <h2 id="clinical-title">Clinical <br><em>simulation</em></h2>
+      <p>We built session replay so clinical teams can revisit the moment a patient’s condition changed and discuss their response.</p>
+      <div class="scene-links"><button class="button" data-project="clinical">View project <svg><use href="#arr"/></svg></button><a class="text-action" href="#contact">Work with us <svg><use href="#arr"/></svg></a></div>
+     </div>
+    </div>
+    <div class="demo-hint care-hint">Drag to review <span class="sim">Illustration</span></div>
+   </article>
+  </div>
+  <canvas id="atmos" aria-hidden="true"></canvas>
+ </div>
+</section>
+<div id="expertise"></div>
+<section class="studio" id="about" aria-labelledby="about-title">
+ <div class="wrap studio-in">
+  <div class="sculpt">
+   <canvas id="identity" role="img" aria-label="A cloud of light forming the Playframe mark"></canvas>
+   <button id="sculpt-change" class="mono"><svg><use href="#cycle"/></svg>Change shape <small>01 / 04</small><span class="visually-hidden">Playframe</span></button>
+  </div>
+  <div class="intro reveal">
+   <div class="eyeline mono"><i class="bars"></i>The studio</div>
+   <h2 id="about-title">We’re Playframe<span>.</span></h2>
+   <p>Bring us the movement you want a player or trainee to make. We’ll prototype it in Unreal Engine, connect the hardware and build the tools your team needs to run it.</p>
+   <div class="offers">
+    <details><summary>Games &amp; installations<i></i></summary><p>We’ll prototype the core interaction in a headset, test it with players and build out the experience for your platform or venue.</p></details>
+    <details><summary>Multiplayer training<i></i></summary><p>We build shared scenarios, controls for instructors and replay tools that help teams review a session together.</p></details>
+    <details><summary>Hardware integration<i></i></summary><p>We connect motion trackers, wearable sensors and haptic devices to Unreal, along with the controls operators use on site.</p></details>
+   </div>
+   <a class="text-action" href="#contact">Start a project <svg><use href="#arr"/></svg></a>
+  </div>
+ </div>
+ <section id="mobile-products" class="apps" aria-label="Mobile projects">
+  <div class="wrap apps-frame">
+    <div class="apps-copy">
+      <div class="eyeline mono"><i class="bars"></i>Mobile products</div>
+      <h2>Beyond the<br><em>headset<span>.</span></em></h2>
+      <div role="tablist" aria-label="Choose an app" class="app-tabs">
+       <button id="select-app-0" role="tab" aria-selected="true" aria-controls="app-0" tabindex="0">Lighthouse</button>
+       <button id="select-app-1" role="tab" aria-selected="false" aria-controls="app-1" tabindex="-1">MoneyNest</button>
+       <button id="select-app-2" role="tab" aria-selected="false" aria-controls="app-2" tabindex="-1">BiteSync</button>
+      </div>
+    </div>
+    <div class="app-view" data-theme="0" role="tabpanel" aria-labelledby="select-app-0" id="app-0" >
+      <div class="app-note"><h3>City life</h3><p>Find the café that stays open late. Share a photo from your walk. Lighthouse brings local stories, tips and conversations into one feed.</p></div>
+      <figure class="phone"><img loading="lazy" src="/assets/journey/apps/lighthouse-feed-stories.webp" alt="Lighthouse city feed with stories and a café recommendation from Lisbon"></figure>
+    </div>
+    <div class="app-view" data-theme="1" role="tabpanel" aria-labelledby="select-app-1" id="app-1" hidden>
+      <div class="app-note"><h3>Personal finance</h3><p>See spending and balances together. The dashboard brings the numbers people check most often to the first screen.</p></div>
+      <figure class="phone"><img loading="lazy" src="/assets/journey/apps/moneynest-home.webp" alt="MoneyNest dashboard with a balance and spending overview"></figure>
+    </div>
+    <div class="app-view" data-theme="2" role="tabpanel" aria-labelledby="select-app-2" id="app-2" hidden>
+      <div class="app-note"><h3>Health and nutrition</h3><p>Review meals and activity alongside the conversation about them. The app keeps the day’s context close at hand.</p></div>
+      <figure class="phone"><img loading="lazy" src="/assets/journey/apps/bitesync-health-chat.webp" alt="A conversation about daily activity and nutrition in BiteSync"></figure>
+    </div>
+  </div>
+ </section>
+ <a id="templates" class="shop wrap" href="/templates/">
+  <span class="covers"><img src="/assets/templates/boat-campaign-small.webp" loading="lazy" alt=""><img src="/assets/templates/spaceship-campaign-small.webp" loading="lazy" alt=""><img src="/assets/templates/car-campaign-small.webp" loading="lazy" alt=""></span>
+  <span><span class="mono">For Unreal developers</span><strong>Seven VR vehicle templates</strong></span>
+  <span class="text-action">Visit the store <svg><use href="#arr"/></svg></span>
+ </a>
+</section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="outro reveal">
+      <div><div class="eyeline mono"><i class="bars"></i>Start a project</div><h2>What should<br>it <em>feel like?</em></h2></div>
+      <div class="reach"><p>Tell us what you want people to do. We’ll help you decide what to prototype first.</p>
+        <a class="button primary" href="mailto:hello@playframe.qd.je?subject=Project%20idea%20for%20Playframe&amp;body=Hi%20Playframe%2C%0A%0AI%27d%20like%20people%20to%20be%20able%20to%20">Talk to Playframe <svg><use href="#arr"/></svg></a>
+        <div class="alternates"><a href="mailto:hello@playframe.qd.je">hello@playframe.qd.je</a><button id="copy-email" type="button">Copy email</button></div>
+      </div>
+    </div>
+    <div data-consent></div>
+    <div class="last"><a href="#top" class="logo" aria-label="Playframe home"><svg><use href="#brand"/></svg><span>playframe<span>.</span></span></a><span class="site-info">© 2026 Playframe <a href="/privacy/">Privacy</a> <span data-privacy></span></span><a href="#top">Back to top <svg><use href="#down"/></svg></a></div>
+  </div>
+</footer>
+<div hidden><img id="cat" src="/assets/projects/a-cat-among-thieves.webp" alt="A Cat Among Thieves original cover"><img id="hover" src="/assets/journey/hover-the-edge/hover-story-v2-poster.jpg" alt="Hover the Edge gameplay still"></div>
+<!-- studio-viewer -->
+<script type="module" src="/src/studio/home.js"></script>
+</body>
 </html>

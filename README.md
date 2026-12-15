@@ -1,29 +1,25 @@
-# Playframe — Immersive Systems Portfolio
+# Playframe studio
 
-A guided, six-chapter portfolio journey for Playframe's Unreal Engine, VR, connected-training, physical-experience, and mobile-product work.
+Playframe’s site covers VR games, physical experiences, connected training, mobile products and seven Unreal Engine vehicle templates.
 
-## Tech
+## Run locally
 
-- React + TypeScript
-- Three.js via React Three Fiber
-- Vite
-- GitHub Pages (via GitHub Actions)
+Use Node.js 22 and npm.
 
-## Local preview
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Create a production build with `npm run build`, then run `npm test`.
+Run `npm run build:cloudflare && npm test` to check both production bundles, pre-rendered pages, media and navigation. Use `npm run preview` to inspect the built site with HTTP range support for video seeking.
 
-## VR template collection
+## Site structure
 
-The homepage showcases five VR vehicle templates. `/templates/` contains the catalogue, with an individual page for each product. These pages are pre-rendered at build time for direct visits, search indexing and link previews. Edit `src/templates.json` for content and public demo/Fab links. See [collection documentation](docs/VR_TEMPLATE_COLLECTION.md) for media sources and maintenance.
+- The studio starts at `index.html` and `src/studio/home.js`. The shared project dialog and film player live in `src/studio/viewer.html`. Vite includes them in both studio and personal pages.
+- The interactive Hover the Edge model is defined in `src/studio/deck.js`. WebGL and the software renderer share its geometry. After changing the model, run `node scripts/export-hoverboard.mjs` to update the standalone GLB.
+- The storefront and steering guide use React and TypeScript. The build pre-renders the catalog, seven product pages and guide for direct links. Edit `src/templates.json` for product content, demo links and Fab destinations. See [template collection notes](docs/VR_TEMPLATE_COLLECTION.md).
+- The personal page is unlinked and excluded from the sitemap. Its robots directive requests that search engines skip it. Anyone with the URL can view it. Only its optimized portrait is included. Keep private references, source footage, original portraits, résumés and audit exports out of the deployed bundles.
 
-## Deploy
+## Publish
 
-Push to `main` and GitHub Actions will deploy to GitHub Pages automatically.
-
-Only optimized, public-safe assets are tracked. Private reference footage, legacy pages, the portrait, résumé, and source-quality media remain local and are excluded from the repository.
+Pushing to `main` triggers GitHub Pages. The standard build writes `dist`. [Cloudflare deployment notes](docs/CLOUDFLARE_DEPLOYMENT.md) describe the second bundle in `dist-cloudflare` and media hosting.

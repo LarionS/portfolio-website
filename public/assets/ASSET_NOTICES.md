@@ -4,6 +4,7 @@
 - Hover The Edge and FlyboxVR video excerpts — project material supplied by the portfolio owner and used here with permission.
 - Lighthouse, MoneyNest, and BiteSync interface captures — portfolio-owner project material; optimized derivatives are used as in-world screen textures.
 - `og-image.jpg` — original portfolio artwork prepared for this site.
+- `models/hover-the-edge.glb` — Playframe website reconstruction based on the [Steam artwork](https://store.steampowered.com/app/1822130/Hover_The_Edge/) and supplied gameplay footage. The browser geometry in `src/studio/deck.js` also generates the standalone GLB via `node scripts/export-hoverboard.mjs`.
 - `models/hoverboard-original.glb` — original project-owned hoverboard generated
   procedurally in Blender from `scripts/blender/build_hoverboard.py`. It contains
   no external meshes, textures, logos, or third-party artwork.

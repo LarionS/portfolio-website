@@ -1,22 +1,40 @@
 import { defineConfig } from "vite";
+import { readFileSync } from "node:fs";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react(), {
-    name: "template-dev-routes",
-    configureServer(server) {
-      server.middlewares.use((req, _res, next) => {
-        const request = req as typeof req & { url?: string };
-        if (request.url?.split("?")[0].match(/^\/(?:templates|guides)(?:\/[^/.]+)?\/?$/)) request.url = "/templates.html";
-        next();
-      });
+  plugins: [
+    react(),
+    {
+      name: "playframe-shared-viewer",
+      transformIndexHtml: {
+        order: "pre",
+        handler(html) {
+          if (!html.includes("<!-- studio-viewer -->")) return html;
+          return html.replace("<!-- studio-viewer -->", () => readFileSync("src/studio/viewer.html", "utf8"));
+        },
+      },
     },
-  }],
+    {
+      name: "template-dev-routes",
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          const request = req as typeof req & { url?: string };
+          if (request.url?.split("?")[0].match(/^\/(?:templates|guides)(?:\/[^/.]+)?\/?$/))
+            request.url = "/templates.html";
+          if (request.url?.split("?")[0].match(/^\/privacy\/?$/)) request.url = "/privacy/index.html";
+          next();
+        });
+      },
+    },
+  ],
   build: {
     target: "es2022",
     assetsInlineLimit: 4096,
     sourcemap: false,
     copyPublicDir: !isSsrBuild,
-    rollupOptions: isSsrBuild ? undefined : { input: { main: "index.html", templates: "templates.html" } },
+    rollupOptions: isSsrBuild
+      ? undefined
+      : { input: { main: "index.html", personal: "portfolio/index.html", templates: "templates.html" } },
   },
 }));

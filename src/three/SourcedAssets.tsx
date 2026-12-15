@@ -7,7 +7,7 @@ export const SOURCED_ASSET_PATHS = {
   wheelchair: "/assets/models/wheelchair-cc0.glb",
   fireExtinguisher: "/assets/models/fire-extinguisher-cc0.glb",
   hoverSpeeder: "/assets/models/challenger-speeder-cc0.glb",
-  hoverboard: "/assets/models/hoverboard-original.glb",
+  hoverboard: "/assets/models/hover-the-edge.glb",
   sciFiHelmet: "/assets/models/scifi-helmet-cc0.glb",
 } as const;
 

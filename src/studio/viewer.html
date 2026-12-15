@@ -1,0 +1,39 @@
+<dialog id="case" aria-labelledby="case-title">
+  <div class="case-inner">
+    <div class="case-controls"><button class="close" aria-label="Close project" autofocus><svg><use href="#x"/></svg></button></div>
+    <div id="case-media">
+      <img id="case-photo" hidden alt="">
+      <div id="comparison" hidden>
+        <img id="descent" src="/assets/studio/descent.jpg" alt="The virtual view from the headset">
+        <img id="left-view" alt="Flyer in the wind tunnel">
+        <span class="handle"><svg><use href="#drag"/></svg></span>
+        <div class="legends"><span>Wind tunnel</span><span>Headset</span></div>
+        <input type="range" aria-label="Compare wind tunnel and headset views" value="50" min="0" max="100">
+      </div>
+      <button id="pet" hidden aria-label="Pet Miso"><svg><use href="#paw"/></svg>Pet Miso</button>
+      <span id="response" role="status"></span>
+      <button class="play-case button primary" data-film="hoverfilm" hidden><svg><use href="#play"/></svg>Watch gameplay</button>
+    </div>
+    <div class="case-info">
+      <div class="eyeline mono"><i class="bars"></i><span id="kind"></span></div>
+      <h2 id="case-title"></h2>
+      <p id="case-story"></p><p id="case-note"></p>
+      <div class="actions"><button class="button primary" data-film="flyfilm" hidden><svg><use href="#play"/></svg>Watch FlyboxVR</button><a id="ext" class="button primary" target="_blank" rel="noopener" hidden></a><a id="trailer" class="text-action" target="_blank" rel="noopener" hidden>Trailer <svg><use href="#arr"/></svg></a><a id="discuss" class="text-action" href="#contact">Discuss a project <svg><use href="#arr"/></svg></a></div>
+    </div>
+  </div>
+</dialog>
+<dialog id="cinema" aria-labelledby="film-title">
+  <div class="player">
+    <div class="film-head"><strong id="film-title"></strong><button class="close" aria-label="Close film" autofocus><svg><use href="#x"/></svg></button></div>
+    <div class="screening">
+    <video playsinline controls preload="none" id="flyfilm" aria-label="FlyboxVR, a real flight and the view inside the headset" src="/assets/journey/flybox/flybox-story-v2-web.mp4"></video>
+    <video playsinline controls preload="none" id="hoverfilm" aria-label="Hover the Edge game footage" src="/assets/journey/hover-the-edge/hover-story-v2-web.mp4"></video>
+    <div id="film-next" hidden>
+      <button class="button primary" id="film-case">View project</button>
+      <a class="text-action" href="#contact" id="film-contact">Discuss a project <svg><use href="#arr"/></svg></a>
+    </div>
+    </div>
+    <a id="trailer-link" class="text-action" hidden target="_blank" rel="noopener">Watch on YouTube <svg><use href="#arr"/></svg></a>
+    <div class="chapters" role="group" aria-label="Jump to a moment in the film"></div>
+  </div>
+</dialog>

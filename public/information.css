@@ -1,0 +1,131 @@
+@font-face {
+  font-family: InterTight;
+  src: url(/fonts/inter-tight-latin-wght-normal.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: InterTight;
+  src: url(/fonts/inter-tight-latin-wght-italic.woff2) format('woff2');
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  font:
+    clamp(17px, 1.28vw, 24px)/1.62 InterTight,
+    Arial,
+    sans-serif;
+  background: #050713;
+  color: #f5f7ff;
+  color-scheme: dark;
+}
+body {
+  min-height: 100svh;
+  margin: 0;
+  background: radial-gradient(ellipse 70% 55svh at 85% 0, #162249, transparent);
+}
+header,
+.wordmark,
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.6em;
+}
+header {
+  margin: 0 auto;
+  max-width: 2410px;
+  padding: clamp(22px, 3.3vh, 60px) 5.15%;
+  justify-content: space-between;
+}
+.wordmark {
+  gap: 0;
+  font-size: clamp(24px, 2.15vw, 44px);
+  font-weight: 690;
+  letter-spacing: -0.046em;
+  line-height: 1;
+}
+.wordmark img {
+  width: 1.03em;
+  margin-right: 0.26em;
+}
+header a {
+  color: white;
+  text-decoration: none;
+}
+nav {
+  font-size: 0.94em;
+}
+main {
+  width: 89.7%;
+  margin: 0 auto;
+  max-width: 42em;
+  padding-block: clamp(59px, 8vw, 184px);
+}
+h1 {
+  font-size: clamp(60px, 6.3vw, 151px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  margin: 0 0 0.32em;
+  font-weight: 590;
+}
+h2 {
+  font-size: 1.75em;
+  letter-spacing: -0.035em;
+  font-weight: 540;
+  margin: 1.7em 0 0.56em;
+  line-height: 1.14;
+}
+em {
+  font-weight: 520;
+}
+p,
+li {
+  color: #cbd3e4;
+}
+small,
+a {
+  color: #a6baff;
+}
+a:hover {
+  color: #8daaff;
+}
+span {
+  color: #5d76ff;
+}
+.lost {
+  max-width: 52em;
+  padding-top: 19vh;
+}
+.lost h1 {
+  margin-top: 0.32em;
+}
+.lost p {
+  max-width: 29em;
+}
+.back {
+  display: inline-block;
+  background: #f1f4ff;
+  color: #070d20;
+  margin-top: 1em;
+  padding: 0.8em 1.4em;
+  border-radius: 44px;
+  text-decoration: none;
+  font-weight: 550;
+}
+.back:hover {
+  background: #a6baff;
+  color: #070d20;
+}
+@media (max-width: 560px) {
+  nav {
+    font-size: 14px;
+  }
+  header,
+  nav {
+    gap: 0.85em;
+  }
+  nav a:first-child {
+    display: none;
+  }
+}
