@@ -1,4 +1,5 @@
 import { createDeck, hubs } from './deck.js';
+import { createMiso } from './miso.js';
 import { makeDeckRenderer } from './renderer.js';
 import { $, all, study, cinema, reduced } from './projects.js';
 // All project navigation uses ordinary page scroll. No wheel capturing or scroll snapping.
@@ -114,14 +115,17 @@ function activate(n) {
 }
 const offset = () => work.getBoundingClientRect().top + scrollY;
 const stride = () => Math.max(0, (work.offsetHeight - theatre.offsetHeight) / 3.1);
+let galleryProgress = 0;
 function readScroll() {
-  if (!stride()) {
-    inWork =
-      scrollY > offset() - innerHeight * 0.32 && scrollY < offset() + theatre.offsetHeight - innerHeight * 0.45;
+  const intoWork = -work.getBoundingClientRect().top;
+  galleryProgress = 1 + intoWork / innerHeight;
+  const step = stride();
+  if (!step) {
+    inWork = intoWork > -innerHeight * 0.32 && intoWork < theatre.offsetHeight - innerHeight * 0.45;
     targetScene = null;
     return;
   }
-  const ratio = (scrollY - offset()) / stride();
+  const ratio = intoWork / step;
   inWork = ratio >= -0.15 && ratio < 3.22;
   if (targetScene === null) activate(clamp(Math.floor(ratio + 0.48), 0, 3));
   if (targetScene !== null && Math.abs(scrollY - targetY) < 2) {
@@ -407,6 +411,7 @@ $('#copy-email').onclick = async (e) => {
 // Canvas scene renderer. All meshes and particles are projected from model space.
 // Keep the browser's existing compositor usable on machines with WebGL disabled.
 const deck = createDeck();
+const miso = createMiso($('#galleryArt'));
 let boardGPU;
 const stars = $('#stars'),
   atmos = $('#atmos'),
@@ -959,10 +964,16 @@ function invalidate() {
   dirty = true;
   if (!frame && !document.hidden) frame = requestAnimationFrame(render);
 }
-let lastTime = 0;
+let lastTime = 0,
+  lastTilt = 0;
 function render(now) {
   frame = 0;
   if (document.hidden || study.open || cinema.open) return;
+  // Follow scroll at display refresh rate, independently of the slower particle loop.
+  if (stageVisible && current === 0 && motion) {
+    miso(galleryProgress, Math.min(0.055, (now - lastTilt) / 1000));
+    lastTilt = now;
+  }
   const dt = Math.min(0.055, (now - lastTime) / 1000 || 0.016);
   if (!dirty && now - lastTime < 25) {
     frame = requestAnimationFrame(render);

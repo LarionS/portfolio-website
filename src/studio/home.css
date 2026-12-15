@@ -154,7 +154,7 @@ h1 em span,
 .world,
 .scene,
 .scene:after,
-.scene > img,
+.scene > :is(img, canvas),
 .scene-content,
 .scene:before {
   position: absolute;
@@ -181,14 +181,22 @@ h1 em span,
   z-index: -1;
   overflow: hidden;
 }
-.scene > img {
+.scene > :is(img, canvas) {
   width: 100%;
   height: 100%;
+}
+.miso-motion {
+  display: block;
+  pointer-events: none;
+  object-fit: cover;
+}
+.miso-motion:not([hidden]) + img {
+  opacity: 0;
 }
 .museum {
   background: #1d0408;
 }
-.museum > img {
+.museum > :is(img, canvas) {
   object-position: 65% 39%;
 }
 .tide > img {
@@ -685,7 +693,7 @@ h1 em span,
   color: #fff;
 }
 @media (min-aspect-ratio: 21/10) {
-  .museum > img {
+  .museum > :is(img, canvas) {
     object-fit: contain;
     object-position: 70% 45%;
     width: auto;
@@ -712,7 +720,7 @@ h1 em span,
   }
 }
 @media (max-aspect-ratio: 21/10) {
-  .museum > img {
+  .museum > :is(img, canvas) {
     width: 100%;
     height: 94%;
     object-fit: cover;
@@ -721,7 +729,7 @@ h1 em span,
   }
 }
 @media (max-aspect-ratio: 4/3) {
-  .museum > img {
+  .museum > :is(img, canvas) {
     height: 82%;
     top: 4%;
     object-position: 72% 10%;
@@ -1037,7 +1045,7 @@ body:not(.personal) footer .last {
   .world .scene:before {
     display: none;
   }
-  .world .scene > img {
+  .world .scene > :is(img, canvas) {
     width: 100%;
     height: 100%;
     top: 0;
@@ -1045,10 +1053,12 @@ body:not(.personal) footer .last {
     mask-image: none;
     transform: none;
   }
-  .world .museum > img {
+  .world .museum > :is(img, canvas) {
     object-position: 73% 29%;
-    height: 91%;
-    top: 9%;
+    /* Keep both ears below the controls throughout the tilt. */
+    --headroom: max(13.5%, 49px);
+    height: calc(100% - var(--headroom));
+    top: var(--headroom);
     mask-image: linear-gradient(transparent, #000 12%);
   }
   .world .scene-content {
@@ -1448,7 +1458,7 @@ body:not(.personal) footer .last {
   }
 }
 @media (min-aspect-ratio: 21/10) {
-  .museum > img {
+  .museum > :is(img, canvas) {
     top: 42%;
     height: 93%;
   }
@@ -1565,6 +1575,19 @@ body:not(.personal) footer .last {
 }
 .stage-tools {
   gap: 1.5em;
+}
+@media (min-width: 566px) {
+  /* Group the motion control with the project count, clear of the artwork. */
+  .stage-tools {
+    flex: 1;
+    pointer-events: none;
+  }
+  .stage-tools > * {
+    pointer-events: auto;
+  }
+  .stage-tools .pause-motion {
+    margin-inline: clamp(16px, 2vw, 58px) auto;
+  }
 }
 .stage-talk {
   font-weight: 600;
@@ -1703,7 +1726,7 @@ body:not(.personal) footer .last {
     display: block;
     background: linear-gradient(to right, #050713ec, #050713a0 34%, transparent 67%);
   }
-  .theatre .world .scene > img {
+  .theatre .world .scene > :is(img, canvas) {
     height: 92%;
     top: 0;
     left: 0;
@@ -1711,6 +1734,12 @@ body:not(.personal) footer .last {
     object-fit: cover;
     object-position: 72% 30%;
     width: 100%;
+  }
+  .theatre .world .museum > :is(img, canvas) {
+    top: 8%;
+    height: 87%;
+    object-position: 72% 4%;
+    mask-image: linear-gradient(transparent, #000 7% 84%, transparent);
   }
   .theatre .world .scene:after {
     background: linear-gradient(#030410ad, transparent 24%, transparent 55%, #030410da 87%, #030410);
@@ -1973,7 +2002,7 @@ body:not(.personal) footer .last {
     gap: 7px;
     padding-top: 9px;
   }
-  .theatre .world .scene > img {
+  .theatre .world .scene > :is(img, canvas) {
     height: 100%;
   }
   .theatre .demo-hint {
