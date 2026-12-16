@@ -4,7 +4,7 @@ import { render } from "../.ssr/templates-render.js";
 
 const templates = JSON.parse(readFileSync("src/templates.json", "utf8"));
 const shell = readFileSync("dist/templates.html", "utf8");
-const origin = "https://playframe.qd.je";
+const origin = "https://playframe.studio";
 const escape = (value) =>
   value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const paths = ["/"];

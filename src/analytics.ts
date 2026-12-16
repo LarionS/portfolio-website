@@ -33,7 +33,7 @@ export function classifyLink(href: string, label: string, base: string) {
 }
 
 export function startAnalytics(win: AnalyticsWindow, doc: Document, choice: Choice | null, id: string): boolean {
-  if (choice !== 'granted' || !/^G-[A-Z0-9]+$/.test(id) || win.location.hostname !== 'playframe.qd.je') return false;
+  if (choice !== 'granted' || !/^G-[A-Z0-9]+$/.test(id) || win.location.hostname !== 'playframe.studio') return false;
   if (doc.getElementById('playframe-google-tag')) return true;
   win[`ga-disable-${id}`] = false;
   win.dataLayer = win.dataLayer || [];

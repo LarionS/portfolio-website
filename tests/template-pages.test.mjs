@@ -29,7 +29,7 @@ test('production pages contain crawlable content, metadata and working local tar
     const html = readFileSync(resolve('dist',path.slice(1),'index.html'),'utf8');
     assert.match(html,/<h1[ >]/,`Missing rendered heading: ${path}`);
     assert.match(html,/<meta name="description" content="[^"]+"/);
-    assert.ok(html.includes(`rel="canonical" href="https://playframe.qd.je${path}"`));
+    assert.ok(html.includes(`rel="canonical" href="https://playframe.studio${path}"`));
     assert.ok(!html.includes('<!--template-meta-->'));
     const title = html.match(/<title>(.*?)<\/title>/)[1];
     assert.ok(!titles.has(title),`Duplicate title: ${path}`); titles.add(title);
@@ -40,6 +40,6 @@ test('production pages contain crawlable content, metadata and working local tar
     for (const [,id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`),`Missing anchor ${path}#${id}`);
     const scripts = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)];
     assert.ok(scripts.length>0); for(const [,json] of scripts) JSON.parse(json);
-    assert.ok(readFileSync('dist/sitemap.xml','utf8').includes(`https://playframe.qd.je${path}`));
+    assert.ok(readFileSync('dist/sitemap.xml','utf8').includes(`https://playframe.studio${path}`));
   }
 });
