@@ -32,5 +32,6 @@ the original MP4 URL redirected to the unchanged 35,947,900-byte download.
 Both studio MP4 previews loaded and played in Chrome without media errors.
 
 The legacy website hostname `playframe.qd.je` uses GitHub Pages and deSEC. The
-legacy contact address uses ImprovMX. Keep the existing nameserver and mail
-records when updating website hosting.
+GitHub Pages workflow adds a browser redirect from each HTML page to the same
+path, query and fragment at `playframe.studio`. Keep the legacy DNS records and
+GitHub Pages deployment active for old website links, media and ImprovMX mail.

@@ -42,6 +42,9 @@ jobs:
       - name: Check site contracts
         run: npm test
 
+      - name: Route old website URLs to Playframe Studio
+        run: node scripts/prepare-legacy-site.mjs
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
