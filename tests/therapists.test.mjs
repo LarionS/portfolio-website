@@ -19,7 +19,7 @@ test("the sixteen unlisted pages have local assets and stay in the requested lan
       assert.ok(html.includes(`<html lang="${lang}"`), path);
       if (lang === "he") assert.match(html, /dir="rtl"/);
       assert.match(html, /<meta name="robots" content="noindex,/);
-      assert.doesNotMatch(html, /<form\b|analytics-|\/therapy-demos\//i);
+      assert.doesNotMatch(html, /analytics-|\/therapy-demos\//i);
       for (const [, url] of html.matchAll(/(?:href|src|srcset)="(\/[^" ,]+)"/g)) {
         assert.ok(existsSync(join("dist", url.split(/[?#]/)[0])), `${path} links to missing ${url}`);
       }
@@ -31,6 +31,7 @@ test("the sixteen unlisted pages have local assets and stay in the requested lan
         assert.equal(url.includes("/he/"), lang === "he", url);
       }
       if (base === landing) {
+        assert.doesNotMatch(html, /<form\b|data-practice=|\/therapists\/contact\b/);
         // The public WebPs have stable paths. Keep cached site and social previews in sync.
         const previews = [...html.matchAll(/(\/assets\/therapists\/[\w-]+\.webp)([^"]*)"/g)];
         assert.equal(previews.length, about ? 1 : 7);
@@ -49,6 +50,11 @@ test("the sixteen unlisted pages have local assets and stay in the requested lan
         assert.match(html, />alexey@playframe\.studio<\/a>/);
       } else {
         assert.doesNotMatch(html, /href="(?:mailto:|tel:|https?:)|<input(?![^>]*\breadonly\b)/i);
+        if (about || !path.includes("fieldline/")) {
+          assert.equal(html.match(/href="#contact"/g)?.length, 1);
+          assert.equal(html.match(/id="contact"/g)?.length, 1);
+          assert.ok(html.includes(`data-practice="${path.split("/")[2]}"`));
+        }
       }
       if (path.includes("/stillmere/")) {
         const name = lang === "he" ? "יעל כהן-שילת" : "Yael Cohen-Shilat";

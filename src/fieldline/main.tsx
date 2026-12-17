@@ -1,4 +1,5 @@
 import { dismiss } from "../therapists/motion";
+import { contact } from "../therapists/contact";
 import { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { ArrowRightIcon, ArrowUpIcon, CaretDownIcon, MapPinIcon, VideoCameraIcon, XIcon } from "@phosphor-icons/react";
@@ -44,6 +45,7 @@ function Fieldline() {
           <a href="#fees">{copy.navFees}</a>
           <a href="#questions">{copy.navAnswers}</a>
         </nav>
+        <a className="note-link" href="#contact">{copy.navContact}</a>
       </header>
 
       <main id="main" tabIndex={-1} className="fl-wrap">
@@ -184,6 +186,7 @@ function Fieldline() {
             ))}
           </div>
         </section>
+        <section id="contact" className="practice-note" data-practice="fieldline" aria-labelledby="contact-title" tabIndex={-1} ref={contact} />
       </main>
 
       <footer className="fl-footer fl-wrap">

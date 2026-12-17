@@ -1,0 +1,18 @@
+{
+  "name": "playframe-practice-inquiries",
+  "main": "index.js",
+  "compatibility_date": "2026-11-24",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "routes": [{ "pattern": "https://playframe.studio/therapists/contact", "zone_name": "playframe.studio" }],
+  "send_email": [{
+    "name": "INQUIRIES",
+    "allowed_destination_addresses": ["larion@playframe.studio"],
+    "allowed_sender_addresses": ["website@forms.playframe.studio"]
+  }],
+  "ratelimits": [
+    { "name": "VISITOR", "namespace_id": "7724101", "simple": { "limit": 3, "period": 60 } },
+    { "name": "INBOX", "namespace_id": "7724102", "simple": { "limit": 18, "period": 60 } }
+  ]
+}

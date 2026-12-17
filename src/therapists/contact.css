@@ -1,0 +1,182 @@
+/* The contact link travels with the wordmark on narrow screens. */
+:is(.masthead,.fl-header):has(.note-link) {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  column-gap: clamp(16px,2.6vw,48px);
+  align-items: center;
+}
+:is(.masthead,.fl-header):has(.note-link) nav {
+  justify-self: end;
+  column-gap: clamp(14px,2.2vw,43px);
+}
+.note-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  justify-self: end;
+  gap: .5em;
+  color: var(--rust,var(--fl-cobalt));
+  font-size: clamp(1rem,1.25vw,1.15rem);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  white-space: nowrap;
+}
+.note-link::after { content: "↓"; display: inline-block; font: 1.05em Arial,sans-serif; text-decoration: none; }
+@media (max-width: 1024px) {
+  :is(.masthead,.fl-header):has(.note-link) {
+    grid-template-columns: 1fr auto;
+    gap: 0 .5em;
+    padding-block-start: .5rem;
+  }
+  :is(.masthead,.fl-header):has(.note-link) nav {
+    grid-area: 2/1/3/-1;
+    inline-size: 100%;
+    justify-content: space-between;
+    column-gap: .4em;
+  }
+}
+@media (max-width: 440px) {
+  .note-link { font-size: .93rem; gap: .28em; }
+  .fl-header:has(.note-link) .fl-brand { font-size: clamp(1.12rem,5.5vw,1.43rem); }
+}
+@media (max-width: 365px) {
+  .masthead:has(.note-link) nav:has(a:nth-child(5)) {
+    display: grid;
+    grid-template-columns: repeat(3,auto);
+  }
+}
+
+.practice-note {
+  --note-color: var(--rust);
+  --note-line: #907465;
+  --note-fill: var(--paper);
+  --note-round: .35rem;
+  display: grid;
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  gap: clamp(34px,7vw,115px);
+  align-items: start;
+  padding-block: clamp(58px,6.5vw,122px);
+  border-block-start: 1px solid var(--line,var(--rule,var(--fl-rule)));
+  line-height: 1.5;
+  font-size: clamp(1.07rem,1.34vw,1.32rem);
+  scroll-margin-block-start: 8px;
+}
+.practice-note .note-kicker { color: var(--note-color); font-size: .92em; font-weight: 650; }
+.practice-note h2#contact-title {
+  margin-block: .32em .4em;
+  font-size: clamp(2.7rem,4.4vw,4.65rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.note-lead #note-recipient { max-inline-size: 39ch; }
+.practice-note form { min-inline-size: 0; }
+.practice-note .note-fields, .practice-note .note-row {
+  display: grid;
+  gap: 1.15em;
+  min-inline-size: 0;
+}
+.practice-note .note-row { grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr); }
+.practice-note [hidden] { display: none; }
+.practice-note label { display: block; font-size: .94em; font-weight: 600; }
+.practice-note label span { font-size: .9em; font-weight: 400; }
+.practice-note :is(input,textarea) {
+  display: block;
+  width: 100%;
+  min-inline-size: 0;
+  margin-block-start: .32em;
+  border: 1px solid var(--note-line);
+  border-radius: var(--note-round);
+  padding: .68em .82em;
+  background: var(--note-fill);
+  color: inherit;
+  font: inherit;
+  font-size: max(1rem,1em);
+  font-weight: 400;
+  line-height: 1.4;
+  resize: vertical;
+}
+.practice-note :is(input,textarea):focus {
+  outline: 2px solid var(--note-color);
+  outline-offset: 2px;
+}
+.practice-note #note-privacy { font-size: .91em; line-height: 1.48; }
+.practice-note button {
+  display: inline-flex;
+  justify-content: center;
+  justify-self: start;
+  align-items: center;
+  gap: .9em;
+  border: 1px solid transparent;
+  border-radius: var(--note-round);
+  padding: .78em 1.5em;
+  min-block-size: 48px;
+  color: #fff;
+  background: var(--note-color);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+.practice-note button[type="submit"]::after { content: "→"; font: 1.24em/1 Arial,sans-serif; }
+[dir="rtl"] .practice-note button[type="submit"]::after { content: "←"; }
+.practice-note button:disabled { cursor: wait; }
+.practice-note .note-feedback:not(:empty) {
+  margin-block: 1em;
+  padding-inline-start: .85em;
+  border-inline-start: .18em solid currentColor;
+  font-weight: 600;
+  color: var(--note-color);
+  scroll-margin: 12px;
+}
+.practice-note .note-feedback.note-error,.practice-note #note-invalid { color: #88261b; }
+.practice-note #note-invalid:not(:empty) { display: block; margin-block-start: .45em; }
+.practice-note input[aria-invalid] { border-color: #88261b; }
+.practice-note[data-practice="stillmere"] button { border-radius: 2em; }
+.practice-note[data-practice="between-us"] {
+  --note-color: var(--indigo);
+  --note-fill: var(--light);
+  --note-line: #705877;
+  --note-round: 2px;
+}
+.practice-note[data-practice="between-us"] .note-kicker { color: var(--rust); }
+.practice-note[data-practice="between-us"] form {
+  padding: clamp(22px,3.6vw,54px);
+  background-color: #fff6ea;
+  box-shadow: .34rem .36rem 0 #c76943;
+}
+.practice-note[data-practice="between-us"] :is(input,textarea) {
+  border: none;
+  border-block-end: 1px solid var(--note-line);
+  border-radius: 0;
+  padding-inline: .12em;
+}
+.practice-note[data-practice="fieldline"] {
+  --note-color: var(--fl-cobalt);
+  --note-line: #80786b;
+  --note-fill: #fffdf9;
+  --note-round: 0;
+}
+.practice-note[data-practice="fieldline"] h2 { color: var(--fl-cobalt); }
+@media (prefers-reduced-motion: no-preference) {
+  .note-link::after,.practice-note button,.practice-note button::after,.practice-note :is(input,textarea) {
+    transition: transform .24s ease, background-color .22s ease, border-color .22s ease, filter .22s ease;
+  }
+  .note-link:is(:hover,:focus-visible)::after { transform: translateY(3px); }
+  .practice-note button:active { transform: scale(.975); }
+  .practice-note .note-feedback:not(:empty) { animation: note-in .3s ease both; }
+  @keyframes note-in { from { opacity: 0; transform: translateY(4px); } }
+}
+@media (hover:hover) {
+  .practice-note :is(input,textarea):hover { border-color: var(--note-color); }
+  .practice-note button:hover { filter: brightness(1.18); }
+}
+@media (max-width: 920px) {
+  .practice-note { grid-template-columns: minmax(0,1fr); gap: 1.65em; padding-block: 42px; }
+  .practice-note .note-lead #note-recipient { max-inline-size: 60ch; }
+  .practice-note h2#contact-title { font-size: clamp(2.13rem,8.2vw,3.5rem); }
+}
+@media (max-width: 590px) {
+  .practice-note .note-row { grid-template-columns: minmax(0,1fr); }
+  .practice-note .note-fields,.practice-note .note-row { gap: .88em; }
+  .practice-note button { inline-size: 100%; }
+}
