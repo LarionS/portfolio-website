@@ -6,6 +6,16 @@ import worker from "../workers/practice-contact/index.js";
 const url = "https://playframe.studio/therapists/contact";
 const valid = { page: "/therapists/stillmere/", name: "", email: "person+test@example.com", question: "", website: "" };
 
+test("the general feedback form uses one neutral comments label and a short privacy reminder", () => {
+  const view = readFileSync("src/therapists/contact.ts", "utf8");
+  for (const text of ["Comments", "הערות", "Send", "שליחה", "נא לא לכלול פרטים רפואיים.", "Please leave out medical details."]) {
+    assert.ok(view.includes('"' + text + '"'));
+  }
+  assert.equal(view.match(/\$\{copy\.comments\}/g)?.length, 1);
+  assert.doesNotMatch(view, /<h[1-6]\b|note-lead|@playframe|larion|לריון|אלכסיי|alexey|על האתר/i);
+  assert.match(view, /<form method="post" action="\/therapists\/contact" aria-labelledby="note-label"/);
+});
+
 async function post({ data = valid, headers, body = JSON.stringify(data), method = "POST", target = url, env } = {}) {
   const mail = [];
   const request = new Request(target, {

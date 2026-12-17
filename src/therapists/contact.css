@@ -52,34 +52,33 @@
   --note-line: #907465;
   --note-fill: var(--paper);
   --note-round: .35rem;
-  display: grid;
-  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
-  gap: clamp(34px,7vw,115px);
-  align-items: start;
-  padding-block: clamp(58px,6.5vw,122px);
+  padding-block: clamp(46px,5vw,86px);
   border-block-start: 1px solid var(--line,var(--rule,var(--fl-rule)));
   line-height: 1.5;
   font-size: clamp(1.07rem,1.34vw,1.32rem);
   scroll-margin-block-start: 8px;
 }
-.practice-note .note-kicker { color: var(--note-color); font-size: .92em; font-weight: 650; }
-.practice-note h2#contact-title {
-  margin-block: .32em .4em;
-  font-size: clamp(2.7rem,4.4vw,4.65rem);
-  line-height: 1.06;
-  text-wrap: balance;
-}
-.note-lead #note-recipient { max-inline-size: 39ch; }
 .practice-note form { min-inline-size: 0; }
 .practice-note .note-fields, .practice-note .note-row {
   display: grid;
   gap: 1.15em;
   min-inline-size: 0;
 }
-.practice-note .note-row { grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr); }
+.practice-note .note-fields {
+  grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+  column-gap: clamp(22px,4vw,64px);
+}
+.practice-note .note-comments {
+  display: grid;
+  grid-template-columns: max-content minmax(0,1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: .3em;
+}
+.practice-note .note-comments span { align-self: baseline; }
+.practice-note .note-comments textarea { grid-column: 1 / -1; align-self: stretch; }
 .practice-note [hidden] { display: none; }
 .practice-note label { display: block; font-size: .94em; font-weight: 600; }
-.practice-note label span { font-size: .9em; font-weight: 400; }
+.practice-note label span:not(#note-label) { font-size: .9em; font-weight: 400; }
 .practice-note :is(input,textarea) {
   display: block;
   width: 100%;
@@ -100,11 +99,11 @@
   outline: 2px solid var(--note-color);
   outline-offset: 2px;
 }
-.practice-note #note-privacy { font-size: .91em; line-height: 1.48; }
+.practice-note #note-privacy { font-size: .91em; line-height: 1.48; align-self: center; }
 .practice-note button {
   display: inline-flex;
   justify-content: center;
-  justify-self: start;
+  justify-self: end;
   align-items: center;
   gap: .9em;
   border: 1px solid transparent;
@@ -117,8 +116,7 @@
   font: inherit;
   font-weight: 600;
 }
-.practice-note button[type="submit"]::after { content: "→"; font: 1.24em/1 Arial,sans-serif; }
-[dir="rtl"] .practice-note button[type="submit"]::after { content: "←"; }
+.practice-note button[type="submit"] { min-inline-size: 8.5em; }
 .practice-note button:disabled { cursor: wait; }
 .practice-note .note-feedback:not(:empty) {
   margin-block: 1em;
@@ -138,7 +136,6 @@
   --note-line: #705877;
   --note-round: 2px;
 }
-.practice-note[data-practice="between-us"] .note-kicker { color: var(--rust); }
 .practice-note[data-practice="between-us"] form {
   padding: clamp(22px,3.6vw,54px);
   background-color: #fff6ea;
@@ -156,7 +153,6 @@
   --note-fill: #fffdf9;
   --note-round: 0;
 }
-.practice-note[data-practice="fieldline"] h2 { color: var(--fl-cobalt); }
 @media (prefers-reduced-motion: no-preference) {
   .note-link::after,.practice-note button,.practice-note button::after,.practice-note :is(input,textarea) {
     transition: transform .24s ease, background-color .22s ease, border-color .22s ease, filter .22s ease;
@@ -170,13 +166,8 @@
   .practice-note :is(input,textarea):hover { border-color: var(--note-color); }
   .practice-note button:hover { filter: brightness(1.18); }
 }
-@media (max-width: 920px) {
-  .practice-note { grid-template-columns: minmax(0,1fr); gap: 1.65em; padding-block: 42px; }
-  .practice-note .note-lead #note-recipient { max-inline-size: 60ch; }
-  .practice-note h2#contact-title { font-size: clamp(2.13rem,8.2vw,3.5rem); }
-}
-@media (max-width: 590px) {
-  .practice-note .note-row { grid-template-columns: minmax(0,1fr); }
-  .practice-note .note-fields,.practice-note .note-row { gap: .88em; }
+@media (max-width: 740px) {
+  .practice-note { padding-block: 36px; }
+  .practice-note .note-fields,.practice-note .note-row { grid-template-columns: minmax(0,1fr); gap: .88em; }
   .practice-note button { inline-size: 100%; }
 }

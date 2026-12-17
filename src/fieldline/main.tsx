@@ -186,7 +186,7 @@ function Fieldline() {
             ))}
           </div>
         </section>
-        <section id="contact" className="practice-note" data-practice="fieldline" aria-labelledby="contact-title" tabIndex={-1} ref={contact} />
+        <section id="contact" className="practice-note" data-practice="fieldline" tabIndex={-1} ref={contact} />
       </main>
 
       <footer className="fl-footer fl-wrap">

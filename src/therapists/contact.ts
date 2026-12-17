@@ -2,48 +2,33 @@ import "./contact.css";
 
 const hebrew = document.documentElement.lang === "he";
 const copy = hebrew ? {
-  title: {
-    stillmere: "יש לך שאלה על האתר?",
-    "between-us": "נדבר על האתר?",
-    fieldline: "מה תרצו לדעת על האתר?",
-  },
-  eyebrow: "יצירת קשר עם Playframe",
-  intro: "ההודעה תגיע ללריון מ־Playframe, שבנה את האתר. אפשר לשאול על העיצוב או להשאיר כתובת מייל כדי שלריון יוכל לחזור אליכם.",
-  privacy: "ההודעה לא מגיעה למטפלים ואי אפשר לקבוע כאן פגישה. בבקשה אל תכללו מידע רפואי או פרטים על טיפול.",
-  name: "שם פרטי", optional: "לא חובה", email: "מייל למענה", question: "שאלה על האתר",
-  submit: "שליחה ללריון", sending: "ההודעה נשלחת…",
-  sent: "תודה, ההודעה נשלחה ללריון ב־Playframe.",
+  privacy: "נא לא לכלול פרטים רפואיים.",
+  name: "שם פרטי", optional: "לא חובה", email: "מייל למענה", comments: "הערות",
+  submit: "שליחה", sending: "ההודעה נשלחת…",
+  sent: "תודה, ההודעה נשלחה.",
   more: "לשלוח הודעה נוספת",
-  invalid: "נא למלא כתובת מייל תקינה כדי שלריון יוכל לחזור אליכם.",
+  invalid: "נא למלא כתובת מייל תקינה.",
   retry: "לא הצלחנו לשלוח את ההודעה. הפרטים נשארו כאן ואפשר לנסות שוב.",
   check: "נא לבדוק את הפרטים ולהסיר תווים מיוחדים לפני השליחה.",
   busy: "נשלחו כמה בקשות ברצף. אפשר לנסות שוב בעוד דקה.",
   uncertain: "לא קיבלנו אישור שההודעה נשלחה. הפרטים נשארו כאן. אפשר להמתין רגע ולנסות שוב.",
-  canonical: "לכתיבה ללריון באתר Playframe",
+  canonical: "פתיחת הטופס",
 } : {
-  title: {
-    stillmere: "A question about this website?",
-    "between-us": "Let’s talk about the website.",
-    fieldline: "What would you like to know about this site?",
-  },
-  eyebrow: "Contact Playframe",
-  intro: "Your note goes to Larion at Playframe, who built this website. Ask about the design or simply leave your email so Larion can get back to you.",
-  privacy: "This form doesn’t reach a therapist or book an appointment. Please leave out health and personal care details.",
-  name: "First name", optional: "optional", email: "Email for a reply", question: "Question about the website",
-  submit: "Send to Larion", sending: "Sending…",
-  sent: "Thank you. Your note was sent to Larion at Playframe.",
+  privacy: "Please leave out medical details.",
+  name: "First name", optional: "optional", email: "Email for a reply", comments: "Comments",
+  submit: "Send", sending: "Sending…",
+  sent: "Thanks, your message was sent.",
   more: "Send another note",
-  invalid: "Enter a valid email address so Larion can reply.",
+  invalid: "Enter a valid email address.",
   retry: "We couldn’t send your note. Your details are still here so you can try again.",
   check: "Please check the details and remove any unusual characters before sending.",
   busy: "Too many requests at once. Please try again in a minute.",
   uncertain: "We couldn’t confirm whether your note was sent. Your details are still here. Wait a moment before trying again.",
-  canonical: "Write to Larion on Playframe’s website",
+  canonical: "Open the contact form",
 };
 
 export function contact(section: HTMLElement | null) {
   if (!section || section.querySelector("form")) return;
-  const site = section.dataset.practice as keyof typeof copy.title;
   const page = location.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
   const canonical = "https://playframe.studio";
   // Keep preview and legacy hostnames out of the live submission path.
@@ -51,20 +36,15 @@ export function contact(section: HTMLElement | null) {
     const link = document.createElement("a");
     link.href = canonical + page + "#contact";
     link.textContent = copy.canonical;
-    link.id = "contact-title";
+    link.id = "note-label";
     section.replaceChildren(link);
     return;
   }
 
   // Only local copy is interpolated. Visitor text stays in controls until the POST.
   section.innerHTML = `
-    <div class="note-lead">
-      <p class="note-kicker">${copy.eyebrow}</p>
-      <h2 id="contact-title">${copy.title[site]}</h2>
-      <p id="note-recipient">${copy.intro}</p>
-    </div>
-    <form method="post" action="/therapists/contact" aria-labelledby="contact-title"
-          aria-describedby="note-recipient note-privacy" novalidate>
+    <form method="post" action="/therapists/contact" aria-labelledby="note-label"
+          aria-describedby="note-privacy" novalidate>
       <div class="note-fields">
         <div class="note-row">
           <label>${copy.name} <span>(${copy.optional})</span>
@@ -75,8 +55,8 @@ export function contact(section: HTMLElement | null) {
             <span id="note-invalid" role="alert"></span>
           </label>
         </div>
-        <label>${copy.question} <span>(${copy.optional})</span>
-          <textarea name="question" rows="3" maxlength="500" dir="auto" aria-describedby="note-privacy"></textarea>
+        <label class="note-comments"><span id="note-label">${copy.comments}</span> <span id="note-optional">(${copy.optional})</span>
+          <textarea name="question" rows="3" maxlength="500" dir="auto" aria-labelledby="note-label" aria-describedby="note-optional note-privacy"></textarea>
         </label>
         <input name="website" type="text" hidden tabindex="-1" aria-hidden="true" autocomplete="off">
         <p id="note-privacy">${copy.privacy}</p>
