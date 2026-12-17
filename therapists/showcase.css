@@ -259,13 +259,14 @@ em { color: var(--blue); font-style: italic; font-weight: 450; letter-spacing: -
 article { border-top: 1px solid var(--rule); padding-block: clamp(58px,6.6vw,112px); }
 .spread {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: grid;
+  /* Size the copy and the 55% preview against the same capped wrapper. */
+  grid-template-columns: 34%;
+  align-content: center;
+  justify-content: start;
   min-height: min(30vw,520px);
-  padding-inline-end: 60%;
 }
-#between-us .spread { padding-inline: 60% 0; }
+#between-us .spread { justify-content: end; }
 .access { display: flex; gap: 12px 24px; flex-wrap: wrap; align-items: center; margin-top: 1.7em; }
 .folio bdi { font: 500 .8em/1 Plex, monospace; }
 .folio {
@@ -378,7 +379,7 @@ footer .button:hover { background: white; color: var(--ink); }
   .between-us .art::before { inset: 0; }
   article { padding-block: 44px; }
   #stillmere picture { max-width: 390px; }
-  .spread, #stillmere .spread, #between-us .spread { padding: 0; min-height: 0; }
+  .spread, #stillmere .spread, #between-us .spread { display: block; min-height: 0; }
   .story h2 { font-size: clamp(2.2rem,8.9vw,3.1rem); margin-block: .46em; }
   .explanation { font-size: 1.08rem; max-width: 52ch; }
   [lang=he] :is(.intro, .explanation) { font-size: 1.075rem; }
