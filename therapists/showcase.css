@@ -287,7 +287,7 @@ article { border-top: 1px solid var(--rule); padding-block: clamp(58px,6.6vw,112
 }
 [lang=he] .story h2 { letter-spacing: -.028em; line-height: 1.15; font-weight: 540; }
 .full-site { text-decoration: underline; font-size: clamp(1rem,1.2vw,1.26rem); }
-.full-site:hover, .address:hover, .end a:last-child:hover { text-decoration-thickness: 2px; text-decoration-line: underline; }
+.full-site:hover, .end a:last-child:hover { text-decoration-thickness: 2px; text-decoration-line: underline; }
 .preview:focus-visible .stage { outline: 3px solid var(--blue); outline-offset: 4px; }
 .stage {
   position: absolute;
@@ -321,9 +321,8 @@ footer .wrap {
 footer h2 { font-size: clamp(3rem,5.35vw,5.9rem); text-wrap: balance; }
 .invite { align-self: center; }
 .invite p { margin-block-end: 1.2em; }
-footer .button { background: var(--blue); color: var(--ink); margin-inline-end: 1.25em; }
+footer .button { background: var(--blue); color: var(--ink); }
 footer .button:hover { background: white; color: var(--ink); }
-.address { display: inline-flex; align-items: center; margin-block-start: .6em; min-height: 44px; font-size: 1.1rem; text-decoration: underline; }
 .end { grid-column: 1/-1; border-block-start: 1px solid #ffffff42; }
 .end a:last-child svg { transform: rotate(180deg); }
 

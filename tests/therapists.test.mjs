@@ -43,26 +43,35 @@ test("the sixteen unlisted pages have local assets and stay in the requested lan
         const features = ["#armchair", "#first-visit-guide", "#fees"];
         if (!about) assert.deepEqual(links, new Set([landing + "about/", ...examples.flatMap((url, index) => [url, url + features[index]])]));
         const emails = [...html.matchAll(/href="(mailto:[^"]+)"/g)].map(([, href]) => new URL(href.replaceAll("&amp;", "&")));
-        assert.equal(emails.length, 2);
-        for (const mail of emails) {
-          assert.equal(mail.pathname, "alexey@playframe.studio");
-          assert.ok([...mail.searchParams.keys()].every((key) => key === "subject" || key === "body"));
-        }
-        assert.ok(emails[0].searchParams.get("subject"));
-        const draft = emails[0].searchParams.get("body");
+        assert.equal(emails.length, 1);
+        const [mail] = emails;
+        assert.equal(mail.pathname, "alexey@playframe.studio");
+        assert.deepEqual([...mail.searchParams.keys()], ["subject", "body"]);
+        assert.ok(mail.searchParams.get("subject"));
+        const draft = mail.searchParams.get("body");
+        assert.match(draft, lang === "he" ? /^שלום לצוות Playframe,/ : /^Hi Playframe team,/);
+        // The sales mailbox is a destination only. Keep staff names in the developer profile.
+        const page = html.replace(/href="mailto:[^"]+"/g, "");
+        assert.doesNotMatch(page + mail.searchParams.get("subject") + draft, /alexey|אלכסיי/i);
+        const profile = page.match(/<section [^>]*id="lead-developer"[\s\S]*?<\/section>/)?.[0];
+        assert.equal(!!profile, about);
+        assert.doesNotMatch(page.replace(profile ?? "", "") + draft, /Larion|Siments|לריון/i);
         if (about) {
+          assert.match(page.split(profile)[1], /^\s*<\/main>/);
+          assert.match(profile, /Larion Siments/);
+          assert.match(profile, lang === "he" ? /מפתח ראשי/ : /Lead Developer/);
+          assert.match(profile, /<img [^>]*studio-portrait[^"]*\.png"/);
           assert.match(draft, lang === "he" ? /שאלה שחוזרת אצלי/ : /One question I often hear/);
         } else {
           const text = html.split("<main")[1].split("</main>")[0];
-          assert.match(text, lang === "he" ? /אלכסיי.*לריון.*אפליקציות/ : /Alexey.*Larion.*apps/);
+          assert.match(text, lang === "he" ? /הצוות שלנו.*אפליקציות/ : /Our team.*mobile apps/);
           assert.match(text, /href="#workflow"[\s\S]*id="workflow"/);
           assert.match(text, lang === "he" ? /ניהול לקוחות/ : /client relationship management/);
           const services = lang === "he" ? [/אוטומצי/, /בינה מלאכותית/, /CRM/, /אתר/] : [/automat/i, /\bAI\b/, /CRM/, /website/i];
           for (const phrase of services) assert.match(text, phrase);
-          assert.match(draft, lang === "he" ? /היי אלכסיי,[\s\S]*לפשט[\s\S]*קישור לאתר \(לא חובה\)/ : /Hi Alexey,[\s\S]*make easier[\s\S]*Website link \(optional\)/);
+          assert.match(draft, lang === "he" ? /לפשט[\s\S]*קישור לאתר \(לא חובה\)/ : /make easier[\s\S]*Website link \(optional\)/);
           assert.doesNotMatch(draft, /CRM|\bAI\b|אוטומצי/);
         }
-        assert.match(html, />alexey@playframe\.studio<\/a>/);
       } else {
         assert.doesNotMatch(html, /href="(?:mailto:|tel:|https?:)|<input(?![^>]*\breadonly\b)/i);
         if (about || !path.includes("fieldline/")) {
