@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { ArrowRightIcon, ArrowUpIcon, CaretDownIcon, MapPinIcon, VideoCameraIcon, XIcon } from "@phosphor-icons/react";
 import { copy } from "./copy";
@@ -7,11 +7,25 @@ import roomPhoto from "./meeting-room.webp";
 import "./style.css";
 
 function Fieldline() {
-  const callButton = useRef<HTMLButtonElement>(null);
   const callDialog = useRef<HTMLDialogElement>(null);
   const example = useRef<HTMLDetailsElement>(null);
 
-  function previewCall() {
+  // A direct visit can resolve the fragment before React has mounted the sections.
+  useEffect(() => {
+    const fragment = window.location.hash;
+    const section = document.getElementById(fragment.slice(1));
+    if (!section) return;
+    void document.fonts.ready.then(() => {
+      if (window.location.hash === fragment) {
+        section.focus({ preventScroll: true });
+        section.scrollIntoView({ block: "start" });
+      }
+    });
+  }, []);
+
+  function previewCall(event: React.MouseEvent<HTMLButtonElement>) {
+    // Let the native dialog restore focus without a later close event stealing it from a new link.
+    event.currentTarget.focus({ preventScroll: true });
     if (example.current) example.current.open = false;
     callDialog.current?.showModal();
   }
@@ -24,7 +38,9 @@ function Fieldline() {
         <nav className="fl-nav" aria-label={copy.navigation}>
           <a href="#meet">{copy.navMeet}</a>
           <a href="#assessment">{copy.navProcess}</a>
+          <a href="#report">{copy.navReport}</a>
           <a href="#fees">{copy.navFees}</a>
+          <a href="#questions">{copy.navAnswers}</a>
         </nav>
       </header>
 
@@ -34,7 +50,7 @@ function Fieldline() {
             <p className="fl-audience">{copy.audience}</p>
             <h1 id="page-heading">{copy.heroHeading[0]}<br />{copy.heroHeading[1]}</h1>
             <p className="fl-intro">{copy.introduction}</p>
-            <button ref={callButton} className="fl-button" type="button" onClick={previewCall} aria-haspopup="dialog">
+            <button className="fl-button" type="button" onClick={previewCall} aria-haspopup="dialog">
               {copy.callAction}<ArrowRightIcon className="fl-inline-arrow" aria-hidden="true" weight="bold" />
             </button>
             <p className="fl-call-logistics">{copy.callLogistics}</p>
@@ -46,7 +62,33 @@ function Fieldline() {
           </figure>
         </section>
 
-        <section id="meet" className="fl-meeting" aria-labelledby="meet-heading" tabIndex={-1}>
+        <section className="fl-scenarios" aria-labelledby="cases-title">
+          <h2 id="cases-title">{copy.situations}</h2>
+          <div>
+            {copy.cases.map(({ label, question, note }) => (
+              <article key={label}>
+                <h3>{label}</h3>
+                <blockquote>{question}</blockquote>
+                <p>{note}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="fl-people" aria-labelledby="people-heading">
+          <h2 id="people-heading">{copy.peopleHeading}</h2>
+          <div className="fl-people-grid">
+            {copy.people.map(({name, role, note}) => (
+              <article key={name}>
+                <h3>{name}</h3>
+                <p className="fl-role">{role}</p>
+                <p>{note}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+                <section id="meet" className="fl-meeting" aria-labelledby="meet-heading" tabIndex={-1}>
           <div className="fl-meeting-copy">
             <h2 id="meet-heading">{copy.meetingHeading}</h2>
             <div className="fl-meeting-options">
@@ -65,23 +107,11 @@ function Fieldline() {
           <img className="fl-room" src={roomPhoto} width="1000" height="667" alt={copy.roomAlt} />
         </section>
 
-        <section className="fl-people" aria-labelledby="people-heading">
-          <h2 id="people-heading">{copy.peopleHeading}</h2>
-          <div className="fl-people-grid">
-            {copy.people.map(({name, role, note}) => (
-              <article key={name}>
-                <h3>{name}</h3>
-                <p className="fl-role">{role}</p>
-                <p>{note}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="assessment" className="fl-process fl-split" aria-labelledby="process-heading" tabIndex={-1}>
+<section id="assessment" className="fl-process fl-split" aria-labelledby="process-heading" tabIndex={-1}>
           <div className="fl-section-lead">
             <h2 id="process-heading">{copy.processHeading}</h2>
             <p>{copy.processIntro}</p>
+            <a className="fl-link" href="#fees">{copy.linkFees}</a>
           </div>
           <div className="fl-steps">
             {copy.steps.map(({title, body}, index) => (
@@ -97,10 +127,29 @@ function Fieldline() {
           </div>
         </section>
 
+        <section className="fl-split fl-report" id="report" aria-labelledby="report-title" tabIndex={-1}>
+          <div className="fl-section-lead">
+            <h2 id="report-title">{copy.report}</h2>
+            <p>{copy.reportIntro}</p>
+          </div>
+          <figure>
+            <figcaption>{copy.reportCaption}</figcaption>
+            <dl>
+              {copy.reportExamples.map(([label, example]) => (
+                <div key={example}>
+                  <dt>{label}</dt>
+                  <dd>{example}</dd>
+                </div>
+              ))}
+            </dl>
+          </figure>
+        </section>
+
         <section id="fees" className="fl-fees fl-split" aria-labelledby="fees-heading" tabIndex={-1}>
           <div className="fl-section-lead">
             <h2 id="fees-heading">{copy.feesHeading}</h2>
             <p>{copy.feeIntro}</p>
+            <a className="fl-link" href="#report">{copy.linkReport}</a>
           </div>
           <dl className="fl-prices">
             <div>
@@ -114,6 +163,24 @@ function Fieldline() {
               <dd className="fl-price-detail">{copy.assessmentFeeDetail}</dd>
             </div>
           </dl>
+        </section>
+
+        <section className="fl-split" id="questions" aria-labelledby="questions-title" tabIndex={-1}>
+          <div>
+            <h2 id="questions-title">{copy.questions}</h2>
+            <button className="fl-link" type="button" onClick={previewCall} aria-haspopup="dialog">{copy.linkCall}</button>
+          </div>
+          <div className="fl-steps fl-answers">
+            {copy.answers.map(([question, answer]) => (
+              <details key={question}>
+                <summary>
+                  <span>{question}</span>
+                  <CaretDownIcon aria-hidden="true" />
+                </summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
         </section>
       </main>
 
@@ -130,7 +197,6 @@ function Fieldline() {
         ref={callDialog}
         aria-labelledby="call-heading"
         aria-describedby="call-notice"
-        onClose={() => callButton.current?.focus()}
       >
         <div className="fl-dialog-top">
           <h2 id="call-heading">{copy.dialogHeading}</h2>

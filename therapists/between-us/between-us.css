@@ -476,3 +476,58 @@ body:has(.consultation[open]) { overflow: hidden; }
   .hero h1 { font-size: clamp(2.2rem, 11vw, 2.55rem); }
   .meeting-options, .path-links { grid-template-columns: 1fr; }
 }
+
+.conversation, .together {
+  display: grid;
+  grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.conversation { padding-block-start: 2rem; }
+.scene h2 { margin-block: .34em; }
+.scene > p, .listen > p, .together p { text-wrap: pretty; }
+.voices { margin-block-start: 1.6em; }
+.voices blockquote {
+  text-wrap: balance;
+  width: 87%;
+  margin: 0;
+  padding: 1.05em;
+  background: var(--light);
+  color: var(--indigo);
+  font: 650 clamp(1.4rem, 2.1vw, 2rem)/1.15 var(--display);
+  letter-spacing: var(--title-tracking);
+  transform: rotate(-2deg);
+  box-shadow: 0 6px 18px #461e2014;
+}
+.voices blockquote + blockquote {
+  margin: -.25em 0 0;
+  margin-inline-start: auto;
+  color: var(--light);
+  background: var(--indigo);
+  transform: rotate(2deg);
+}
+.listen h3, .together h3 {
+  font: 700 clamp(1.7rem, 2.5vw, 2.7rem)/1.1 var(--display);
+  letter-spacing: var(--title-tracking);
+  margin-block-end: .32em;
+}
+.together h3:not(:first-child) { margin-block-start: 1.2em; }
+.together { border-block-start: 1px solid var(--rule); }
+.rhythm { border-block-end: 1px solid var(--rule); }
+details { border-block-end: 1px solid var(--rule); }
+summary { padding-block: .87em; font-weight: 720; cursor: pointer; }
+summary::marker { color: var(--rust); }
+details p { padding-block-end: 1.1em; }
+.listen > p:last-child, .ready-note { margin-block-start: 1.2em; }
+.listen > p:first-of-type { margin-block-end: .55em; }
+.share-intro { margin-block-start: 1.4em; font-weight: 700; color: var(--soft-orange); }
+.share-note { margin: .7em 0 1.4em; padding: 1em 1.2em; background: var(--light); color: var(--indigo); border-radius: 1.2em 1.2em 1.2em 0; }
+[dir=rtl] .share-note { border-radius: 1.2em 1.2em 0 1.2em; }
+.answers .text-link { display: inline-block; padding-block: 1.2em; }
+@media (max-width: 49rem) {
+  .masthead { display: block; padding-block-start: .9rem; }
+  .masthead nav { justify-content: space-between; gap: 0 .6em; }
+  .masthead nav a { font-size: clamp(.81rem, 3.8vw, 1rem); }
+  .conversation, .together { grid-template-columns: 1fr; }
+  .conversation h2, .together h2 { font-size: clamp(2.25rem, 10vw, 3.6rem); }
+}

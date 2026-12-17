@@ -14,7 +14,13 @@ function selectStop(id) {
     : nextStop.dataset.nextLabel;
 }
 
+function followRoomLink() {
+  if (location.hash === "#armchair") selectStop("conversation");
+  else if (location.hash === "#visit") selectStop("arriving");
+}
 selectStop(tour.dataset.active);
+followRoomLink();
+window.addEventListener("hashchange", followRoomLink);
 for (const button of stopButtons) {
   button.addEventListener("click", () => selectStop(button.dataset.stop));
 }
@@ -25,6 +31,13 @@ nextStop.addEventListener("click", () => {
 for (const controls of tour.querySelectorAll(".room-stops, .stop-list, [data-next-stop]")) {
   controls.hidden = false;
 }
+
+// The linear guide and room controls share the same localized text.
+const transcript = document.querySelector("[data-transcript]");
+for (const panel of panels) {
+  transcript.append(panel.querySelector("h3").cloneNode(true), panel.querySelector("p").cloneNode(true));
+}
+transcript.parentElement.hidden = false;
 
 const call = document.querySelector("dialog");
 const intro = call.querySelector("[data-call-intro]");
@@ -47,4 +60,3 @@ showAgenda.addEventListener("click", () => {
   agenda.focus();
 });
 call.querySelector("[data-close-call]").addEventListener("click", () => call.close());
-

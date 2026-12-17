@@ -19,14 +19,28 @@ test("the eight unlisted pages have local assets and stay in the requested langu
       assert.match(html, /<meta name="robots" content="noindex,/);
       assert.doesNotMatch(html, /<form\b|analytics-|\/therapy-demos\//i);
       for (const [, url] of html.matchAll(/(?:href|src|srcset)="(\/[^" ,]+)"/g)) {
-        assert.ok(existsSync(join("dist", url)), `${path} links to missing ${url}`);
+        assert.ok(existsSync(join("dist", url.split("#")[0])), `${path} links to missing ${url}`);
       }
       if (path === landing) {
         const links = new Set([...html.matchAll(/href="(\/therapists\/[^"]+)"/g)].map((match) => match[1]));
-        assert.deepEqual(links, new Set(examples));
-        assert.match(html, /href="mailto:larion@playframe\.studio\?subject=[^"]+&amp;body=[^"]+"/);
+        const features = ["#armchair", "#first-visit-guide", "#fees"];
+        assert.deepEqual(links, new Set(examples.flatMap((url, index) => [url, url + features[index]])));
+        const emails = [...html.matchAll(/href="(mailto:[^"]+)"/g)].map(([, href]) => new URL(href.replaceAll("&amp;", "&")));
+        assert.equal(emails.length, 2);
+        for (const mail of emails) assert.equal(mail.pathname, "alexey@playframe.studio");
+        assert.ok(emails[0].searchParams.get("subject"));
+        assert.match(emails[0].searchParams.get("body"), lang === "he" ? /שאלה שחוזרת אצלי/ : /One question I often hear/);
+        assert.match(html, />alexey@playframe\.studio<\/a>/);
       } else {
         assert.doesNotMatch(html, /href="(?:mailto:|tel:|https?:)|<input(?![^>]*\breadonly\b)/i);
+      }
+      if (path.includes("/stillmere/")) {
+        const name = lang === "he" ? "יעל כהן-שילת" : "Yael Cohen-Shilat";
+        for (const tag of ["title", "h1", "footer"]) {
+          const text = html.split(`<${tag}`)[1].split(`</${tag}>`)[0].replace(/<[^>]+>/g, "");
+          assert.ok(text.includes(name), `${path} ${tag}`);
+        }
+        assert.ok(html.split('<meta name="description"')[1].split(">")[0].includes(name));
       }
     }
   }

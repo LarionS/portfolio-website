@@ -16,8 +16,10 @@
     <header class="masthead frame">
       <a class="wordmark" href="#top">Between Us</a>
       <nav aria-label="Main navigation">
-        <a href="#meetings">Where we meet</a>
+        <a href="#approach">My approach</a>
+        <a href="#meetings">Location</a>
         <a href="#fees">Fees</a>
+        <a href="#start">Getting started</a>
       </nav>
     </header>
 
@@ -34,6 +36,54 @@
           <img class="portrait" src="./assets/nadav-baran.webp" alt="Nadav Baran seated beside a window" width="840" height="1050" fetchpriority="high">
         </div>
         <img class="paper-routes" src="./assets/paper-routes.webp" alt="" width="1536" height="592">
+      </section>
+
+      <section class="conversation frame" id="approach" tabindex="-1" aria-labelledby="approach-heading">
+        <div class="scene">
+          <p class="eyebrow">One evening, two versions</p>
+          <h2 id="approach-heading">It’s ten past eight.</h2>
+          <p>You agreed to go out at eight. One of you is by the door, keys in hand. The other is still answering a work email.</p>
+          <div class="voices">
+            <blockquote>“I’ve been standing here for ten minutes.”</blockquote>
+            <blockquote>“I know. Just let me finish this.”</blockquote>
+          </div>
+        </div>
+        <div class="listen">
+          <h3>Where I’d pause</h3>
+          <p>By the time one of you says “ten minutes,” the argument is already underway. I’d ask you both to go back to the moment you noticed the laptop was still open.</p>
+          <details open>
+            <summary>To the person by the door</summary>
+            <p>“When you saw the laptop was still open, what did that mean to you?” Maybe you’d been looking forward to this evening all week. For a moment, you wondered if you were the only one.</p>
+          </details>
+          <details>
+            <summary>To the person at the laptop</summary>
+            <p>“When you heard the keys, what went through your mind?” You may have been trying to get work out of the way so you could give the evening your full attention.</p>
+          </details>
+          <p>I’d give each of you time to hear the other’s answer. Then we could try that first line again, this time saying what you hoped the other person would understand.</p>
+        </div>
+      </section>
+
+      <section class="together frame" aria-labelledby="work-title">
+        <h2 id="work-title">What brings couples here</h2>
+        <div>
+          <h3>The same fight on repeat</h3>
+          <p>We’ll follow one disagreement from the first sigh to the point where somebody leaves the room. We’ll look for a moment when you could ask for a break and agree on when to come back.</p>
+          <h3>Feeling more like roommates</h3>
+          <p>You might be good at dividing up school runs and bills and still miss each other. I’ll ask about the last time you reached out, even if it was just a song you sent during lunch.</p>
+          <h3>A decision you keep putting off</h3>
+          <p>Whether it’s a move or a question about staying together, we can slow down and hear what each choice would cost each of you. You can come with different hopes for the conversation.</p>
+        </div>
+      </section>
+
+      <section class="together frame rhythm" aria-labelledby="rhythm-title">
+        <h2 id="rhythm-title">How I work with couples</h2>
+        <div>
+          <p>I’m often the one who interrupts when you’ve just agreed. If you both say you need more time together, I’ll ask each of you to describe the evening you pictured. One of you might be thinking of dinner with friends and the other of a quiet night in. I’m interested in how you talk about that difference here with me.</p>
+          <h3>A consultation about a decision</h3>
+          <p>If a job offer means moving cities and you have to give an answer soon, we can spend a meeting on that decision. We’ll sort out what each of you needs to know and which questions are still open.</p>
+          <h3>Regular sessions together</h3>
+          <p>If you keep having the same fight, we can meet regularly. Each week we’ll come back to one moment when you tried to speak to each other differently, even if it didn’t go the way you hoped.</p>
+        </div>
       </section>
 
       <section class="meeting frame" id="meetings" aria-labelledby="meeting-title" tabindex="-1">
@@ -58,13 +108,13 @@
         <img class="room" src="./assets/meeting-room.webp" alt="A sofa and an armchair in a softly lit room" width="960" height="640" loading="lazy">
       </section>
 
-      <section class="paths" aria-labelledby="path-title">
+      <section class="paths" id="start" tabindex="-1" aria-labelledby="path-title">
         <div class="frame">
           <div class="path-picker">
             <h2 id="path-title">Where would you like to start?</h2>
             <div class="path-links">
-              <a class="button button-outline path-link" href="#both-ready">We’re both ready</a>
-              <a class="button button-outline path-link" href="#first-visit-guide" aria-current="true">I’d like to know more</a>
+              <a class="button button-outline path-link" href="#both-ready">We’re ready to talk</a>
+              <a class="button button-outline path-link" href="#first-visit-guide" aria-current="true">Show me the first-visit guide</a>
             </div>
           </div>
 
@@ -85,8 +135,10 @@
                   <dd>No. After the visit, you can talk it over and decide together whether you’d like to meet with me again.</dd>
                 </div>
               </dl>
+              <p class="share-intro">A note you could send with this guide</p>
+              <blockquote class="share-note">“I came across this and thought of us. I haven’t booked anything. Want to read it together tonight?”</blockquote>
               <div class="actions">
-                <button class="button button-outline" id="copy-guide" type="button" data-copied="Guide link copied." data-copy-fallback="You can copy the link below.">Copy guide link</button>
+                <button class="button button-outline" id="copy-guide" type="button" data-copied="Guide link copied." data-copy-fallback="You can copy the link below.">Copy the link to this guide</button>
                 <p class="status" id="copy-status" role="status"></p>
               </div>
               <div class="copy-fallback" id="copy-fallback" hidden>
@@ -100,12 +152,36 @@
             <h3 id="ready-title">Start with a call</h3>
             <div>
               <p>I’ll ask each of you the same question. What would you like to be different the next time you disagree?</p>
+              <p class="ready-note">A small answer is enough. “I’d like us to sit down for dinner after a fight instead of eating separately.” On the call, we can also talk about timing and what you each want to ask before a first visit.</p>
               <div class="actions">
                 <button class="button" type="button" data-consultation aria-haspopup="dialog">How the free call works</button>
                 <a class="text-link" href="#first-visit-guide">Read the first-visit guide</a>
               </div>
             </div>
           </section>
+        </div>
+      </section>
+
+      <section class="together frame answers" id="questions" aria-labelledby="faq-title">
+        <h2 id="faq-title">Before you come in</h2>
+        <div>
+          <details>
+            <summary>Do we need to prepare together?</summary>
+            <p>No. Each of you could think of one small moment from the week that you’d like us to understand better. It’s fine if you pick different moments.</p>
+          </details>
+          <details>
+            <summary>What if we start arguing in the room?</summary>
+            <p>If you start talking over each other, I’ll pause and ask each of you what you most want the other person to hear. You can ask for a few quiet minutes, too.</p>
+          </details>
+          <details>
+            <summary>Can we join a video session from different places?</summary>
+            <p>Yes. You can join on separate devices. Find a spot where you can each speak freely and use headphones if you have them. We’ll make sure everyone can hear before we begin.</p>
+          </details>
+          <details>
+            <summary>What happens after the first visit?</summary>
+            <p>Near the end we’ll choose one moment to watch for at home. If you decide to come back, we’ll start with what you noticed and talk about how often to meet.</p>
+          </details>
+          <a class="text-link" href="#first-visit-guide">Read and share the first-visit guide</a>
         </div>
       </section>
     </main>

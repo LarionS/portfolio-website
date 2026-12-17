@@ -433,3 +433,63 @@ summary { cursor: pointer; }
   .fl-button, .fl-close { border: 1px solid ButtonText; }
   .fl-steps details[open] { border-block-start: 1px solid ButtonText; }
 }
+
+.fl-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block-start: .6em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fl-cobalt);
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  font-size: clamp(1.08rem,1.32vw,1.19rem);
+  font-weight: 610;
+}
+.fl-people { margin-block-start: 0; margin-block-end: clamp(40px, 6vw, 82px); }
+.fl-scenarios {
+  border-block-start: 1px solid var(--fl-rule);
+  padding-block: clamp(35px, 4.4vw, 65px) clamp(44px, 6vw, 94px);
+}
+.fl-scenarios > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 6vw, 85px);
+  margin-block-start: clamp(22px, 3vw, 48px);
+}
+.fl-scenarios h3 { font-size: 1.07rem; color: var(--fl-cobalt); }
+.fl-scenarios blockquote {
+  margin: .45em 0 .65em;
+  font: 480 clamp(1.7rem, 2.45vw, 2.45rem)/1.18 var(--fl-display);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.fl-scenarios p { color: var(--fl-peat); max-inline-size: 53ch; font-size: clamp(1.07rem, 1.25vw, 1.21rem); text-wrap: pretty; }
+.fl-report {
+  background: var(--fl-cobalt-dark);
+  padding: clamp(20px, 4vw, 64px);
+  color: white;
+  align-items: center;
+}
+.fl-report .fl-section-lead p { color: #e5ecf5; }
+.fl-report figure {
+  background: var(--fl-paper);
+  padding: clamp(18px, 3vw, 46px);
+  color: var(--fl-ink);
+  box-shadow: 4px 4px #e3ddd0, 8px 8px #bcb8ad;
+}
+.fl-report figcaption { color: var(--fl-cobalt); font: 500 clamp(1.35rem, 2.4vw, 2.2rem)/1.1 var(--fl-display); }
+.fl-report dl div { margin-block-start: 1.1rem; padding-block-start: .9rem; border-block-start: 1px solid var(--fl-rule); }
+.fl-report dt { font-weight: 680; color: var(--fl-cobalt); margin-block-end: .28em; }
+.fl-report dd { font-size: clamp(1.05rem, 1.24vw, 1.21rem); }
+.fl-answers details summary { grid-template-columns: 1fr 1.1em; font-size: clamp(1.05rem, 1.37vw, 1.23rem); }
+.fl-answers details p { padding-inline-start: clamp(12px, 2vw, 30px); }
+@media (max-width: 760px) {
+  .fl-header { display: block; padding-block-start: 10px; }
+  .fl-nav { justify-content: space-between; gap: 0 .5em; font-size: clamp(.88rem, 3.8vw, 1rem); }
+  .fl-scenarios > div, .fl-people-grid { grid-template-columns: minmax(0, 1fr); }
+  .fl-report { padding-block-end: 30px; }
+}
