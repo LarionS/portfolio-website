@@ -35,6 +35,20 @@ export default defineConfig(({ isSsrBuild }) => ({
     copyPublicDir: !isSsrBuild,
     rollupOptions: isSsrBuild
       ? undefined
-      : { input: { main: "index.html", personal: "portfolio/index.html", templates: "templates.html" } },
+      : {
+          input: {
+            main: "index.html",
+            personal: "portfolio/index.html",
+            templates: "templates.html",
+            therapists: "therapists/index.html",
+            therapistsHebrew: "therapists/he/index.html",
+            stillmere: "therapists/stillmere/index.html",
+            stillmereHebrew: "therapists/stillmere/he/index.html",
+            betweenUs: "therapists/between-us/index.html",
+            betweenUsHebrew: "therapists/between-us/he/index.html",
+            fieldline: "therapists/fieldline/index.html",
+            fieldlineHebrew: "therapists/fieldline/he/index.html",
+          },
+        },
   },
 }));

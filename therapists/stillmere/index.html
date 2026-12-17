@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F0E6">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="description" content="Individual therapy for adults with Yael Sade-Or in Beit HaKerem, Jerusalem, and online. See what a first visit and a free introductory call are like.">
+  <title>Stillmere Therapy · Yael Sade-Or</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./stillmere.css">
+  <script type="module" src="./stillmere.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead shell">
+    <a class="wordmark" href="#top">Stillmere Therapy</a>
+    <nav aria-label="Main">
+      <a href="#meet">Where we meet</a>
+      <a href="#fees">Fees</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="welcome shell" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <p class="eyebrow">Individual therapy for adults</p>
+        <h1 id="welcome-title">Hi, I’m Yael <span class="surname">Sade-Or.</span></h1>
+        <p class="welcome-text">Sometimes it’s only when you’re trying to sleep that you think of everything you wish you’d said. If that’s been happening lately, we can start there.</p>
+        <div class="call-action">
+          <button class="primary" type="button" data-open-call aria-describedby="first-call-details" aria-haspopup="dialog" hidden>What’s the first call like?</button>
+          <p class="call-note" id="first-call-details">15 minutes by phone with Yael · Free</p>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="./yael-1280.webp" srcset="./yael-768.webp 768w, ./yael-1280.webp 1280w" sizes="(max-width: 700px) 92vw, 48vw" width="1280" height="960" fetchpriority="high" alt="Yael sitting in an armchair by the window.">
+      </figure>
+    </section>
+
+    <section class="meeting" id="meet" aria-labelledby="meet-title">
+      <div class="meeting-inner shell">
+        <div class="meeting-heading">
+          <h2 id="meet-title">Where we meet</h2>
+          <p class="meeting-rate"><bdi>₪380</bdi> for a 50-minute session</p>
+        </div>
+        <div class="meeting-option">
+          <h3>In person</h3>
+          <p>Beit HaKerem, Jerusalem. A short walk from the light rail.</p>
+          <p class="meeting-time">Sundays and Tuesdays, <bdi>14:00–18:00</bdi></p>
+        </div>
+        <div class="meeting-option">
+          <h3>Online</h3>
+          <p>Video sessions in English or Hebrew.</p>
+          <p class="meeting-time">Mondays and Wednesdays, <bdi>16:00–19:00</bdi></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit shell" aria-labelledby="visit-title">
+      <header class="section-heading">
+        <h2 id="visit-title">Your first visit</h2>
+        <p>Here’s the room where we’ll talk. You can look around before we meet.</p>
+      </header>
+      <div class="tour" data-active="arriving">
+        <div class="room">
+          <img src="./stillmere-room.webp" srcset="./stillmere-room-960.webp 960w, ./stillmere-room.webp 1920w" sizes="(max-width: 850px) 92vw, 65vw" width="1920" height="792" loading="lazy" alt="Sunlight across an armchair, an olive sofa, and a burgundy rug, seen from the open doorway.">
+          <div class="room-stops" role="group" aria-label="Room tour" hidden>
+            <button type="button" class="hotspot" data-stop="arriving" aria-controls="visit-arriving" aria-pressed="true" aria-label="1. Arriving">1</button>
+            <button type="button" class="hotspot" data-stop="conversation" aria-controls="visit-conversation" aria-pressed="false" aria-label="2. The first session">2</button>
+            <button type="button" class="hotspot" data-stop="next" aria-controls="visit-next" aria-pressed="false" aria-label="3. Before you go">3</button>
+          </div>
+        </div>
+        <div class="visit-guide">
+          <div class="stop-list" role="group" aria-label="Your first visit" hidden>
+            <button type="button" data-stop="arriving" aria-controls="visit-arriving" aria-pressed="true">Arriving</button>
+            <button type="button" data-stop="conversation" aria-controls="visit-conversation" aria-pressed="false">The session</button>
+            <button type="button" data-stop="next" aria-controls="visit-next" aria-pressed="false">Before you go</button>
+          </div>
+          <div class="visit-panels" aria-live="polite" aria-atomic="true">
+            <article id="visit-arriving" data-panel="arriving">
+              <h3>When you arrive</h3>
+              <p>I’ll meet you at the door and show you in. Take whichever seat you like.</p>
+            </article>
+            <article id="visit-conversation" data-panel="conversation">
+              <h3>Once we sit down</h3>
+              <p>I might ask about the last time you went over a conversation in your head. If you lose your train of thought, we can sit quietly for a little while.</p>
+            </article>
+            <article id="visit-next" data-panel="next">
+              <h3>Before you go</h3>
+              <p>I’ll ask what it was like to talk with me. You can take some time to think before deciding about another session.</p>
+            </article>
+          </div>
+          <button class="next-stop quiet" type="button" data-next-stop data-next-label="Next stop" data-restart-label="Start the tour again" hidden>Next stop</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="fees shell" id="fees" aria-labelledby="fees-title">
+      <h2 id="fees-title">Fees</h2>
+      <dl>
+        <div><dt>First call <span>15 minutes by phone</span></dt><dd>Free</dd></div>
+        <div><dt>Individual session <span>50 minutes, in person or online</span></dt><dd><bdi>₪380</bdi></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <a class="wordmark" href="#top">Stillmere Therapy</a>
+    <p>Yael Sade-Or · Jerusalem and online</p>
+  </footer>
+
+  <dialog aria-labelledby="call-title" aria-describedby="call-note">
+    <h2 id="call-title">Our first call</h2>
+    <p class="dialog-details">15 minutes by phone with Yael · Free</p>
+    <p data-call-intro>I might start by asking, “What’s been on your mind this week?” You can tell me a little about it or ask me a question first.</p>
+    <div data-call-agenda tabindex="-1" hidden>
+      <h3>Questions you can ask me</h3>
+      <dl class="call-questions">
+        <div><dt>“What if I don’t know how to begin?”</dt><dd>We can pick one moment from the past week and begin there.</dd></div>
+        <div><dt>“Do I have to decide about a session on the call?”</dt><dd>You can think about it afterwards and decide when you’re ready.</dd></div>
+      </dl>
+    </div>
+    <p id="call-note" class="dialog-note">This is an example. No call was scheduled.</p>
+    <div class="dialog-actions">
+      <button class="primary" type="button" data-show-agenda>Questions you can ask me</button>
+      <button class="quiet" type="button" data-close-call autofocus>Close</button>
+    </div>
+  </dialog>
+</body>
+</html>
+
