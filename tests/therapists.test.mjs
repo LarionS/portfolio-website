@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
@@ -19,9 +20,16 @@ test("the eight unlisted pages have local assets and stay in the requested langu
       assert.match(html, /<meta name="robots" content="noindex,/);
       assert.doesNotMatch(html, /<form\b|analytics-|\/therapy-demos\//i);
       for (const [, url] of html.matchAll(/(?:href|src|srcset)="(\/[^" ,]+)"/g)) {
-        assert.ok(existsSync(join("dist", url.split("#")[0])), `${path} links to missing ${url}`);
+        assert.ok(existsSync(join("dist", url.split(/[?#]/)[0])), `${path} links to missing ${url}`);
       }
       if (path === landing) {
+        // The public WebPs have stable paths. Keep cached site and social previews in sync.
+        const previews = [...html.matchAll(/(\/assets\/therapists\/[\w-]+\.webp)([^"]*)"/g)];
+        assert.equal(previews.length, 7);
+        for (const [, file, query] of previews) {
+          const hash = createHash("sha256").update(readFileSync(join("dist", file))).digest("hex");
+          assert.equal(query, `?v=${hash.slice(0, 10)}`, file);
+        }
         const links = new Set([...html.matchAll(/href="(\/therapists\/[^"]+)"/g)].map((match) => match[1]));
         const features = ["#armchair", "#first-visit-guide", "#fees"];
         assert.deepEqual(links, new Set(examples.flatMap((url, index) => [url, url + features[index]])));
