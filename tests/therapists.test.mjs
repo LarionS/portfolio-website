@@ -44,9 +44,24 @@ test("the sixteen unlisted pages have local assets and stay in the requested lan
         if (!about) assert.deepEqual(links, new Set([landing + "about/", ...examples.flatMap((url, index) => [url, url + features[index]])]));
         const emails = [...html.matchAll(/href="(mailto:[^"]+)"/g)].map(([, href]) => new URL(href.replaceAll("&amp;", "&")));
         assert.equal(emails.length, 2);
-        for (const mail of emails) assert.equal(mail.pathname, "alexey@playframe.studio");
+        for (const mail of emails) {
+          assert.equal(mail.pathname, "alexey@playframe.studio");
+          assert.ok([...mail.searchParams.keys()].every((key) => key === "subject" || key === "body"));
+        }
         assert.ok(emails[0].searchParams.get("subject"));
-        assert.match(emails[0].searchParams.get("body"), lang === "he" ? /שאלה שחוזרת אצלי/ : /One question I often hear/);
+        const draft = emails[0].searchParams.get("body");
+        if (about) {
+          assert.match(draft, lang === "he" ? /שאלה שחוזרת אצלי/ : /One question I often hear/);
+        } else {
+          const text = html.split("<main")[1].split("</main>")[0];
+          assert.match(text, lang === "he" ? /אלכסיי.*לריון.*אפליקציות/ : /Alexey.*Larion.*apps/);
+          assert.match(text, /href="#workflow"[\s\S]*id="workflow"/);
+          assert.match(text, lang === "he" ? /ניהול לקוחות/ : /client relationship management/);
+          const services = lang === "he" ? [/אוטומצי/, /בינה מלאכותית/, /CRM/, /אתר/] : [/automat/i, /\bAI\b/, /CRM/, /website/i];
+          for (const phrase of services) assert.match(text, phrase);
+          assert.match(draft, lang === "he" ? /היי אלכסיי,[\s\S]*לפשט[\s\S]*קישור לאתר \(לא חובה\)/ : /Hi Alexey,[\s\S]*make easier[\s\S]*Website link \(optional\)/);
+          assert.doesNotMatch(draft, /CRM|\bAI\b|אוטומצי/);
+        }
         assert.match(html, />alexey@playframe\.studio<\/a>/);
       } else {
         assert.doesNotMatch(html, /href="(?:mailto:|tel:|https?:)|<input(?![^>]*\breadonly\b)/i);
