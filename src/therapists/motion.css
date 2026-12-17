@@ -1,0 +1,139 @@
+/* Only loaded by the therapist pages. No global scroll rule, so an external deep link lands immediately. */
+:root {
+  --settle: cubic-bezier(.2,.75,.2,1);
+  --accent: var(--blue, var(--rust, var(--fl-cobalt)));
+  --nudge: 4px;
+}
+:root[dir=rtl] { --nudge: -4px; }
+:where(a, button, summary) { -webkit-tap-highlight-color: color-mix(in srgb, currentColor 10%, transparent); }
+:where(main, section, article, footer)[id]:not(#top) { scroll-margin-block-start: 22px; }
+:where(main, section, article, footer, header, body, .tour, .fees)[tabindex="-1"]:focus-visible {
+  outline: 0;
+}
+details[data-folding] { overflow: clip; box-sizing: border-box; }
+html:has(details[data-folding]) { overflow-anchor: none; }
+summary { touch-action: manipulation; min-block-size: 44px; }
+summary:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+summary:not(:has(svg)) {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+summary::-webkit-details-marker { display: none; }
+summary:not(:has(svg))::after {
+  content: "";
+  display: block;
+  flex: none;
+  inline-size: .48em;
+  block-size: .48em;
+  margin-inline-end: .4em;
+  border-inline-end: 2px solid;
+  border-block-end: 2px solid;
+  rotate: 45deg;
+}
+[dir=rtl] summary:not(:has(svg))::after { rotate: -45deg; }
+details[open]:not([data-folding=close]) > summary:not(:has(svg))::after { rotate: 225deg; }
+[dir=rtl] details[open]:not([data-folding=close]) > summary:not(:has(svg))::after { rotate: -225deg; }
+details[data-folding=close][open] summary svg { transform: rotate(0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Animate the destination itself. Cross-document snapshots are unreliable when
+     a deep link lands in a section that mounts after initial navigation. */
+  main > :first-child, .tour:target .visit-guide, .path-detail:target > h3 {
+    animation: turn-in 280ms var(--settle);
+  }
+  @keyframes turn-in { from { opacity: .78; translate: 0 5px; } }
+
+  :is(a, button, summary, .action, .cover, .full-site, .stage, details, .profile-link) {
+    transition: color .2s, background-color .22s, border-color .2s, box-shadow .27s,
+      scale .21s var(--settle), translate .24s var(--settle), opacity .18s, text-decoration-color .18s;
+  }
+  :is(summary svg, a svg, button svg), summary::after,
+  .tour-strip i, .dialogue span, .report-sheet, .voices blockquote, .profile-photo img {
+    transition: rotate .34s var(--settle), transform .32s var(--settle), translate .34s var(--settle),
+      scale .38s var(--settle), color .2s;
+  }
+  :is(.button, .primary, .fl-button, .action):is(:focus-visible, :hover),
+  .preview:is(:hover,:focus-visible) .action {
+    box-shadow: 0 6px 14px -8px #101123a1;
+    translate: 0 -2px;
+  }
+  :is(.button, button, .full-site, .cover, .text-link, .fl-link, .wordmark, .profile-link):active,
+  .preview:active .action { scale: .975; transition-duration: 75ms; }
+  :is(.button, .fl-button, .primary):active, .preview:active .action { translate: 0 1px; box-shadow: none; }
+  summary:active, header nav a:active { opacity: .62; transition-duration: 70ms; }
+  .hotspot[aria-pressed=true] { scale: 1.09; }
+  .hotspot:active { scale: .92; }
+  :is(.stop-list, .room-stops) button { transition-duration: .29s; }
+  @keyframes page-note { from { opacity: .28; translate: 0 8px; } }
+  @keyframes slip { from { opacity: .5; translate: var(--nudge) 6px; rotate: .45deg; } }
+  .visit-panels article:not([hidden]), [data-call-agenda]:not([hidden]),
+  .status:not(:empty), .copy-fallback:not([hidden]), :target:is(.fl-fees,.fl-report,.profile-section) > :last-child {
+    animation: page-note .34s var(--settle);
+  }
+  .path-detail:not([hidden]) > div { animation: slip .38s var(--settle); }
+  .voices blockquote:nth-child(2) { transition-delay: 35ms; }
+  dialog {
+    opacity: 0;
+    translate: 0 10px;
+    scale: .987;
+    transition: opacity .18s ease-out, translate .2s var(--settle), scale .21s var(--settle),
+      display .2s allow-discrete, overlay .2s allow-discrete;
+  }
+  dialog::backdrop { opacity: 0; transition: opacity .2s, display .2s allow-discrete, overlay .2s allow-discrete; }
+  dialog[open] { opacity: 1; translate: 0; scale: 1; }
+  dialog[open]::backdrop { opacity: 1; }
+  @starting-style {
+    dialog[open] { opacity: 0; translate: 0 14px; scale: .98; }
+    dialog[open]::backdrop { opacity: 0; }
+  }
+  @media (hover: hover) {
+    :is(.fl-link, .full-site, .preview, .profile-link, .fl-button):is(:hover,:focus-visible) svg {
+      translate: var(--nudge) -2px;
+    }
+    .cover:hover .subject svg, header .button:hover svg { translate: 0 3px; }
+    :is(.end,.fl-footer) a:hover svg { translate: 0 -3px; }
+    .cover:hover .tour-strip i:nth-child(2) { scale: 1.18; }
+    .cover:hover .dialogue span:first-child, .voices:hover blockquote:first-child { translate: 0 -4px; rotate: -1.4deg; }
+    .cover:hover .dialogue span:last-child, .voices:hover blockquote:last-child { translate: 0 4px; rotate: 1.2deg; }
+    .cover:hover .report-sheet { translate: 0 -5px; }
+    .profile-photo:hover img { scale: 1.026; }
+    header nav a:hover, .studio-nav:hover { translate: 0 -1.5px; }
+    summary:hover { background-color: color-mix(in srgb, currentColor 5%, transparent); }
+  }
+}
+
+.profile-link {
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  margin-block-start: .8em;
+  font-size: 1.02em;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.profile-link:hover { text-decoration-thickness: .14em; }
+:where(.masthead,.fl-header) a { touch-action: manipulation; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { translate: 0 10px; opacity: .78; } }
+  @keyframes unfold { from { opacity: .7; scale: .982; } }
+  @keyframes settle-paper { from { rotate: -1.8deg; translate: -4px 6px; } }
+  .stage .in-view, .fl-report .in-view { animation: unfold .46s var(--settle); }
+  blockquote.in-view { animation: rise .48s var(--settle); }
+  .voices.in-view blockquote { animation: settle-paper .46s var(--settle); }
+  .voices.in-view blockquote:nth-child(2) { animation-delay: .06s; animation-fill-mode: backwards; }
+  .fl-person { transition: color .2s, text-underline-offset .25s; }
+  .fl-person:hover { text-underline-offset: .27em; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open][data-closing], dialog[open][data-closing]::backdrop { opacity: 0; transition-duration: .15s; }
+  dialog[open][data-closing] { translate: 0 7px; scale: .99; }
+}

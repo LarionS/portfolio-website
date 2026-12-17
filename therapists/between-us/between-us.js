@@ -1,3 +1,4 @@
+import { dismiss } from "/src/therapists/motion.ts";
 const pathLinks = [...document.querySelectorAll(".path-link")];
 const defaultPath = "first-visit-guide";
 
@@ -41,9 +42,12 @@ for (const link of document.querySelectorAll("a[href^='#']")) {
 
 const consultation = document.getElementById("consultation");
 for (const button of document.querySelectorAll("[data-consultation]")) {
-  button.addEventListener("click", () => consultation.showModal());
+  button.addEventListener("click", () => {
+    button.focus({ preventScroll: true });
+    consultation.showModal();
+  });
 }
-consultation.querySelector("[data-close-consultation]").addEventListener("click", () => consultation.close());
+consultation.querySelector("[data-close-consultation]").addEventListener("click", () => dismiss(consultation));
 
 const copyButton = document.getElementById("copy-guide");
 const copyStatus = document.getElementById("copy-status");
@@ -63,7 +67,8 @@ copyButton.addEventListener("click", async () => {
     guideField.value = guideUrl.href;
     copyFallback.hidden = false;
     copyStatus.textContent = copyButton.dataset.copyFallback;
-    guideField.focus();
+    guideField.focus({ preventScroll: true });
+    guideField.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     guideField.select();
   }
 });

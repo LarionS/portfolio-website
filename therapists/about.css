@@ -1,0 +1,168 @@
+body { --space: clamp(3.2rem,6vw,6.5rem); --copy: clamp(1.1rem,1.45vw,1.35rem); }
+main :is(h1,h2,blockquote) { text-wrap: balance; }
+main p { text-wrap: pretty; max-inline-size: 56ch; }
+main p + p { margin-block-start: .9em; }
+main details { margin-block-start: .8em; }
+main details + details { margin-block-start: 0; }
+main summary { font-weight: 620; cursor: pointer; line-height: 1.38; }
+.profile-photo { margin: 0; overflow: hidden; }
+.profile-photo img { display: block; width: 100%; height: auto; }
+.next-mark { width: 1.1em; height: 1.1em; flex-shrink: 0; }
+[dir=rtl] .next-mark { transform: scaleX(-1); }
+.about-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5em 1em;
+  padding-block: 1.2em;
+  border-block-start: 1px solid color-mix(in srgb,currentColor 23%,transparent);
+}
+.about-end .profile-link { margin: 0; font-size: 1rem; }
+.about-end .wordmark, .about-end .fl-brand { font-size: 1.55rem; }
+.about-end .profile-link::after { content: "↑"; }
+:where(.studio-start,.studio-people,.studio-edit .wrap,.studio-questions,.yael-lead,.nadav-lead,.nadav-scene .frame,.nadav-room,.field-lead,.field-person,.field-hours) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  align-items: center;
+  gap: 7%;
+  padding-block: var(--space);
+  font-size: var(--copy);
+  line-height: 1.56;
+}
+:where(.studio-start,.yael-lead,.nadav-lead,.field-lead) {
+  padding-block: clamp(2.3rem,4.4vw,5rem) var(--space);
+}
+:is(.studio-lead,.yael-lead,.nadav-lead,.field-lead) h1 { margin-block: .33em .38em; }
+:where(.studio-lead,.yael-lead,.nadav-lead,.field-lead) h1+p { max-inline-size: 43ch; }
+.studio-start { grid-template-columns: 1.12fr 1fr; row-gap: var(--space); padding-block-end: 0; }
+.studio-start .studio-people { grid-row: 2; grid-column: 1 / -1; }
+.studio-proof { grid-column: 2; grid-row: 1; }
+.studio-lead h1 { font-size: clamp(3.5rem,6.8vw,7.25rem); }
+[lang=he] .studio-lead h1 { font-size: clamp(3.3rem,5.5vw,6.2rem); }
+.profile-kicker { color: var(--blue); font-weight: 650; font-size: .94em; }
+.studio-proof {
+  background: linear-gradient(#190e0744,#190e077a), url('./stillmere/stillmere-room-960.webp') center/cover;
+  padding: 7% 9% 5%;
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.2rem,2vw,2.2rem);
+  color: white;
+  font-size: .94em;
+  font-weight: 600;
+}
+.studio-proof span { display: flex; gap: .5em; align-items: center; text-shadow: 0 1px 3px #170601; }
+.studio-proof img { width: min(93%,375px); box-shadow: 0 18px 40px #1a0a094d; border-radius: 6px; }
+@media (prefers-reduced-motion:no-preference) {
+  .studio-proof img { transition: translate .42s var(--settle); }
+  .studio-proof:hover img { translate: 0 -5px; }
+  .studio-proof:active img { translate: 0 0; }
+}
+.about-showcase main h2 {
+  font: 480 clamp(2.85rem,4.75vw,5.2rem)/1.05 var(--display);
+  letter-spacing: -.048em;
+  margin-block-end: .37em;
+}
+[lang=he] .about-showcase main h2 { font-weight: 540; line-height: 1.12; letter-spacing: -.02em; }
+.studio-people, .studio-edit .wrap, .studio-questions { align-items: start; }
+.studio-people { border-top: 1px solid var(--rule); }
+.studio-people h2 { color: var(--blue); }
+.studio-edit { background: #e8e8fd; }
+.studio-edit blockquote { margin: 0 0 .85em; font-size: 1.42em; letter-spacing: -.025em; line-height: 1.27; font-weight: 580; }
+.studio-questions details, .field-person details { margin: 0; border-bottom: 1px solid var(--rule,var(--fl-rule)); }
+.studio-questions summary,.field-person summary { padding-block: 1.1em; }
+.studio-questions details p,.field-person details p { padding-block-end: 1.15em; }
+.yael-lead { grid-template-columns: 1fr 1.12fr; }
+.yael-lead h1 { font: 400 clamp(3.75rem,6.3vw,6.8rem)/.99 var(--serif); letter-spacing: -.057em; }
+[lang=he] .yael-lead h1 { letter-spacing: normal; font-size: clamp(3.8rem,6.75vw,7.4rem); }
+.yael-lead .profile-photo { border-start-end-radius: 46% 38%; }
+.yael-lead .profile-photo img { aspect-ratio: 1.07; object-fit: cover; object-position: 42% center; }
+.yael-lead p:not(.eyebrow) { max-inline-size: 43ch; }
+.yael-room { position: relative; }
+.yael-room img { aspect-ratio: 3.25; object-fit: cover; }
+.yael-room .profile-link { position: absolute; bottom: 8%; inset-inline-start: var(--gutter); background: var(--paper); padding: .78em 1.2em; border-radius: 2px; }
+.yael-end { background: var(--panel); }
+.yael-end .letter { border: none; }
+.about-stillmere .profile-section details:first-of-type { margin-block-start: 1.5em; border-top: 1px solid var(--line); }
+.nadav-lead { grid-template-columns: 1.22fr .78fr; padding-block-end: 0; }
+@media (min-width: 761px) {
+  /* The paper edge rises 3.5vw over the portrait. Leave the text on clear paper. */
+  .nadav-lead > div { padding-block-end: calc(3.5vw + 28px); }
+}
+.nadav-lead .profile-link { position: relative; z-index: 1; }
+.nadav-lead h1 {
+  font: 700 clamp(3.5rem,6.2vw,6.6rem)/.99 var(--display);
+  letter-spacing: var(--headline-tracking);
+}
+.nadav-lead em { color: var(--rust); }
+[lang=he] .nadav-lead em { font-style: normal; }
+.nadav-lead .profile-photo { position: relative; rotate: 2.5deg; border: 10px solid var(--light); box-shadow: 0 12px 27px #2d16131a; width: 94%; }
+.nadav-lead img { aspect-ratio: .92; object-fit: cover; object-position: center 22%; }
+.nadav-scene { position: relative; isolation: isolate; padding-top: clamp(105px,13vw,235px); }
+.nadav-scene::before {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  content: "";
+  inset: -3.5vw 0 auto;
+  height: clamp(145px,20vw,315px);
+  background: url('./between-us/assets/paper-routes.webp') center 48%/cover;
+  mask-image: linear-gradient(transparent, black 16%,black 80%,transparent);
+}
+.nadav-scene .voices { margin-block: 1.75em 0; }
+.nadav-method details:first-of-type { margin-block-start: 1.3em; }
+.nadav-room { border-block-start: 1px solid var(--rule); }
+.nadav-room h2 { margin-block-end: .4em; }
+.nadav-room .button { gap: .5em; margin-block-start: 1.4em; font-size: .92em; margin-inline-end: 1em; }
+.field-lead { grid-template-columns: .9fr 1.1fr; }
+.field-lead h1 { font: 460 clamp(3.1rem,5.35vw,5.8rem)/1.02 var(--fl-display); letter-spacing: -.054em; }
+[lang=he] .field-lead h1 { font-weight: 550; letter-spacing: -.018em; }
+.field-lead .profile-photo { border-radius: 4px; }
+.field-jumps { display: flex; gap: 0 1.4em; flex-wrap: wrap; }
+.field-note { background-color: var(--fl-cobalt); color: var(--fl-paper); padding-block: clamp(3rem,5vw,5.5rem); }
+.field-note .fl-wrap { display: grid; grid-template-columns: 1fr 2.7fr; gap: 7%; }
+.field-note p { font-size: 1.06rem; font-weight: 620; margin-block-start: .35em; }
+.field-note blockquote { font: 400 clamp(2rem,3vw,3.4rem)/1.16 var(--fl-display); letter-spacing: -.025em; margin: 0; }
+.field-person,.field-hours { align-items: start; grid-template-columns: .8fr 1.2fr; }
+.field-person h2 { margin-block-start: .24em; }
+.field-person + .field-person,.field-hours { border-block-start: 1px solid var(--fl-rule); }
+.field-person details { margin-block-start: .65em; color: var(--fl-cobalt); }
+.field-person details p { color: var(--fl-peat); }
+.field-hours .fl-button { margin-block-start: 1.45em; text-decoration: none; }
+
+@media (max-width: 1000px) {
+  .yael-lead h1 { font-size: clamp(3rem,6.9vw,4.4rem); }
+  .field-lead h1 { font-size: 5vw; }
+  .nadav-lead h1 { font-size: clamp(3rem,6vw,4rem); }
+  .nadav-lead .profile-photo img { aspect-ratio: .8; }
+}
+@media (max-width: 760px) {
+  .studio-start,.studio-people,.studio-edit .wrap,.studio-questions,.yael-lead,.nadav-lead,.nadav-scene .frame,.nadav-room,.field-lead,.field-person,.field-hours,.field-note .fl-wrap {
+    grid-template-columns: minmax(0,1fr);
+    gap: 1.45rem;
+    font-size: 1.08rem;
+  }
+  .studio-start, .yael-lead,.nadav-lead,.field-lead { padding-block-start: clamp(1.55rem,5vw,2.9rem); gap: 1.1rem; }
+  .studio-people { padding-block: 1.7rem .9rem; }
+  .studio-proof { grid-column: 1; grid-row: 3; margin-block-end: 2.7rem; }
+  .about-showcase .studio-lead h1 { font-size: clamp(2.75rem,11.2vw,4.8rem); }
+  [lang=he] .about-showcase .studio-lead h1 { font-size: clamp(2.25rem,9.45vw,4.4rem); }
+  .about-showcase main h2 { font-size: clamp(2.25rem,8.7vw,3.5rem); margin-block-end: .2em; }
+  .about-showcase .studio-proof img { width: min(100%,350px); }
+  .about-stillmere .yael-lead h1 { font-size: clamp(2.9rem,11.9vw,5rem); }
+  .yael-lead .profile-photo img { aspect-ratio: 1.34; }
+  .yael-room img { aspect-ratio: 1.13; object-position: 34% 50%; }
+  .nadav-lead h1 { font-size: clamp(2.78rem,10.85vw,4.25rem); margin-block-end: .43em; }
+  .nadav-lead .profile-photo { width: min(93%,415px); justify-self: center; border-width: 7px; }
+  .nadav-lead .profile-photo img { aspect-ratio: 1.08; }
+  .nadav-scene::before { top: -32px; }
+  .nadav-scene { padding-block-start: 60px; }
+  .nadav-scene .voices { margin-block-end: 1.1em; }
+  .about-between-us main h2 { font-size: clamp(2.28rem,9vw,3.55rem); }
+  .nadav-room .button { margin-inline-end: 0; display: flex; width: fit-content; }
+  .field-lead h1 { font-size: clamp(2.45rem,10.1vw,4.3rem); }
+  .field-hours h2,.field-person h2 { font-size: clamp(2.1rem,8vw,3rem); }
+  .about-fieldline .fl-header .fl-nav { display: flex; flex-wrap: nowrap; font-size: clamp(.83rem,3.7vw,1rem); }
+  .about-end .wordmark,.about-end .fl-brand { font-size: 1.23rem; }
+  .about-end .profile-link { font-size: .9rem; }
+}

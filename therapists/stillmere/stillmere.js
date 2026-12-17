@@ -1,3 +1,4 @@
+import { dismiss } from "/src/therapists/motion.ts";
 const tour = document.querySelector(".tour");
 const stopButtons = [...tour.querySelectorAll("[data-stop]")];
 const panels = [...tour.querySelectorAll("[data-panel]")];
@@ -49,6 +50,7 @@ for (const button of document.querySelectorAll("[data-open-call]")) {
     intro.hidden = false;
     agenda.hidden = true;
     showAgenda.hidden = false;
+    button.focus({ preventScroll: true });
     call.showModal();
   });
   button.hidden = false;
@@ -59,4 +61,4 @@ showAgenda.addEventListener("click", () => {
   showAgenda.hidden = true;
   agenda.focus();
 });
-call.querySelector("[data-close-call]").addEventListener("click", () => call.close());
+call.querySelector("[data-close-call]").addEventListener("click", () => dismiss(call));

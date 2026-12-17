@@ -14,9 +14,8 @@
     <meta property="og:url" content="https://playframe.studio/therapists/">
     <meta property="og:image" content="https://playframe.studio/assets/therapists/stillmere-en.webp?v=91aec458ce">
     <link rel="icon" href="/mark.svg">
-    <link rel="preload" as="font" href="/assets/therapists/fonts/newsreader.woff2" type="font/woff2" crossorigin>
-    <link rel="preload" as="font" href="/assets/therapists/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/therapists/showcase.css">
+    <script type="module" src="/src/therapists/motion.ts"></script>
   </head>
   <body id="top">
     <svg class="defs" aria-hidden="true">
@@ -27,7 +26,7 @@
     <a class="skip" href="#main">Skip to content</a>
     <header class="wrap">
       <a class="logo" dir="ltr" href="#top" aria-label="Playframe"><svg aria-hidden="true"><use href="#brand"/></svg><span>playframe<span>.</span></span></a>
-      <p>Website design for therapists and psychologists</p>
+      <p><span>Website design for therapists and psychologists</span><a class="studio-nav" href="/therapists/about/">About us</a></p>
       <a class="button" href="#contact">Contact Alexey <svg aria-hidden="true"><use href="#down"/></svg></a>
     </header>
 
@@ -79,7 +78,7 @@
           <div class="access">
             <a class="preview" href="/therapists/stillmere/#armchair">
               <div class="stage">
-                <picture>
+                <picture style="--phone-ratio: 390 / 426">
                   <source media="(max-width: 760px)" srcset="/assets/therapists/stillmere-detail-en.webp?v=05bf76cf9e" width="390" height="426">
                   <img src="/assets/therapists/stillmere-en.webp?v=91aec458ce" width="590" height="479" alt="The second stop in the room tour shows how Yael might open a conversation." loading="lazy">
                 </picture>
@@ -101,7 +100,7 @@
           <div class="access">
             <a class="preview" href="/therapists/between-us/#first-visit-guide">
               <div class="stage">
-                <picture>
+                <picture style="--phone-ratio: 390 / 270">
                   <source media="(max-width: 760px)" srcset="/assets/therapists/between-us-detail-en.webp?v=9fe415fb55" width="390" height="270">
                   <img src="/assets/therapists/between-us-en.webp?v=a0ce885897" width="590" height="244" alt="A suggested message to send with the guide to a first visit." loading="lazy">
                 </picture>
@@ -123,7 +122,7 @@
           <div class="access">
             <a class="preview" href="/therapists/fieldline/#fees">
               <div class="stage">
-                <picture>
+                <picture style="--phone-ratio: 390 / 285">
                   <source media="(max-width: 760px)" srcset="/assets/therapists/fieldline-detail-en.webp?v=79c06d6912" width="390" height="285">
                   <img src="/assets/therapists/fieldline-en.webp?v=6821456ded" width="590" height="252" alt="The fee includes the interview, evaluation, written report and feedback meeting." loading="lazy">
                 </picture>

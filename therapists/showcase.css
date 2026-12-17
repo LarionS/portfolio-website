@@ -405,3 +405,20 @@ footer .button:hover { background: white; color: var(--ink); }
 @media (max-width: 360px) {
   [lang=he] header .button svg { display: none; }
 }
+
+header p { display: flex; align-items: center; justify-content: space-between; gap: clamp(12px, 3vw, 48px); }
+.studio-nav { display: inline-flex; align-items: center; min-height: 44px; flex-shrink: 0; text-decoration: underline; }
+.studio-nav:hover { color: var(--blue); text-decoration-thickness: .13em; }
+@media (max-width:860px) {
+  header p { gap: 10px; padding-top: 6px; }
+  header p span { text-wrap: balance; }
+}
+@media (max-width:415px) {
+  header p { font-size: .81rem; }
+  header p .studio-nav { color: var(--ink); }
+}
+
+/* Reserve the phone crop even before a lazy picture is decoded. */
+@media (max-width: 760px) {
+  .stage picture { width: 100%; aspect-ratio: var(--phone-ratio); }
+}

@@ -493,3 +493,10 @@ summary { cursor: pointer; }
   .fl-scenarios > div, .fl-people-grid { grid-template-columns: minmax(0, 1fr); }
   .fl-report { padding-block-end: 30px; }
 }
+
+.fl-person { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.fl-person:is(:hover,:focus-visible) { color: var(--fl-cobalt); }
+@media (max-width:550px) {
+  .fl-header .fl-nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .fl-nav a { justify-content: center; }
+}

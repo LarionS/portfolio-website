@@ -531,3 +531,8 @@ details p { padding-block-end: 1.1em; }
   .conversation, .together { grid-template-columns: 1fr; }
   .conversation h2, .together h2 { font-size: clamp(2.25rem, 10vw, 3.6rem); }
 }
+
+@media (max-width: 425px) {
+  .masthead nav { gap: 0 .4em; }
+  .masthead nav a { font-size: clamp(.81rem,3.72vw,.95rem); }
+}

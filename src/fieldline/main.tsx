@@ -1,3 +1,4 @@
+import { dismiss } from "../therapists/motion";
 import { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { ArrowRightIcon, ArrowUpIcon, CaretDownIcon, MapPinIcon, VideoCameraIcon, XIcon } from "@phosphor-icons/react";
@@ -36,6 +37,7 @@ function Fieldline() {
       <header id="top" className="fl-header fl-wrap" tabIndex={-1}>
         <a className="fl-brand" href="#top">{copy.brand}</a>
         <nav className="fl-nav" aria-label={copy.navigation}>
+          <a href="./about/">{copy.navAbout}</a>
           <a href="#meet">{copy.navMeet}</a>
           <a href="#assessment">{copy.navProcess}</a>
           <a href="#report">{copy.navReport}</a>
@@ -78,9 +80,9 @@ function Fieldline() {
         <section className="fl-people" aria-labelledby="people-heading">
           <h2 id="people-heading">{copy.peopleHeading}</h2>
           <div className="fl-people-grid">
-            {copy.people.map(({name, role, note}) => (
+            {copy.people.map(({name, role, note}, index) => (
               <article key={name}>
-                <h3>{name}</h3>
+                <h3><a className="fl-person" href={index === 0 ? "./about/#noa" : "./about/#amir"}>{name}</a></h3>
                 <p className="fl-role">{role}</p>
                 <p>{note}</p>
               </article>
@@ -88,7 +90,7 @@ function Fieldline() {
           </div>
         </section>
 
-                <section id="meet" className="fl-meeting" aria-labelledby="meet-heading" tabIndex={-1}>
+        <section id="meet" className="fl-meeting" aria-labelledby="meet-heading" tabIndex={-1}>
           <div className="fl-meeting-copy">
             <h2 id="meet-heading">{copy.meetingHeading}</h2>
             <div className="fl-meeting-options">
@@ -107,7 +109,7 @@ function Fieldline() {
           <img className="fl-room" src={roomPhoto} width="1000" height="667" alt={copy.roomAlt} />
         </section>
 
-<section id="assessment" className="fl-process fl-split" aria-labelledby="process-heading" tabIndex={-1}>
+        <section id="assessment" className="fl-process fl-split" aria-labelledby="process-heading" tabIndex={-1}>
           <div className="fl-section-lead">
             <h2 id="process-heading">{copy.processHeading}</h2>
             <p>{copy.processIntro}</p>
@@ -200,7 +202,7 @@ function Fieldline() {
       >
         <div className="fl-dialog-top">
           <h2 id="call-heading">{copy.dialogHeading}</h2>
-          <button className="fl-close" type="button" aria-label={copy.close} onClick={() => callDialog.current?.close()}>
+          <button className="fl-close" type="button" aria-label={copy.close} onClick={() => dismiss(callDialog.current)}>
             <XIcon aria-hidden="true" />
           </button>
         </div>

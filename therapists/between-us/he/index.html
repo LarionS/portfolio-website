@@ -4,20 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="description" content="ייעוץ זוגי עם נדב ברן בגבעתיים ובשיחת וידאו. מה קורה בשיחת היכרות של 15 דקות ללא תשלום ואיך נראית הפגישה הראשונה.">
+    <meta name="description" content="ייעוץ זוגי עם נדב ברן בגבעתיים ובשיחת וידאו. מה קורה בשיחת היכרות של 20 דקות ללא תשלום ואיך נראית הפגישה הראשונה.">
     <meta name="theme-color" content="#f6e5d7">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../between-us.css">
     <script type="module" src="../between-us.js"></script>
     <title>בינינו | ייעוץ זוגי בגבעתיים</title>
+    <script type="module" src="/src/therapists/motion.ts"></script>
   </head>
   <body id="top">
     <a class="skip-link button" href="#main">דילוג לתוכן</a>
     <header class="masthead frame">
       <a class="wordmark" href="#top">בינינו</a>
       <nav aria-label="ניווט ראשי">
+        <a href="/therapists/between-us/he/about/">עליי</a>
         <a href="#approach">איך נעבוד</a>
-        <a href="#meetings">איפה נפגשים</a>
+        <a href="#meetings">מיקום</a>
         <a href="#fees">עלויות</a>
         <a href="#start">איך מתחילים</a>
       </nav>
@@ -31,7 +33,7 @@
             <h1 id="hero-title">שוב אותו ויכוח?</h1>
             <p class="introduction">אני <strong>נדב ברן</strong>. לפעמים אחד מכם רוצה לדבר על זה עכשיו, והשני צריך רגע להירגע. בפגישה הראשונה אשאל כל אחד מכם מה עובר עליו ברגע הזה.</p>
             <button class="button" type="button" data-consultation aria-haspopup="dialog">מה קורה בשיחת ההיכרות?</button>
-            <p class="call-detail">15 דקות בטלפון, ללא תשלום · לבד או ביחד</p>
+            <p class="call-detail">20 דקות בטלפון, ללא תשלום · לבד או ביחד</p>
           </div>
           <img class="portrait" src="../assets/nadav-baran.webp" alt="נדב ברן יושב ליד החלון" width="840" height="1050" fetchpriority="high">
         </div>
@@ -83,6 +85,7 @@
           <p>אם קיבלתם הצעת עבודה בעיר אחרת וצריך להחזיר תשובה בקרוב, אפשר להקדיש פגישה להתלבטות. נשאל מה כל אחד מכם צריך לדעת לפני שמחליטים ואילו שאלות עוד פתוחות.</p>
           <h3>ייעוץ זוגי מתמשך</h3>
           <p>כשאותו ויכוח חוזר, נוכל להיפגש באופן קבוע. בכל פעם נחזור לרגע אחד מהשבוע שבו ניסיתם לדבר אחרת. גם אם זה לא הלך כמו שקיוויתם, ננסה להבין יחד מה קרה שם.</p>
+          <a class="profile-link" href="/therapists/between-us/he/about/">עוד עליי ועל העבודה עם זוגות</a>
         </div>
       </section>
 
@@ -92,17 +95,17 @@
           <dl class="meeting-options">
             <div>
               <dt>בשכונת בורוכוב, גבעתיים</dt>
-              <dd>בימי ראשון ושלישי אחר הצהריים.</dd>
+              <dd>ימי שני וחמישי, <bdi dir="ltr">16:00–20:30</bdi>.</dd>
             </div>
             <div>
               <dt>בשיחת וידאו</dt>
-              <dd>בימי שני ורביעי בערב.</dd>
+              <dd>ימי שישי בבוקר, <bdi dir="ltr">09:00–13:00</bdi>.</dd>
             </div>
           </dl>
           <div class="fees" id="fees" tabindex="-1">
             <h3>עלויות</h3>
-            <p>שיחת היכרות, 15 דקות <strong>ללא תשלום</strong></p>
-            <p>פגישה זוגית, 50 דקות <strong>420 ש״ח</strong></p>
+            <p>שיחת היכרות, 20 דקות <strong>ללא תשלום</strong></p>
+            <p>פגישה זוגית, 60 דקות <strong>420 ש״ח</strong></p>
           </div>
         </div>
         <img class="room" src="../assets/meeting-room.webp" alt="ספה וכורסה בחדר עם אור טבעי רך" width="960" height="640" loading="lazy">
@@ -195,7 +198,7 @@
 
     <dialog class="consultation" id="consultation" aria-labelledby="consultation-title" aria-describedby="consultation-details consultation-note">
       <h2 id="consultation-title">על מה נדבר בשיחה?</h2>
-      <p class="dialog-details" id="consultation-details">15 דקות בטלפון · ללא תשלום</p>
+      <p class="dialog-details" id="consultation-details">20 דקות בטלפון · ללא תשלום</p>
       <p>נניח ששניכם חוזרים עייפים הביתה, ואפילו השאלה מה אוכלים הערב הופכת לוויכוח. אולי אשאל מה כל אחד מכם רצה שהשני ישמע.</p>
       <p class="dialog-practical">אפשר לדבר איתי גם לבד ולשאול כל מה שתרצו לדעת על הפגישה, המקום והמחיר.</p>
       <p class="dialog-note" id="consultation-note">לא נקבעה שיחה ולא נשלחו פרטים.</p>

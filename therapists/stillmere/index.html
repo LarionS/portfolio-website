@@ -10,13 +10,14 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./stillmere.css">
   <script type="module" src="./stillmere.js"></script>
+  <script type="module" src="/src/therapists/motion.ts"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead shell">
     <a class="wordmark" href="#top">Stillmere Therapy</a>
     <nav aria-label="Main">
-      <a href="#about">About me</a>
+      <a href="/therapists/stillmere/about/">About me</a>
       <a href="#meet">Location</a>
       <a href="#visit">First visit</a>
       <a href="#fees">Fees</a>
@@ -32,7 +33,7 @@
         <p class="welcome-text">Sometimes it’s only when you’re trying to sleep that you think of everything you wish you’d said. If that’s been happening lately, we can start there.</p>
         <div class="call-action">
           <button class="primary" type="button" data-open-call aria-describedby="first-call-details" aria-haspopup="dialog" hidden>What’s the first call like?</button>
-          <p class="call-note" id="first-call-details">15 minutes by phone with Yael · Free</p>
+          <p class="call-note" id="first-call-details">10 minutes by phone with Yael · Free</p>
         </div>
       </div>
       <figure class="portrait">
@@ -50,6 +51,7 @@
         <blockquote>“Sure, I can cover your shift.”</blockquote>
         <p>It’s your first evening off in weeks. A colleague calls, and the words are out before you’ve even had a chance to think. I might ask, “When did you first notice you wanted to say no?”</p>
         <p>That’s a moment we can take our time with here. Maybe you were picturing the look on her face if you turned her down. Maybe it reminded you of being the one everyone counted on at home.</p>
+        <a class="profile-link" href="/therapists/stillmere/about/">More about me and how I work</a>
       </div>
     </section>
 
@@ -148,7 +150,7 @@
     <section class="fees shell" id="fees" aria-labelledby="fees-title">
       <h2 id="fees-title">Fees</h2>
       <dl>
-        <div><dt>First call <span>15 minutes by phone</span></dt><dd>Free</dd></div>
+        <div><dt>First call <span>10 minutes by phone</span></dt><dd>Free</dd></div>
         <div><dt>Individual session <span>50 minutes, in person or online</span></dt><dd><bdi>₪380</bdi></dd></div>
       </dl>
     </section>
@@ -185,7 +187,7 @@
 
   <dialog aria-labelledby="call-title" aria-describedby="call-note">
     <h2 id="call-title">Our first call</h2>
-    <p class="dialog-details">15 minutes by phone with Yael · Free</p>
+    <p class="dialog-details">10 minutes by phone with Yael · Free</p>
     <p data-call-intro>I might start by asking, “What’s been on your mind this week?” You can tell me a little about it or ask me a question first.</p>
     <div data-call-agenda tabindex="-1" hidden>
       <h3>Questions you can ask me</h3>
