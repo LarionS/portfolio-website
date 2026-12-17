@@ -36,8 +36,8 @@ test("all in-page navigation, control labels and legacy redirects have real targ
 });
 
 test("studio inquiries use the confirmed address and personal details stay on the unlisted page", () => {
-  assert.match(app, /href="mailto:hello@playframe\.qd\.je"/);
-  assert.doesNotMatch(app, /larion|siments|wa\.me|\/portfolio\//i);
+  assert.match(app, /href="mailto:larion@playframe\.studio">larion@playframe\.studio<\/a>/);
+  assert.doesNotMatch(app.replaceAll("larion@playframe.studio", ""), /larion|siments|wa\.me|\/portfolio\//i);
   assert.match(personal, /Larion/);
   assert.match(personal, /name="robots" content="noindex,nofollow/);
 });

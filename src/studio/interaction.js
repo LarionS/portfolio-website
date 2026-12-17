@@ -393,12 +393,13 @@ playback.onclick = () => {
 let timer;
 $('#copy-email').onclick = async (e) => {
   const who = e.currentTarget;
+  const emailLink = $('#contact .alternates a[href^="mailto:"]');
   try {
-    await navigator.clipboard.writeText('hello@playframe.qd.je');
+    await navigator.clipboard.writeText(emailLink.textContent.trim());
     who.textContent = 'Copied';
   } catch {
     const r = document.createRange();
-    r.selectNodeContents($('.alternates a'));
+    r.selectNodeContents(emailLink);
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(r);

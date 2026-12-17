@@ -103,7 +103,7 @@ function TemplateFooter() {
             Tell us what you’re building and which controls you need. We’ll help you choose a template or scope
             a custom build.
           </p>
-          <a className="cinema-button" href="mailto:hello@playframe.qd.je?subject=Playframe%20VR%20templates">
+          <a className="cinema-button" href="mailto:larion@playframe.studio?subject=Playframe%20VR%20templates">
             Talk to Playframe <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
