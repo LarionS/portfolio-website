@@ -115,9 +115,10 @@
     </div>
   </div>
 </section>
-<div id="a-cat-among-thieves"></div>
+<div id="medical"></div>
 <section id="work" aria-label="Selected work">
- <div class="theatre" data-current="cat" tabindex="0" aria-roledescription="Interactive project gallery">
+ <div id="a-cat-among-thieves" aria-hidden="true"></div>
+ <div class="theatre" data-current="medical" tabindex="0" aria-roledescription="Interactive project gallery">
   <div class="theatre-top wrap">
    <div class="eyeline mono"><svg class="badge"><use href="#brand"/></svg>Selected work <span class="idx" aria-live="polite">01 / 04</span></div>
    <div class="stage-tools"><button class="pause-motion" aria-label="Pause motion"><svg><use href="#pause"/></svg><span>Pause motion</span></button><a href="#about" class="text-action jump-studio">Studio <svg><use href="#down"/></svg></a><a href="#contact" class="text-action stage-talk">Let’s talk <svg><use href="#arr"/></svg></a></div>
@@ -126,14 +127,47 @@
    <button class="skip-scene prev" aria-label="Previous project"><svg><use href="#right"/></svg></button>
    <button class="skip-scene next" aria-label="Next project"><svg><use href="#right"/></svg></button>
    <div class="reel-track">
-    <button class="cue" aria-current="true" aria-controls="world-cat" aria-label="A Cat Among Thieves"><img data-copy="galleryArt" alt=""><span>A Cat Among Thieves</span></button>
+    <button class="cue" aria-current="true" aria-controls="world-medical" aria-label="Playframe Medical"><img data-copy="medicalArt" alt=""><span>Playframe Medical</span></button>
+    <button class="cue" aria-controls="world-cat" aria-label="A Cat Among Thieves"><img data-copy="galleryArt" alt=""><span>A Cat Among Thieves</span></button>
     <button class="cue" aria-controls="world-hover" aria-label="Hover the Edge"><img data-copy="stormArt" alt=""><span>Hover the Edge</span></button>
     <button class="cue" aria-controls="world-connected" aria-label="Connected training"><img data-copy="connected" alt=""><span>Connected training</span></button>
-    <button class="cue" aria-controls="world-clinical" aria-label="Clinical simulation"><img data-copy="clinical" alt=""><span>Clinical simulation</span></button>
    </div>
   </nav>
   <div class="worlds">
-   <article class="world active" data-id="cat" id="world-cat" aria-labelledby="cat-title">
+   <article class="world active" data-id="medical" id="world-medical" aria-labelledby="medical-title">
+    <div class="scene ultrasound">
+      <img id="medicalArt" src="/assets/studio/medical.webp" srcset="/assets/studio/medical-960.webp 960w, /assets/studio/medical.webp 1536w" sizes="(max-width: 800px) 110vw, 70vw" fetchpriority="low" alt="Illustration of a learner in scrubs practicing an ultrasound exam in VR">
+      <div class="sonogram">
+        <div class="scan-view" aria-hidden="true">
+          <div class="scan-frames"><img src="/assets/studio/medical-sweep.webp" loading="lazy" alt=""></div>
+          <svg viewBox="0 0 240 210">
+            <path class="depth" d="M28 71 5 110v32q115 111 230 0v-32l-23-39M63 10Q120 41 177 10"/>
+            <path class="ticks" d="M19 90l-6-4m113 114v7m68-32 4 6m-144-6-4 6m-18-33-6 4m182-4 6 4m-7-62 6-4"/>
+            <g class="scan-target"><circle r="4"/><circle r="9"/><path d="M-6-6 -38-38H-91"/></g>
+          </svg>
+          <span class="scan-label mono">Liver</span>
+        </div>
+        <div class="probe-control">
+          <div class="probe-rail"><span><svg><use href="#drag"/></svg></span></div>
+          <span class="probe-hint">Drag to scan</span>
+        </div>
+        <input id="probe" type="range" min="0" max="35" value="8" step="1" aria-label="Slide the ultrasound probe to find the right kidney">
+      </div>
+    </div>
+    <div class="wrap scene-content">
+     <div class="story">
+      <div class="mono eyeline"><i class="bars"></i>Playframe Medical / Meta Quest</div>
+      <h2 id="medical-title">Ultrasound <br><em>in VR</em></h2>
+      <p>In our VR lesson, students scan a virtual patient. Slide the probe to bring the right kidney into view.</p>
+      <div class="scene-links">
+        <button class="button" data-film="medicalfilm" aria-label="Watch the film in Hebrew with English subtitles, 1 minute 49 seconds"><svg><use href="#play"/></svg>Watch film <span class="duration">1:49</span></button>
+        <a class="text-action" href="/medical/">Explore lesson <svg><use href="#arr"/></svg></a>
+        <a class="text-action" href="/medical/he/" lang="he" dir="rtl" hreflang="he">עברית</a>
+      </div>
+     </div>
+    </div>
+   </article>
+   <article class="world" data-id="cat" id="world-cat" aria-labelledby="cat-title" inert>
     <div class="scene museum"><img id="galleryArt" src="/assets/studio/gallery.webp" srcset="/assets/studio/gallery-1050.webp 1050w, /assets/studio/gallery.webp 1840w" sizes="(max-width: 540px) 100vw, 100vw" decoding="async" fetchpriority="low" alt="Miso on his robot vacuum after hours at the gallery">
      <div class="loot" data-found="0">
       <button class="gem emerald" aria-label="Collect the emerald"><canvas aria-hidden="true"></canvas></button>
@@ -184,47 +218,9 @@
     </div>
     <div class="demo-hint team-hint"><span id="sync-label" role="status">Instructor view</span><span class="sim">Illustration</span></div>
    </article>
-   <article class="world" data-id="clinical" id="world-clinical" aria-labelledby="clinical-title" inert>
-    <div class="scene care"><div class="stage-photo"><img id="clinical" src="/assets/brand/photography/clinical-training.webp" srcset="/assets/brand/photography/clinical-training-960.webp 960w, /assets/brand/photography/clinical-training.webp 1920w" sizes="(max-width: 800px) 100vw, 75vw" fetchpriority="low" alt="A clinical training session visualized in a simulation lab"></div>
-     <div class="monitor">
-      <div class="monitor-head"><span class="mono">Session replay</span><span class="mono" id="stamp">00:08</span></div>
-      <canvas class="trace" aria-hidden="true"></canvas>
-      <div class="transport"><button id="replay" aria-label="Play illustrated session"><svg><use href="#play"/></svg></button><input id="timeline" type="range" min="0" max="30" value="8" step="0.1" aria-label="Review illustrated training timeline"></div>
-      <p id="moment" aria-live="polite">Instructor changes the scenario.</p>
-     </div>
-    </div>
-    <div class="wrap scene-content">
-     <div class="story">
-      <div class="mono eyeline"><i class="bars"></i>Healthcare &nbsp; / &nbsp; Simulation</div>
-      <h2 id="clinical-title">Clinical <br><em>simulation</em></h2>
-      <p>We built session replay so clinical teams can revisit the moment a patient’s condition changed and discuss their response.</p>
-      <div class="scene-links"><button class="button" data-project="clinical">View project <svg><use href="#arr"/></svg></button><a class="text-action" href="#contact">Work with us <svg><use href="#arr"/></svg></a></div>
-     </div>
-    </div>
-    <div class="demo-hint care-hint">Drag to review <span class="sim">Illustration</span></div>
-   </article>
   </div>
   <canvas id="atmos" aria-hidden="true"></canvas>
  </div>
-</section>
-<section id="medical" aria-labelledby="medical-title">
-  <div class="wrap medical-feature">
-    <div class="medical-intro">
-      <div class="eyeline mono"><i class="bars"></i>Playframe Medical</div>
-      <h2 id="medical-title">Hands-on<br><em>ultrasound<span>.</span></em></h2>
-      <p>Turn the probe a little and the kidney comes into view. In our first VR ultrasound lesson, students can scan a virtual patient as many times as they like.</p>
-      <div class="actions">
-        <a class="button" href="/medical/">Explore the lesson <svg><use href="#arr"/></svg></a>
-        <a class="text-action" href="/medical/he/" lang="he" hreflang="he" dir="rtl">לעמוד בעברית <svg><use href="#arr"/></svg></a>
-      </div>
-    </div>
-    <button class="medical-film" data-film="medicalfilm" aria-label="Watch the Playframe Medical film, 1 minute 49 seconds, Hebrew with English subtitles">
-      <img loading="lazy" decoding="async" width="1440" height="810" src="/assets/medical/scan.webp" alt="A probe moving over a virtual patient and the corresponding ultrasound image">
-      <span class="medical-play"><svg><use href="#play"/></svg></span>
-      <span class="medical-caption"><strong>Watch the film</strong><span>Hebrew audio · English subtitles</span></span>
-      <span class="mono">1:49</span>
-    </button>
-  </div>
 </section>
 <div id="expertise"></div>
 <section class="studio" id="about" aria-labelledby="about-title">

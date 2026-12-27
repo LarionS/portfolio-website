@@ -7,6 +7,16 @@ import { medicalChapters, timestamp } from '../src/medical/chapters.js';
 const movie = '/assets/medical/showcase.mp4';
 const read = (path) => readFileSync(path, 'utf8');
 
+test('FlyboxVR leads into the medical scan, followed by Cat Heist in both gallery and navigation', () => {
+  const home = read('index.html');
+  const projects = [...home.matchAll(/<article class="world(?: active)?" data-id="([^"]+)"/g)].map(m => m[1]);
+  const cues = [...home.matchAll(/aria-controls="world-([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(projects, ['medical', 'cat', 'hover', 'connected']);
+  assert.deepEqual(cues, projects);
+  assert.match(home, /FlyboxVR[\s\S]+class="world active" data-id="medical"[\s\S]+id="probe" type="range"/);
+  assert.doesNotMatch(home, /Clinical simulation|id="timeline"|medical-feature/i);
+});
+
 test('both languages use the same film cuts, thumbnails and minute boundaries', () => {
   const english = medicalChapters('en');
   const hebrew = medicalChapters('he');

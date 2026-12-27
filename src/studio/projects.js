@@ -76,13 +76,6 @@ const cases = {
     link: ['View on Steam', 'https://store.steampowered.com/app/1822130/Hover_The_Edge/'],
     trailer: 'https://www.youtube.com/watch?v=yD0MdJfYck0',
   },
-  clinical: {
-    name: 'Clinical simulation',
-    kind: 'Healthcare / Instructor tools',
-    story:
-      'An instructor can change a virtual patient’s condition while a trainee is in the room. We built the scenario controls and interactions so the team can rehearse, replay a decision and discuss what they might do differently.',
-    note: 'The image is a visualization. The client’s environment and interface are private.',
-  },
 };
 const study = $('#case'),
   cinema = $('#cinema');
@@ -127,7 +120,7 @@ function openProject(id) {
     $('#trailer').href = data.trailer;
     $('#trailer').firstChild.textContent = id === 'hover' ? 'Full gameplay ' : 'Trailer ';
   }
-  $('#discuss').className = id === 'connected' || id === 'clinical' ? 'button primary' : 'text-action';
+  $('#discuss').className = id === 'connected' ? 'button primary' : 'text-action';
   study.showModal();
   study.scrollTop = 0;
 }

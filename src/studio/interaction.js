@@ -7,6 +7,7 @@ const theatre = $('.theatre'),
   work = $('#work'),
   worlds = all('.world'),
   choices = all('.cue');
+const sceneIndex = Object.fromEntries(worlds.map((world, i) => [world.dataset.id, i]));
 const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(n, b));
 const easeOut = (x) => 1 - Math.pow(1 - x, 3);
 const PI = Math.PI;
@@ -60,7 +61,6 @@ function setMotion(on) {
   icon(paused, on ? 'pause' : 'play');
   document.documentElement.classList.toggle('still-mode', !on);
   if (!on) {
-    stopReplay();
     finishReveal();
   }
   invalidate();
@@ -107,9 +107,8 @@ function activate(n) {
     wipe.onfinish = finishReveal;
   }
   $('.idx').textContent = '0' + (n + 1) + ' / 04';
-  if (n !== 3) stopReplay();
-  if (n !== 2) cancelSync();
-  if (n === 2) updateStreams();
+  if (n === sceneIndex.connected) updateStreams();
+  else cancelSync();
   chime([261.63, 329.63, 392, 493.88][n], 0.52);
   invalidate();
 }
@@ -118,8 +117,8 @@ const stride = () => Math.max(0, (work.offsetHeight - theatre.offsetHeight) / 3.
 let galleryProgress = 0;
 function readScroll() {
   const intoWork = -work.getBoundingClientRect().top;
-  galleryProgress = 1 + intoWork / innerHeight;
   const step = stride();
+  galleryProgress = 1 + (intoWork - step * sceneIndex.cat) / innerHeight;
   if (!step) {
     inWork = intoWork > -innerHeight * 0.32 && intoWork < theatre.offsetHeight - innerHeight * 0.45;
     targetScene = null;
@@ -348,48 +347,24 @@ function tickNetwork() {
   }
   updateStreams();
 }
-// Illustrated session with a scrubber, independent of real data.
-const timeline = $('#timeline'),
-  playback = $('#replay');
-let playing = false,
-  playtime = 8;
-function stopReplay() {
-  playing = false;
-  playback.setAttribute('aria-label', 'Play illustrated session');
-  icon(playback, 'play');
+// The 6 x 6 sheet samples the lesson's own liver-to-kidney sweep.
+const probe = $('#probe');
+const sonogram = $('.sonogram');
+function scan() {
+  const frame = probe.valueAsNumber;
+  const found = frame >= 25;
+  if (found && !sonogram.classList.contains('found')) chime(659, 0.38);
+  sonogram.classList.toggle('found', found);
+  sonogram.style.setProperty('--position', (frame / probe.max) * 100 + '%');
+  $('.scan-frames img').style.transform =
+    'translate(' + (frame % 6) * (-100 / 6) + '%, ' + Math.floor(frame / 6) * (-100 / 6) + '%)';
+  $('.scan-label').textContent = found ? 'Right kidney' : 'Liver';
+  $('.probe-hint').textContent = found ? 'Kidney found' : 'Drag to scan';
+  probe.setAttribute('aria-valuetext', Math.round(frame / probe.max * 100) + '% — ' +
+    (found ? 'Right kidney in view' : 'Liver in view'));
 }
-function seek(time) {
-  playtime = clamp(time, 0, 30);
-  timeline.value = playtime;
-  $('#stamp').textContent = '00:' + String(Math.floor(playtime)).padStart(2, '0');
-  const event =
-    playtime < 7
-      ? 'Simulation starts.'
-      : playtime < 14
-        ? 'Instructor changes the scenario.'
-        : playtime < 23
-          ? 'Team response recorded.'
-          : 'Review with the instructor.';
-  if ($('#moment').textContent !== event) $('#moment').textContent = event;
-  if (playtime >= 30) stopReplay();
-  invalidate();
-}
-timeline.oninput = () => {
-  stopReplay();
-  seek(+timeline.value);
-};
-playback.onclick = () => {
-  if (playing) {
-    stopReplay();
-    return;
-  }
-  if (playtime >= 30) seek(0);
-  playing = true;
-  playback.setAttribute('aria-label', 'Pause illustrated session');
-  icon(playback, 'pause');
-  chime(523, 0.22);
-  invalidate();
-};
+probe.addEventListener('input', scan);
+scan();
 let timer;
 $('#copy-email').onclick = async (e) => {
   const who = e.currentTarget;
@@ -510,7 +485,7 @@ function air(dt) {
   const data = sizeCanvas(atmos, 1.25);
   if (!data) return;
   const { ctx, w, h } = data;
-  if (current === 1) {
+  if (current === sceneIndex.hover) {
     const area = $('#board').getBoundingClientRect(),
       bounds = theatre.getBoundingClientRect();
     const x = area.left - bounds.left + area.width * (0.43 + bank * 0.003),
@@ -536,12 +511,12 @@ function air(dt) {
     ctx.restore();
   }
   for (const [px, py, k, p] of flecks) {
-    if (current > 1) break;
+    if (current !== sceneIndex.cat && current !== sceneIndex.hover) break;
     const x = ((px + 0.035 + cos(p + elapsed * 0.23) * 0.03 + lookX * k * 0.02) % 1) * w;
-    const y = (((py + 50 + (current === 0 ? -1 : 1) * elapsed * (0.018 + k * 0.032)) % 1) * 0.83 + 0.03) * h;
+    const y = (((py + 50 + (current === sceneIndex.cat ? -1 : 1) * elapsed * (0.018 + k * 0.032)) % 1) * 0.83 + 0.03) * h;
     if ((w <= 800 || h > w) && y > h * 0.5) continue;
     let intensity = (0.25 + 0.22 * sin(elapsed * 1.23 + p)) * k;
-    if (current === 0) {
+    if (current === sceneIndex.cat) {
       if (x < w * 0.25) continue;
       const rad = k * k * 3 + 0.25;
       ctx.fillStyle = 'rgba(255,212,141,' + intensity + ')';
@@ -558,7 +533,7 @@ function air(dt) {
       ctx.stroke();
     }
   }
-  if (current === 0) {
+  if (current === sceneIndex.cat) {
     for (const s of sparks) {
       s.age += dt;
       s.x += s.vx * dt;
@@ -800,39 +775,6 @@ function drawDeckFallback(ctx, rot, scl, x0, y0) {
     ctx.stroke();
   }
 }
-function drawTrace() {
-  const data = sizeCanvas($('.trace'));
-  if (!data) return;
-  const { ctx, w, h } = data,
-    xpos = (playtime / 30) * w;
-  ctx.fillStyle = '#aaffef15';
-  for (let i = 0; i < w; i += w / 15) ctx.fillRect(i, 0, 0.6, h);
-  for (let i = 0; i < h; i += h / 5) ctx.fillRect(0, i, w, 0.6);
-  ctx.fillStyle = '#79ffd316';
-  ctx.fillRect(0, 0, xpos, h);
-  for (let part = 0; part < 2; part++) {
-    ctx.beginPath();
-    for (let x = 0; x <= w; x++) {
-      const t = (30 * x) / w,
-        p = t < 7 ? t * 0.35 : t < 18 ? (t - 7) * 0.64 + 2.45 : (t - 18) * 0.4 + 9.49;
-      const q = (p % 1) * 10;
-      let y =
-        0.54 +
-        0.023 * sin(q * 2.6) -
-        0.11 * Math.exp(-((q - 1) ** 2) * 5) +
-        0.16 * Math.exp(-((q - 3) ** 2) * 13) -
-        0.47 * Math.exp(-((q - 3.8) ** 2) * 18) +
-        0.22 * Math.exp(-((q - 4.55) ** 2) * 8) -
-        0.12 * Math.exp(-((q - 7.1) ** 2));
-      if (part === 0 || x < xpos) ctx.lineTo(x, y * h);
-    }
-    ctx.strokeStyle = part ? '#8effd5' : '#bcf6ee69';
-    ctx.lineWidth = 1.7;
-    ctx.stroke();
-  }
-  ctx.fillStyle = '#cefff7';
-  ctx.fillRect(xpos - 1, 0, 2, h);
-}
 // Studio sculpture. The mark's two contours are sampled directly from our logo path.
 const count = 5200,
   modelTargets = [[], [], [], []],
@@ -971,7 +913,7 @@ function render(now) {
   frame = 0;
   if (document.hidden || study.open || cinema.open) return;
   // Follow scroll at display refresh rate, independently of the slower particle loop.
-  if (stageVisible && current === 0 && motion) {
+  if (stageVisible && current === sceneIndex.cat && motion) {
     miso(galleryProgress, Math.min(0.055, (now - lastTilt) / 1000));
     lastTilt = now;
   }
@@ -990,19 +932,15 @@ function render(now) {
   if (heroVisible) renderStars(dt);
   if (stageVisible) {
     air(dt);
-    if (current === 0) gems.forEach(jewel);
-    if (current === 1) drawBoard(dt);
-    if (current === 2) tickNetwork();
-    if (current === 3) {
-      if (playing) seek(playtime + dt * 2.5);
-      drawTrace();
-    }
+    if (current === sceneIndex.cat) gems.forEach(jewel);
+    if (current === sceneIndex.hover) drawBoard(dt);
+    if (current === sceneIndex.connected) tickNetwork();
   }
   if (studioVisible) drawSculpt(dt);
   if (
     !frame &&
-    ((motion && (heroVisible || (stageVisible && current < 2) || studioVisible)) ||
-      (stageVisible && ((current === 2 && syncStart > 0 && syncCount < 6) || (current === 3 && playing))))
+    ((motion && (heroVisible || (stageVisible && (current === sceneIndex.cat || current === sceneIndex.hover)) || studioVisible)) ||
+      (stageVisible && current === sceneIndex.connected && syncStart > 0 && syncCount < 6))
   )
     frame = requestAnimationFrame(render);
 }
@@ -1036,9 +974,20 @@ invalidate();
 
 // Share a specific scene without adding browser history as visitors scroll.
 function followProjectLink() {
-  const project = ['#a-cat-among-thieves', '#hover-the-edge', '#connected-training', '#clinical-simulation'];
-  const index = project.indexOf(location.hash);
-  if (index >= 0) gotoScene(index, 'instant');
+  const project = {
+    '#work': 'medical',
+    '#medical': 'medical',
+    '#clinical-simulation': 'medical',
+    '#a-cat-among-thieves': 'cat',
+    '#hover-the-edge': 'hover',
+    '#connected-training': 'connected',
+  }[location.hash];
+  if (project) gotoScene(sceneIndex[project], 'instant');
 }
+// A second visit to the same hash does not fire hashchange. Short screens
+// have no scroll stride, so the link must also select the project directly.
+all('a[href="#medical"], a[href="#work"]').forEach((link) => link.addEventListener('click', () => {
+  if (location.hash === link.hash) followProjectLink();
+}));
 window.addEventListener('hashchange', followProjectLink);
 followProjectLink();
