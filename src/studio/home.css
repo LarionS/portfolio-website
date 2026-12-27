@@ -119,6 +119,7 @@ h1 em span,
 #work {
   position: relative;
   isolation: isolate;
+  z-index: 1;
   --stage: clamp(630px, 100svh, 1830px);
   --stride: 78svh;
   height: calc(var(--stage) + 3.1 * var(--stride));
@@ -131,7 +132,6 @@ h1 em span,
   height: var(--stage);
   overflow: hidden;
   background: #07070d;
-  --accent: #ffd48c;
   --hint-location: 72%;
   --reel: clamp(107px, 14svh, 180px);
 }
@@ -141,13 +141,16 @@ h1 em span,
 .theatre .wrap {
   width: min(calc(100% - var(--gutter) * 2), max(77vw, 2200px));
 }
-.theatre[data-current='hover'] {
+.theatre[data-current='cat'], #world-cat {
+  --accent: #ffd48c;
+}
+.theatre[data-current='hover'], #world-hover {
   --accent: #8ff9ff;
 }
-.theatre[data-current='connected'] {
+.theatre[data-current='connected'], #world-connected {
   --accent: #adc0ff;
 }
-.theatre[data-current='medical'] {
+.theatre[data-current='medical'], #world-medical {
   --accent: #94f0f5;
 }
 .worlds,
@@ -176,6 +179,64 @@ h1 em span,
   visibility: visible;
   pointer-events: auto;
   z-index: 1;
+}
+/* The edge light follows the scroll and reverses with it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not(.still-mode) .hero { view-timeline-name: --flight }
+    :root:not(.still-mode) .hero-shot {
+      animation: flight-depart linear both;
+      animation-timeline: --flight;
+      animation-range: exit 0% exit 95%;
+    }
+    :root:not(.still-mode) #work { view-timeline-name: --gallery }
+    :root:not(.still-mode) .worlds {
+      animation: gallery-arrive linear both;
+      animation-timeline: --gallery;
+      animation-range: entry 0% entry 88%;
+    }
+    :root:not(.still-mode) #work::before,
+    :root:not(.still-mode) #work::after {
+      content: '';
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      inset-inline: 0;
+      height: clamp(54px, 13svh, 180px);
+      background:
+        radial-gradient(ellipse 24% 2px, #c8ffffeb, #79dbff70 44%, transparent),
+        radial-gradient(ellipse 29% 31%, #40beff40, transparent),
+        linear-gradient(transparent, #040b1a 49%, #040b1a 51%, transparent);
+      background-size: 200% 100%, 200% 100%, 100% 100%;
+      background-repeat: no-repeat;
+      animation: horizon linear both;
+      animation-timeline: --gallery;
+    }
+    :root:not(.still-mode) #work::before {
+      top: 0;
+      transform: translateY(-50%);
+      animation-range: entry 0% entry 100%;
+    }
+    :root:not(.still-mode) #work::after {
+      bottom: 0;
+      transform: translateY(50%);
+      mask-image: linear-gradient(transparent 38%, black 49%);
+      animation-range: exit 0% exit 100%;
+      animation-direction: reverse;
+    }
+  }
+}
+@keyframes flight-depart {
+  to { transform: translateY(16%) scale(1.12) }
+}
+@keyframes gallery-arrive {
+  from { opacity: .48; transform: scale(1.07) }
+  to { opacity: 1; transform: none }
+}
+@keyframes horizon {
+  0% { opacity: 0; background-position: 105% 50% }
+  24%, 76% { opacity: 1 }
+  100% { opacity: 0; background-position: -5% 50% }
 }
 .scene {
   z-index: -1;
@@ -732,6 +793,12 @@ h1 em span,
 }
 .sonogram {
   --position: 23%;
+  touch-action: pan-y pinch-zoom;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
   position: absolute;
   z-index: 2;
   width: min(21vw, 36svh);
@@ -742,6 +809,7 @@ h1 em span,
   filter: drop-shadow(0 4px 22px #021320aa);
 }
 .scan-view {
+  pointer-events: none;
   position: relative;
   transform: perspective(780px) rotateY(12deg) rotateZ(-6deg);
   aspect-ratio: 240 / 210;
@@ -797,10 +865,18 @@ h1 em span,
 .found .scan-target { transform: translate(128px, 131px) }
 .found .scan-label { top: calc(44% - 1.5em); left: 15% }
 .probe-control {
+  position: relative;
+  touch-action: none;
   margin-top: clamp(12px, 2.5svh, 40px);
   display: grid;
   gap: 8px;
   justify-items: center;
+}
+/* Keep the whole thumb touchable at the ends of the track. */
+.probe-control::before {
+  content: '';
+  position: absolute;
+  inset: -8px -22px;
 }
 .probe-rail {
   display: flex;
@@ -821,6 +897,10 @@ h1 em span,
   background: var(--accent);
   border-radius: 50%;
   box-shadow: 0 0 0 6px #82fff326, 0 0 28px #53e6ff66;
+  transition: box-shadow .18s ease;
+}
+.sonogram:active .probe-rail span {
+  box-shadow: 0 0 0 9px #82fff344, 0 0 32px #53e6ff99;
 }
 .probe-hint {
   color: #fff;
@@ -831,13 +911,12 @@ h1 em span,
 .found .probe-hint { color: inherit }
 #probe {
   position: absolute;
-  inset: 0 -10px;
+  inset: 0;
   height: 100%;
-  width: calc(100% + 20px);
+  width: 100%;
   margin: 0;
   opacity: 0;
-  cursor: ew-resize;
-  touch-action: pan-y;
+  pointer-events: none;
 }
 .sonogram:has(:focus-visible) .probe-rail span {
   outline: 2px solid white;
@@ -862,7 +941,7 @@ h1 em span,
     mask-image: none;
   }
   .sonogram {
-    left: 25%;
+    left: max(25%, 19vw + 32px);
     width: min(38vw, 29svh);
     top: 55%;
   }
@@ -1567,7 +1646,6 @@ body:not(.personal) footer .last {
   #work {
     --stride: 62svh;
   }
-  .world,
   .hero-shot {
     clip-path: none;
   }
@@ -1617,7 +1695,12 @@ body:not(.personal) footer .last {
 #copy-email {
   min-height: 32px;
 }
-.still-mode * {
+.still-mode {
+  scroll-behavior: auto;
+}
+.still-mode *,
+.still-mode *::before,
+.still-mode *::after {
   animation-duration: 0s !important;
   transition-duration: 0s !important;
 }

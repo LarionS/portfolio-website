@@ -1,4 +1,5 @@
 import { medicalChapters, setupSubtitles, timestamp } from './chapters.js';
+import { bindScanDrag } from './scan-drag.js';
 
 const lang = document.documentElement.lang;
 const video = document.querySelector('#lesson');
@@ -78,4 +79,5 @@ function scrub() {
   label.textContent = view;
 }
 slider.addEventListener('input', scrub);
+bindScanDrag(document.querySelector('.sweep'), slider);
 scrub();

@@ -2,6 +2,7 @@ import { createDeck, hubs } from './deck.js';
 import { createMiso } from './miso.js';
 import { makeDeckRenderer } from './renderer.js';
 import { $, all, study, cinema, reduced } from './projects.js';
+import { bindScanDrag } from '../medical/scan-drag.js';
 // All project navigation uses ordinary page scroll. No wheel capturing or scroll snapping.
 const theatre = $('.theatre'),
   work = $('#work'),
@@ -71,18 +72,45 @@ all('img[data-copy]').forEach((e) => {
   const source = $('#' + e.dataset.copy);
   e.src = source.currentSrc || source.src;
 });
-// The outgoing artwork remains opaque below one moving mask. An interrupted
-// transition is finished synchronously so a fast scroll never stacks two wipes.
-let wipe = null;
+// Keep one pair of scenes alive during a dissolve. An interrupt or the
+// motion toggle must leave the selected project fully visible immediately.
+const transitions = [];
 function finishReveal() {
-  if (wipe) {
-    wipe.onfinish = null;
-    wipe.cancel();
-    wipe = null;
+  for (const animation of transitions) {
+    animation.onfinish = null;
+    animation.cancel();
   }
+  transitions.length = 0;
   for (const el of worlds) el.classList.remove('outgoing');
 }
-function activate(n) {
+function revealProject(was, incoming, direction) {
+  was.classList.add('outgoing');
+  function play(el, frames, duration, delay = 0, easing = 'cubic-bezier(.22,.75,.23,1)') {
+    const animation = el.animate(frames, { duration, delay, easing, fill: 'both' });
+    transitions.push(animation);
+    return animation;
+  }
+  // Fade the previous copy before the new title arrives, leaving the
+  // pictures to overlap. The project strip and controls stay stationary.
+  play(was.querySelector('.story'), [
+    { opacity: 1 }, { opacity: 0, transform: 'translateY(-14px)' },
+  ], 145);
+  const controls = '.sonogram, .loot, #board, .streams, .demo-hint';
+  was.querySelectorAll(controls).forEach(el => play(el, [{ opacity: 1 }, { opacity: 0 }], 120));
+  incoming.querySelectorAll(controls).forEach(el => play(el, [{ opacity: 0 }, { opacity: 1 }], 250, 245));
+  play(was.querySelector('.scene'), [
+    { transform: 'none', opacity: 1 },
+    { transform: `translateX(${-direction * 2}%) scale(1.05)`, opacity: 0 },
+  ], 335, 0, 'ease-in-out');
+  play(incoming, [{ opacity: 0 }, { opacity: 1 }], 430, 0, 'ease-in-out');
+  play(incoming.querySelector('.scene'), [
+    { transform: `translateX(${direction * 3}%) scale(1.085)` }, { transform: 'none' },
+  ], 650).onfinish = finishReveal;
+  incoming.querySelectorAll('.story > *').forEach((line, i) => {
+    play(line, [{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], 350, 115 + i * 48);
+  });
+}
+function activate(n, direction = Math.sign(n - current)) {
   if (n === current) return;
   finishReveal();
   const was = worlds[current];
@@ -97,15 +125,7 @@ function activate(n) {
     if (i === n) choices[i].setAttribute('aria-current', 'true');
     else choices[i].removeAttribute('aria-current');
   });
-  if (motion && stageVisible && incoming.animate) {
-    was.classList.add('outgoing');
-    const center = theatre.clientWidth < theatre.clientHeight ? '53% 28%' : '68% 48%';
-    wipe = incoming.animate(
-      [{ clipPath: 'circle(0% at ' + center + ')' }, { clipPath: 'circle(112% at ' + center + ')' }],
-      { duration: 460, easing: 'cubic-bezier(.36,.03,.19,1)' },
-    );
-    wipe.onfinish = finishReveal;
-  }
+  if (motion && stageVisible && incoming.animate) revealProject(was, incoming, direction);
   $('.idx').textContent = '0' + (n + 1) + ' / 04';
   if (n === sceneIndex.connected) updateStreams();
   else cancelSync();
@@ -133,16 +153,21 @@ function readScroll() {
   }
 }
 function gotoScene(n, behavior = motion ? 'smooth' : 'instant') {
+  const direction = Math.sign(n - current);
   n = (n + 4) % 4;
   if (!stride()) {
-    activate(n);
+    activate(n, direction);
     const top = theatre.getBoundingClientRect().top;
     if (top > 8 || top < -20) work.scrollIntoView({ behavior: 'instant', block: 'start' });
     return;
   }
+  // When the gallery is already pinned, only the projects should move.
+  // Sync the page offset now so an immediate drag can't interrupt a long
+  // smooth scroll and select an intermediate project.
+  if (Math.abs(theatre.getBoundingClientRect().top) < 2) behavior = 'instant';
   targetY = offset() + n * stride();
   targetScene = n;
-  activate(n);
+  activate(n, direction);
   window.scrollTo({ top: targetY, behavior });
   clearTimeout(scrollTimer);
   scrollTimer = setTimeout(() => {
@@ -189,7 +214,7 @@ let swipe = null;
 theatre.addEventListener(
   'touchstart',
   (e) => {
-    swipe = e.target.closest('input,#board,button,a') ? null : e.touches[0];
+    swipe = e.touches.length === 1 && !e.target.closest('input,.sonogram,#board,button,a') ? e.touches[0] : null;
   },
   { passive: true },
 );
@@ -364,6 +389,7 @@ function scan() {
     (found ? 'Right kidney in view' : 'Liver in view'));
 }
 probe.addEventListener('input', scan);
+bindScanDrag(sonogram, probe, $('.probe-control'));
 scan();
 let timer;
 $('#copy-email').onclick = async (e) => {
@@ -973,7 +999,7 @@ readScroll();
 invalidate();
 
 // Share a specific scene without adding browser history as visitors scroll.
-function followProjectLink() {
+function followProjectLink(event) {
   const project = {
     '#work': 'medical',
     '#medical': 'medical',
@@ -982,12 +1008,19 @@ function followProjectLink() {
     '#hover-the-edge': 'hover',
     '#connected-training': 'connected',
   }[location.hash];
-  if (project) gotoScene(sceneIndex[project], 'instant');
+  if (!project) return;
+  // Both gallery entry links have real anchors. Leave their native smooth
+  // scroll in progress, including on short screens with manual navigation.
+  if (event && (location.hash === '#work' || location.hash === '#medical')) {
+    if (!stride()) activate(sceneIndex[project]);
+    return;
+  }
+  gotoScene(sceneIndex[project], 'instant');
 }
 // A second visit to the same hash does not fire hashchange. Short screens
 // have no scroll stride, so the link must also select the project directly.
-all('a[href="#medical"], a[href="#work"]').forEach((link) => link.addEventListener('click', () => {
-  if (location.hash === link.hash) followProjectLink();
+all('a[href="#medical"], a[href="#work"]').forEach((link) => link.addEventListener('click', (event) => {
+  if (location.hash === link.hash) followProjectLink(event);
 }));
 window.addEventListener('hashchange', followProjectLink);
 followProjectLink();

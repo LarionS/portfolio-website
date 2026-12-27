@@ -287,6 +287,11 @@ h2 { font-size: clamp(48px, 5vw, 94px); line-height: 1.04; text-wrap: balance }
 .experiment p + p { margin-top: 1em }
 figure { grid-area: 1 / 1; min-width: 0 }
 .sweep {
+  touch-action: pan-y pinch-zoom;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   aspect-ratio: 16/9;
   position: relative;
   overflow: hidden;
@@ -295,6 +300,7 @@ figure { grid-area: 1 / 1; min-width: 0 }
   background: var(--ink);
 }
 .sweep img {
+  pointer-events: none;
   width: 500%;
   height: 500%;
   display: block;
@@ -311,6 +317,7 @@ figcaption {
 }
 output { color: #364cbd }
 input {
+  touch-action: none;
   --position: 0%;
   --direction: to right;
   grid-column: 1 / -1;
@@ -427,6 +434,17 @@ footer a { color: white; gap: .55em; min-height: 44px }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
+  @supports (animation-timeline: view()) {
+    .experiment, .contact {
+      animation: lesson-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes lesson-in {
+  from { opacity: .4; transform: translateY(32px) }
+  to { opacity: 1; transform: none }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important }
