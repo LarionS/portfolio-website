@@ -747,6 +747,185 @@ h1 em span,
     top: 42%;
   }
 }
+/* Playframe Medical uses the paper stock and blue accent from the film. */
+#medical {
+  background: var(--paper);
+  color: var(--ink);
+  --sun: #3953cb;
+}
+.medical-feature {
+  display: grid;
+  grid-template-columns: 0.74fr 1.26fr;
+  gap: min(6vw, 110px);
+  align-items: center;
+  padding-block: clamp(68px, 8vw, 156px);
+}
+.medical-intro .bars {
+  --sun: var(--brand);
+}
+.medical-intro h2 {
+  font-size: clamp(56px, 6.4vw, 130px);
+  line-height: 0.94;
+  margin: 0.32em 0 0.32em -0.04em;
+}
+.medical-intro h2 span {
+  color: var(--brand);
+}
+.medical-intro p {
+  color: #373d52;
+  max-width: 26em;
+  font-size: clamp(17px, 1.37vw, 27px);
+}
+.medical-intro .actions {
+  gap: 8px 1.65em;
+  margin-top: 1.8em;
+}
+.medical-intro .button {
+  background: var(--ink);
+  color: white;
+}
+.medical-intro .button:hover {
+  background: #3049c4;
+}
+.medical-intro [lang=he] {
+  font-family: Arial, sans-serif;
+  gap: 0.5em;
+}
+.medical-intro [lang=he] svg {
+  transform: scaleX(-1);
+  width: 0.95em;
+}
+.medical-film {
+  --size: clamp(48px, 4.8vw, 92px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(16px, 1.6vw, 34px);
+  background: #0d1220;
+  color: #fff;
+  display: flex;
+  align-items: flex-end;
+  gap: 1em;
+  padding: 0 5% 4%;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 16/9;
+  box-shadow: 0 1.8vw 4vw -2.2vw #14193175;
+}
+.medical-film img,
+.medical-film::after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: -1;
+  transition: transform 0.65s var(--ease);
+}
+.medical-film::after {
+  content: '';
+  background: linear-gradient(transparent 48%, rgba(4, 7, 17, 0.93));
+}
+.medical-play {
+  place-items: center;
+  width: var(--size);
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  background: white;
+  transition: color 0.25s, background 0.25s;
+}
+.medical-film:hover img {
+  transform: scale(1.035);
+}
+.medical-film:hover .medical-play {
+  background: var(--brand);
+  color: white;
+}
+.medical-film > span {
+  display: grid;
+  align-content: center;
+  height: var(--size);
+}
+.medical-caption {
+  text-align: left;
+  gap: 0.28em;
+}
+.medical-caption strong {
+  font-weight: 590;
+  font-size: 1.23em;
+  letter-spacing: -0.015em;
+}
+.medical-caption span {
+  font-size: 0.86em;
+}
+.medical-film .mono {
+  margin-left: auto;
+  font-size: 0.9em;
+}
+@media (min-width: 801px) and (max-width: 1040px) {
+  .topbar nav {
+    gap: 19px;
+    font-size: 15px;
+  }
+  .medical-feature {
+    grid-template-columns: 40% 1fr;
+    gap: 4%;
+  }
+  .medical-intro .actions {
+    font-size: 14px;
+    gap: 4px 12px;
+  }
+}
+@media (max-width: 800px) {
+  .medical-feature {
+    grid-template-columns: 100%;
+    gap: 30px;
+    padding-block: 56px;
+  }
+  .medical-intro h2 {
+    font-size: clamp(52px, 13vw, 82px);
+  }
+  .medical-intro p {
+    max-width: 34em;
+  }
+  .medical-intro .actions {
+    font-size: 15px;
+    gap: 4px 16px;
+    margin-top: 1.3em;
+  }
+  .medical-film {
+    gap: 12px;
+    font-size: clamp(13px, 3.4vw, 16px);
+  }
+}
+@media (max-width: 375px) {
+  .medical-film .mono {
+    display: none;
+  }
+  .medical-intro .button {
+    padding-inline: 1em;
+  }
+  .medical-intro .actions {
+    font-size: 14px;
+    gap: 10px;
+  }
+}
+@media (max-width: 650px) {
+  #cinema:has(#medicalfilm:not([hidden])) .chapters button {
+    padding: 10px 3px 13px;
+    font-size: clamp(13px, 3.5vw, 15px);
+    text-wrap: balance;
+  }
+  #cinema:has(#medicalfilm:not([hidden])) .film-head {
+    font-size: clamp(13px, 4vw, 16px);
+    gap: 8px;
+    padding: 6px 10px 6px 16px;
+  }
+  #cinema:has(#medicalfilm:not([hidden])) #film-next {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 4px 12px;
+  }
+}
 .studio {
   position: relative;
   background: radial-gradient(ellipse at 20% 45%, #101940 0%, #080e21 32%, #050713 65%);

@@ -38,6 +38,8 @@ export default defineConfig(({ isSsrBuild }) => ({
       : {
           input: {
             main: "index.html",
+            medical: "medical/index.html",
+            medicalHebrew: "medical/he/index.html",
             personal: "portfolio/index.html",
             templates: "templates.html",
             therapists: "therapists/index.html",

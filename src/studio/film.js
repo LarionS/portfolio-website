@@ -1,6 +1,15 @@
 import { $, all, study, cinema, openProject } from './projects.js';
-// Chapters point at the actual cuts in the two project films.
+import { medicalChapters, setupSubtitles, timestamp } from '../medical/chapters.js';
+
+setupSubtitles($('#medicalfilm'));
+
+const films = {
+  flyfilm: { title: 'FlyboxVR  /  Project film', project: 'fly' },
+  hoverfilm: { title: 'Hover the Edge  /  Gameplay', project: 'hover' },
+  medicalfilm: { title: 'Playframe Medical  /  Ultrasound in VR', page: '/medical/' },
+};
 const cuts = {
+  medicalfilm: medicalChapters(),
   flyfilm: [
     [0, 'Tunnel'],
     [1.96, 'Takeoff'],
@@ -20,7 +29,7 @@ function chaptersFor(media) {
   const buttons = points.map(([time, label]) => {
     const button = document.createElement('button');
     const stamp = document.createElement('span');
-    stamp.textContent = '0:' + String(Math.round(time)).padStart(2, '0');
+    stamp.textContent = timestamp(time);
     button.append(stamp, label);
     button.onclick = () => {
       media.currentTime = time;
@@ -44,8 +53,8 @@ all('[data-film]').forEach(
     (button.onclick = () => {
       const media = $('#' + button.dataset.film);
       all('#cinema video').forEach((v) => (v.hidden = media !== v));
-      $('#film-title').textContent =
-        media.id === 'flyfilm' ? 'FlyboxVR  /  Project film' : 'Hover the Edge  /  Gameplay';
+      const film = films[media.id];
+      $('#film-title').textContent = film.title;
       endActions.hidden = true;
       media.onended = () => {
         endActions.hidden = false;
@@ -53,14 +62,18 @@ all('[data-film]').forEach(
       media.onplay = () => {
         endActions.hidden = true;
       };
-      $('#film-case').textContent = study.open ? 'Back to project' : 'View project';
+      $('#film-case').textContent = film.page ? 'Explore the lesson' : study.open ? 'Back to project' : 'View project';
       $('#film-case').onclick = () => {
         cinema.close();
-        if (!study.open) openProject(media.id === 'flyfilm' ? 'fly' : 'hover');
+        if (film.page) location.assign(film.page);
+        else if (!study.open) openProject(film.project);
       };
       $('.chapters').hidden = false;
       chaptersFor(media);
       cinema.showModal();
+      // Give WebKit the newly visible video's dimensions before starting the
+      // decoder. Waiting for a later frame would lose the user's play gesture.
+      media.getBoundingClientRect();
       media.currentTime = 0;
       media.play().catch(() => {});
     }),

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050713">
+  <title>אולטרסאונד במציאות מדומה | פלייפריים מדיקל</title>
+  <meta name="description" content="צפו בשיעור אולטרסאונד במציאות מדומה של פלייפריים מדיקל. עקבו אחר סריקת בטן, הזיזו את המתמר וראו איך התמונה משתנה.">
+  <link rel="icon" href="/mark.svg">
+  <link rel="canonical" href="https://playframe.studio/medical/he/">
+  <link rel="alternate" hreflang="en" href="https://playframe.studio/medical/">
+  <link rel="alternate" hreflang="he" href="https://playframe.studio/medical/he/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Playframe Medical">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:title" content="אולטרסאונד במציאות מדומה | פלייפריים מדיקל">
+  <meta property="og:description" content="צפו בשיעור אולטרסאונד במציאות מדומה של פלייפריים מדיקל. עקבו אחר סריקת בטן, הזיזו את המתמר וראו איך התמונה משתנה.">
+  <meta property="og:url" content="https://playframe.studio/medical/he/">
+  <meta property="og:image" content="https://playframe.studio/assets/medical/room.jpg">
+  <meta property="og:image:alt" content="מטופל וירטואלי לצד מכשיר אולטרסאונד בחדר הבדיקה של פלייפריים מדיקל">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/src/medical/medical.css">
+  <script type="module" src="/src/medical/medical.js"></script>
+</head>
+<body>
+  <a class="skip" href="#film">דילוג לסרטון</a>
+  <header class="wrap">
+    <a href="/" class="brand" dir="ltr" lang="en" aria-label="Playframe studio">
+      <img src="/mark.svg" width="30" height="33" alt="">
+      <span>playframe <span>medical</span><b>.</b></span>
+    </a>
+    <nav aria-label="ניווט ראשי">
+      <a href="#scan">התנסות בסריקה</a>
+      <a href="/medical/" lang="en" hreflang="en" class="language">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
+        English
+      </a>
+      <a href="#contact" class="pill">דברו איתנו <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20m-9-9 9 9 9-9"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="showcase wrap" id="film" aria-labelledby="title">
+      <div class="lead">
+        <div class="kicker">שיעור 01 <span>/</span> סריקת בטן</div>
+        <h1 id="title">אולטרסאונד<br> <em>במציאות מדומה</em><b>.</b></h1>
+        <p>הכירו את דניס, מטופל וירטואלי שתמיד מוכן לעוד סיבוב. בשיעור בוחרים מתמר, סורקים את הבטן של דניס ובסיום רואים מה מצאנו וכמה זמן זה לקח.</p>
+      </div>
+      <div class="screen">
+        <video id="lesson" playsinline controls preload="none" poster="/assets/medical/room.webp" src="/assets/medical/showcase.mp4" aria-label="שיעור אולטרסאונד במציאות מדומה בעברית">
+          <track kind="subtitles" label="English" src="/assets/medical/english.vtt" srclang="en">
+        </video>
+        <button class="cover" hidden>
+          <span class="play"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4a1.5 1.5 0 0 1 2.3-1.3l13 8a1.5 1.5 0 0 1 0 2.6l-13 8A1.5 1.5 0 0 1 6 20Z"/></svg></span>
+          <span>צפו בסרטון<small>קריינות וכתוביות בעברית</small></span>
+          <time dir="ltr" datetime="PT1M49S">1:49</time>
+        </button>
+      </div>
+      <p class="fallback" hidden>הסרטון לא מתנגן? <a href="/assets/medical/showcase.mp4">פתיחת הסרטון בקובץ MP4</a></p>
+      <div class="chapters" role="group" aria-label="דילוג לקטע בסרטון" hidden></div>
+    </section>
+    <section id="scan" aria-labelledby="scan-title">
+      <div class="wrap experiment">
+        <div>
+          <div class="kicker">קטע אינטראקטיבי מהסרטון</div>
+          <h2 id="scan-title">מצאו את הכליה<b>.</b></h2>
+          <p>תזוזה קטנה של המתמר משנה את התמונה על הצג. גררו את המחוון עד שהכליה הימנית תופיע מתחת לכבד.</p>
+          <p>במהלך השיעור אפשר להקפיא את התמונה, למדוד את הכליה ולנסות שוב. אם נתקעים, סימן על המסך והנחיה קולית עוזרים להמשיך.</p>
+        </div>
+        <figure>
+          <div class="sweep">
+            <img loading="lazy" src="/assets/medical/sweep.webp" width="4000" height="2250" alt="תנועת המתמר לצד תמונת האולטרסאונד המשתנה">
+          </div>
+          <figcaption>
+            <label for="position">מיקום המתמר</label>
+            <output for="position"></output>
+            <input type="range" id="position" min="0" max="24" value="0" step="1">
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact">
+        <div>
+          <div class="kicker">לצוותי הוראה</div>
+          <h2 id="contact-title">מה תרצו ללמד<br> במציאות מדומה?</h2>
+        </div>
+        <div>
+          <p>ספרו לנו איזו מיומנות חשוב לכם שהסטודנטים יתרגלו. נחשוב יחד איך להפוך אותה לשיעור מעשי במציאות מדומה.</p>
+          <a class="pill" href="mailto:larion@playframe.studio?subject=%D7%A9%D7%99%D7%A2%D7%95%D7%A8%20%D7%90%D7%95%D7%9C%D7%98%D7%A8%D7%A1%D7%90%D7%95%D7%A0%D7%93%20%D7%91%D7%9E%D7%A6%D7%99%D7%90%D7%95%D7%AA%20%D7%9E%D7%93%D7%95%D7%9E%D7%94%20%D7%A2%D7%9D%20%D7%A4%D7%9C%D7%99%D7%99%D7%A4%D7%A8%D7%99%D7%99%D7%9D%20%D7%9E%D7%93%D7%99%D7%A7%D7%9C">דברו איתנו <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+          <a dir="ltr" class="email" href="mailto:larion@playframe.studio">larion@playframe.studio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="/#medical">סטודיו פלייפריים <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+    <span>להמחשת התרגול בלבד. אינו מכשיר רפואי.</span>
+    <a href="/privacy/">פרטיות</a>
+  </footer>
+</body>
+</html>

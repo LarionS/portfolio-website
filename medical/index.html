@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050713">
+  <title>Ultrasound in VR | Playframe Medical</title>
+  <meta name="description" content="Watch a guided abdominal ultrasound lesson in VR. Move through the scan, see how the image responds to the probe and explore training with Playframe Medical.">
+  <link rel="icon" href="/mark.svg">
+  <link rel="canonical" href="https://playframe.studio/medical/">
+  <link rel="alternate" hreflang="en" href="https://playframe.studio/medical/">
+  <link rel="alternate" hreflang="he" href="https://playframe.studio/medical/he/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Playframe Medical">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Ultrasound in VR | Playframe Medical">
+  <meta property="og:description" content="Watch a guided abdominal ultrasound lesson in VR. Move through the scan, see how the image responds to the probe and explore training with Playframe Medical.">
+  <meta property="og:url" content="https://playframe.studio/medical/">
+  <meta property="og:image" content="https://playframe.studio/assets/medical/room.jpg">
+  <meta property="og:image:alt" content="A virtual patient beside an ultrasound machine in the Playframe Medical exam room">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/src/medical/medical.css">
+  <script type="module" src="/src/medical/medical.js"></script>
+</head>
+<body>
+  <a class="skip" href="#film">Skip to film</a>
+  <header class="wrap">
+    <a href="/" class="brand" dir="ltr" lang="en" aria-label="Playframe studio">
+      <img src="/mark.svg" width="30" height="33" alt="">
+      <span>playframe <span>medical</span><b>.</b></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#scan">Try the scan</a>
+      <a href="/medical/he/" lang="he" hreflang="he" class="language">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
+        עברית
+      </a>
+      <a href="#contact" class="pill">Get in touch <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20m-9-9 9 9 9-9"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="showcase wrap" id="film" aria-labelledby="title">
+      <div class="lead">
+        <div class="kicker">Lesson 01 <span>/</span> Abdominal scan</div>
+        <h1 id="title">Ultrasound<br> <em>in VR</em><b>.</b></h1>
+        <p>Meet Dennis, a virtual patient who never minds a second try. Watch a student choose a probe, scan his abdomen and review the results.</p>
+      </div>
+      <div class="screen">
+        <video id="lesson" playsinline controls preload="none" poster="/assets/medical/room.webp" src="/assets/medical/showcase.mp4" aria-label="Ultrasound in VR, narrated in Hebrew">
+          <track kind="subtitles" label="English" src="/assets/medical/english.vtt" srclang="en" default>
+        </video>
+        <button class="cover" hidden>
+          <span class="play"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4a1.5 1.5 0 0 1 2.3-1.3l13 8a1.5 1.5 0 0 1 0 2.6l-13 8A1.5 1.5 0 0 1 6 20Z"/></svg></span>
+          <span>Watch the film<small>Hebrew audio · English subtitles</small></span>
+          <time dir="ltr" datetime="PT1M49S">1:49</time>
+        </button>
+      </div>
+      <p class="fallback" hidden>Trouble playing the film? <a href="/assets/medical/showcase.mp4">Open the MP4</a></p>
+      <div class="chapters" role="group" aria-label="Jump to a scene in the film" hidden></div>
+    </section>
+    <section id="scan" aria-labelledby="scan-title">
+      <div class="wrap experiment">
+        <div>
+          <div class="kicker">Interactive replay</div>
+          <h2 id="scan-title">Find the kidney<b>.</b></h2>
+          <p>A small movement of the probe changes the image on the monitor. Drag the slider to see the right kidney come into view just below the liver.</p>
+          <p>In the headset, students can freeze the image, measure the kidney and repeat the scan. A visual cue and a voice prompt help if they get stuck.</p>
+        </div>
+        <figure>
+          <div class="sweep">
+            <img loading="lazy" src="/assets/medical/sweep.webp" width="4000" height="2250" alt="Side-by-side replay of the probe position and the changing ultrasound image">
+          </div>
+          <figcaption>
+            <label for="position">Probe position</label>
+            <output for="position"></output>
+            <input type="range" id="position" min="0" max="24" value="0" step="1">
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact">
+        <div>
+          <div class="kicker">For educators</div>
+          <h2 id="contact-title">What would you like<br> to teach in VR?</h2>
+        </div>
+        <div>
+          <p>Tell us about a skill your students need to practice. We’ll explore how to turn it into a hands-on VR lesson.</p>
+          <a class="pill" href="mailto:larion@playframe.studio?subject=VR%20ultrasound%20training%20with%20Playframe%20Medical">Talk to Playframe <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+          <a dir="ltr" class="email" href="mailto:larion@playframe.studio">larion@playframe.studio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="/#medical">Playframe studio <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+    <span>Training demonstration only. Not a medical device.</span>
+    <a href="/privacy/">Privacy</a>
+  </footer>
+</body>
+</html>

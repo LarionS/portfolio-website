@@ -7,7 +7,7 @@ const shell = readFileSync("dist/templates.html", "utf8");
 const origin = "https://playframe.studio";
 const escape = (value) =>
   value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-const paths = ["/"];
+const paths = ["/", "/medical/", "/medical/he/"];
 for (const item of [null, ...templates]) {
   const path = item ? `/templates/${item.slug}/` : "/templates/";
   const title = item
