@@ -5,8 +5,11 @@ import './film.js';
 import { burstStars, chime } from './interaction.js';
 import { mountAnalytics } from '../analytics.ts';
 import '../analytics.css';
+import { mountStudioContact } from '../studio-contact.ts';
+import '../studio-contact.css';
 
 mountAnalytics();
+mountStudioContact();
 onProjectOpen(() => chime(520));
 const views = all('[data-view]');
 function showView(button) {

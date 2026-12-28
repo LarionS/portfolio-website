@@ -1,8 +1,9 @@
 # Practice website inquiries
 
-The small Worker for the therapist showcase handles only HTTPS POST requests at
-`playframe.studio/therapists/contact`. The twelve English and Hebrew practice pages
-use it. The Playframe landing and studio pages keep their own email links.
+This Worker handles same-origin HTTPS POST requests at two routes. The twelve
+English and Hebrew practice pages use `playframe.studio/therapists/contact`.
+The Playframe homepage and template contact popup use
+`playframe.studio/contact/send`.
 
 The Pages build publishes the interface. Deploy changes to this Worker separately
 with Wrangler 4 from the repository root, using the existing Cloudflare account

@@ -8,6 +8,8 @@ import "./templates.css";
 import "./cinematic.css";
 import { mountAnalytics } from "./analytics";
 import "./analytics.css";
+import { mountStudioContact } from "./studio-contact";
+import "./studio-contact.css";
 
 const slug = window.location.pathname.split("/").filter(Boolean)[1] || "";
 const root = document.getElementById("template-root")!;
@@ -16,6 +18,7 @@ function StorePage() {
   useEffect(() => {
     // The opt-in controls mount in the rendered footer, after hydration.
     mountAnalytics();
+    mountStudioContact();
   }, []);
   return <Templates slug={slug} />;
 }

@@ -41,7 +41,7 @@ async function post({ data = valid, headers, body = JSON.stringify(data), method
 
 test("the contact route and sender binding are restricted to Playframe", () => {
   const config = JSON.parse(readFileSync("workers/practice-contact/wrangler.jsonc", "utf8"));
-  assert.deepEqual(config.routes.map(r => r.pattern), [url]);
+  assert.deepEqual(config.routes.map(r => r.pattern), [url, "https://playframe.studio/contact/send"]);
   assert.deepEqual(config.send_email, [{
     name: "INQUIRIES", allowed_destination_addresses: ["larion@playframe.studio"],
     allowed_sender_addresses: ["website@forms.playframe.studio"],
@@ -96,4 +96,22 @@ test("both edge limits and transport failures stop submission without exposing v
   for (const send of [async () => ({}), async () => { throw new Error(valid.email); }]) {
     assert.equal((await post({ env: { INQUIRIES: { send } } })).status, 503);
   }
+});
+
+test("the studio form emails the owner and rejects an empty message or a practice page", async () => {
+  const target = "https://playframe.studio/contact/send";
+  const data = { ...valid, page: "/templates/vr-mech-template/", name: "Test Visitor", question: "A studio project question." };
+  const { status, mail } = await post({ target, data });
+  assert.equal(status, 202);
+  assert.equal(mail[0].to, "larion@playframe.studio");
+  assert.equal(mail[0].replyTo, data.email);
+  assert.equal(mail[0].subject, "[Website inquiry] Playframe Studio");
+  assert.ok(mail[0].text.includes(data.question));
+  for (const page of ["/", "/templates/", "/guides/vr-steering-wheel-unreal/"]) {
+    assert.equal((await post({ target, data: { ...data, page } })).status, 202);
+  }
+  for (const changed of [{ page: valid.page }, { question: " " }, { name: "" }]) {
+    assert.equal((await post({ target, data: { ...data, ...changed } })).status, 400);
+  }
+  assert.equal((await post({ data })).status, 400);
 });
