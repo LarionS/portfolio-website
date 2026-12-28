@@ -44,7 +44,8 @@
 .showroom-art:after {
   background: linear-gradient(180deg, #010618c4, transparent 24% 62%, #020811bd 78%, #030710 94%);
 }
-.showroom[data-vehicle='vr-forklift-template'] .showroom-art:not(.actual) > img {
+.showroom:is([data-vehicle='vr-forklift-template'], [data-vehicle='vr-mech-template'], [data-vehicle='vr-sports-template'])
+  .showroom-art:not(.actual) > img {
   left: 12%;
   mask-image: linear-gradient(90deg, transparent 39.5%, #000 46%);
 }
@@ -106,7 +107,8 @@
 .cinema-text-tabs {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: clamp(14px, 2.2vw, 58px);
 }
 .cinema-tabs button,
@@ -237,13 +239,22 @@
   .showroom-art:before {
     background: linear-gradient(90deg, #040918 6%, #04091895 34%, transparent 65%);
   }
-  .showroom[data-vehicle='vr-forklift-template'] .showroom-art:not(.actual) > img {
+  .showroom:is([data-vehicle='vr-forklift-template'], [data-vehicle='vr-mech-template'], [data-vehicle='vr-sports-template'])
+    .showroom-art:not(.actual) > img {
     width: 88%;
     left: 15%;
     mask-image: linear-gradient(90deg, transparent 39.5%, #000 46%);
   }
   .showroom-copy .summary {
     max-width: 26vw;
+  }
+}
+@media (min-width: 1251px) and (max-width: 1500px) {
+  .cinema-tabs button {
+    gap: 8px;
+  }
+  .cinema-tabs img {
+    width: 36%;
   }
 }
 @media (max-width: 1250px) {
@@ -309,7 +320,8 @@
   .showroom-art:after {
     background: linear-gradient(180deg, #030712 1%, transparent 37% 66%, #020810 99%);
   }
-  .showroom[data-vehicle='vr-forklift-template'] .showroom-art:not(.actual) > img {
+  .showroom:is([data-vehicle='vr-forklift-template'], [data-vehicle='vr-mech-template'], [data-vehicle='vr-sports-template'])
+    .showroom-art:not(.actual) > img {
     left: auto;
     right: -3%;
     width: max(135%, calc(1.778 * var(--art)));
@@ -463,7 +475,8 @@
     width: 98%;
     mask-image: linear-gradient(90deg, transparent, #000 45%);
   }
-  .showroom[data-vehicle='vr-forklift-template'] .showroom-art:not(.actual) > img {
+  .showroom:is([data-vehicle='vr-forklift-template'], [data-vehicle='vr-mech-template'], [data-vehicle='vr-sports-template'])
+    .showroom-art:not(.actual) > img {
     width: 98%;
     left: 10%;
     right: auto;

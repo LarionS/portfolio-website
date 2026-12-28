@@ -532,5 +532,164 @@
     "videoLabel": "Watch the forklift in action",
     "mediaNote": "Actual Unreal Engine footage. Hands use controller-driven animations, not optical hand tracking.",
     "musicCredit": false
+  },
+  {
+    "slug": "vr-mech-template",
+    "name": "VR Mech Template",
+    "shortName": "Mech",
+    "category": "ROOK 07",
+    "tagline": "Walk the transfer yard.",
+    "summary": "Pilot ROOK 07 from a seated cockpit. Grip two sticks, walk the yard and carry a battery between powered stations.",
+    "description": "Build a cockpit-driven industrial walker in Unreal Engine. ROOK 07 comes with procedural walking, articulated grippers and a guided transfer yard. Drive it with tracked controllers in PCVR or with a keyboard and mouse on desktop.",
+    "image": "mech-hero",
+    "imageAlt": "ROOK 07 next to a battery station in the Unreal Engine transfer yard",
+    "gallery": [
+      {
+        "image": "mech-cockpit",
+        "alt": "Seated view of the ROOK 07 cockpit with joystick grips and a live instrument display",
+        "caption": "Seated cockpit controls and a display for speed, foot contact and alignment.",
+        "tabLabel": "Cockpit"
+      },
+      {
+        "image": "mech-delivery",
+        "alt": "The battery and its destination station seen from the ROOK 07 cockpit",
+        "caption": "Line up the battery with the powered station during the transfer exercise.",
+        "tabLabel": "Transfer yard"
+      }
+    ],
+    "highlights": [
+      "Dual cockpit sticks",
+      "Procedural walking",
+      "Battery transfer exercise"
+    ],
+    "features": [
+      {
+        "title": "Take both sticks.",
+        "body": "Grab the cockpit sticks to walk, turn and set the carry height. Release the grips to use the controller thumbsticks."
+      },
+      {
+        "title": "Watch the stride.",
+        "body": "See the planted feet and articulated joints in the yard mirror or switch to the exterior camera."
+      },
+      {
+        "title": "Deliver the battery.",
+        "body": "Pick up a battery with the mech’s grippers, carry it across the yard and align it with a second powered station."
+      },
+      {
+        "title": "Make ROOK 07 your own.",
+        "body": "Change the armor and accent colors independently in a material instance. Adjust grip positions and stick travel or swap forearm meshes in a child Blueprint."
+      }
+    ],
+    "requirements": [
+      "Unreal Engine 5.8. Windows desktop and PCVR demo included.",
+      "PCVR uses tracked OpenXR controllers. The supplied game mode configures the default controls.",
+      "The editable example requires the purchased plugin. See the Fab listing for current engine versions and the full list of built-in dependencies."
+    ],
+    "operatingSystem": "Windows",
+    "fab": "https://www.fab.com/listings/384afec1-160a-4048-907e-008ab001a911",
+    "downloads": [
+      {
+        "label": "Windows demo",
+        "detail": "Desktop and PCVR demo ZIP",
+        "url": "https://drive.google.com/file/d/11xmZFb38mkqbrngAU7WrJcNMZfkiZV3I/view"
+      },
+      {
+        "label": "User and customization guide",
+        "detail": "Controls, setup and Blueprint customization",
+        "url": "https://drive.google.com/file/d/1x_LGtb8WhelFXike5mHIGb-kDZPOs-ZE/view"
+      },
+      {
+        "label": "Example project",
+        "detail": "Purchased plugin required separately",
+        "url": "https://drive.google.com/file/d/1v0idK3KpOCbB71Ip2xgrHEntxeYA5dew/view"
+      }
+    ],
+    "video": "",
+    "videoLink": "https://www.fab.com/listings/384afec1-160a-4048-907e-008ab001a911",
+    "videoLabel": "Watch the ROOK 07 trailer on Fab",
+    "mediaNote": "The gallery shows the included ROOK 07 model and transfer yard in Unreal Engine.",
+    "musicCredit": false
+  },
+  {
+    "slug": "vr-sports-template",
+    "name": "VR Sports Template",
+    "shortName": "Sports",
+    "category": "On the court",
+    "tagline": "Six sports. One playground.",
+    "summary": "Build a hands-on VR sports playground with six activity maps, physical equipment and editable grip poses.",
+    "description": "Start with basketball, bowling, darts, tennis, table tennis and three-hole golf. Each activity has its own scene and equipment. A shared menu takes the player back to Home between rounds.",
+    "image": "sports-hero",
+    "imageAlt": "A basketball held in front of the hoop in the VR Sports Template",
+    "gallery": [
+      {
+        "image": "sports-racket",
+        "alt": "A racket in the foreground of the VR Sports Template’s tennis court",
+        "caption": "Practice racket swings with returning opponents and repeatable feeds.",
+        "tabLabel": "Racket sports"
+      },
+      {
+        "image": "sports-bowling",
+        "alt": "Bowling lanes in the VR Sports Template",
+        "caption": "Bowling includes selectable ball weights, a ball return and an overhead scoreboard.",
+        "tabLabel": "Bowling"
+      }
+    ],
+    "highlights": [
+      "Six playable sports",
+      "Grabbable equipment",
+      "Eleven grip workbenches"
+    ],
+    "features": [
+      {
+        "title": "Shoot, bowl or throw.",
+        "body": "Grab basketballs, choose a bowling ball weight or pick up a dart. Assisted throws and scoring are built into the activity maps."
+      },
+      {
+        "title": "Find your swing.",
+        "body": "Practice with moving opponents in tennis and table tennis, or play three holes with a driver, iron and putter."
+      },
+      {
+        "title": "Fit the grip to the equipment.",
+        "body": "Use eleven editor workbenches to preview both hands and adjust the position, rotation and pose for each grip."
+      },
+      {
+        "title": "Make a new practice space.",
+        "body": "Use child Blueprints and Data Assets to swap equipment, tune the activities, change sounds and route the shared menu to your maps."
+      }
+    ],
+    "requirements": [
+      "Unreal Engine 5.8 and 5.9. Windows development with Win64 and Android runtime targets.",
+      "Single-player activities with tracked OpenXR controllers, teleport locomotion and simplified scoring.",
+      "Windows and native Quest demos are available. See the guide for setup and controller bindings."
+    ],
+    "engineVersions": "Unreal Engine 5.8 / 5.9",
+    "fab": "https://www.fab.com/listings/d5f5472b-b773-4da9-81d8-82bbfc144857",
+    "downloads": [
+      {
+        "label": "Windows demo",
+        "detail": "Desktop inspection and OpenXR",
+        "url": "https://drive.google.com/file/d/1qAo-bjWiKG8RivNJ9QFErWRsTWqao509/view"
+      },
+      {
+        "label": "Quest demo",
+        "detail": "Native standalone demo",
+        "url": "https://drive.google.com/file/d/1iLMVUAsTnaVplucgAW9hNgCOL-BUjgp5/view"
+      },
+      {
+        "label": "Illustrated guide",
+        "detail": "Activity setup and grip editing",
+        "url": "https://drive.google.com/file/d/1eZXOH_SSQ-Jg9266q6OGqc0lGKTcJqVL/view"
+      },
+      {
+        "label": "Example project",
+        "detail": "Purchased plugin required separately",
+        "url": "https://drive.google.com/file/d/1PRmOhe9a9H6yj9DCtAAM2-a8OB9bIj9J/view"
+      }
+    ],
+    "video": "",
+    "videoLink": "https://www.fab.com/listings/d5f5472b-b773-4da9-81d8-82bbfc144857",
+    "videoLabel": "Watch the sports trailer on Fab",
+    "mediaNote": "The gallery shows the included activity maps and tracked-controller interactions in Unreal Engine.",
+    "musicCredit": false
   }
 ]

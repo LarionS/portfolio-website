@@ -63,7 +63,7 @@ function VehicleTabs({
     document.getElementById(`${prefix}-${next}`)?.focus();
   };
   return (
-    <div ref={strip} className="cinema-tabs" role="tablist" aria-label="Choose your vehicle">
+    <div ref={strip} className="cinema-tabs" role="tablist" aria-label="Choose a template">
       {templates.map((item, index) => (
         <button
           id={`${prefix}-${index}`}
@@ -123,7 +123,7 @@ export function GameplayShowcase({
           In the <em>headset.</em>
         </h2>
         <div>
-          <p>Switch vehicles to see how the controls work in Unreal Engine.</p>
+          <p>Choose a template to see how its controls work in Unreal Engine.</p>
           <span>Actual Unreal Engine capture</span>
         </div>
       </div>
@@ -219,6 +219,8 @@ const prompts: Record<string, [string, string]> = {
   Motorcycle: ['Lean into', 'the turn'],
   Spaceship: ['Leave', 'orbit'],
   Forklift: ['Lift a', 'pallet'],
+  Mech: ['Take a', 'step'],
+  Sports: ['Play a', 'round'],
 };
 
 // Swipes change scenes only when a gesture is unambiguously horizontal.
@@ -270,7 +272,7 @@ export default function CinematicShowroom({
   const [start, end] = prompts[item.shortName];
   const interaction = useSceneControls(selected, templates.length, onSelect);
   return (
-    <section className="showroom" aria-label="VR vehicle templates" data-vehicle={item.slug} {...interaction}>
+    <section className="showroom" aria-label="VR templates" data-vehicle={item.slug} {...interaction}>
       <div className="showroom-art" key={item.slug}>
         <CampaignImage item={item} eager />
       </div>
@@ -281,7 +283,7 @@ export default function CinematicShowroom({
         aria-labelledby={'collection-vehicle-' + selected}
       >
         <p className="cinema-eyebrow">
-          VR vehicle templates <span>/</span> Unreal Engine 5.8
+          VR templates <span>/</span> Unreal Engine
         </p>
         <h1 key={item.name} aria-live="polite">
           {start} <br />
@@ -318,7 +320,7 @@ export function ProductCampaign({ item }: { item: Vehicle }) {
     { name: 'Key art', image: campaign(item), alt: item.name + ' promotional art' },
     { name: 'In engine', image: item.image, alt: item.imageAlt },
     ...item.gallery.map((x, i) => ({
-      name: i === 0 ? 'Controls' : item.shortName === 'Spaceship' ? 'Docking' : 'Airfield',
+      name: 'tabLabel' in x ? x.tabLabel : i === 0 ? 'Controls' : item.shortName === 'Spaceship' ? 'Docking' : 'Airfield',
       image: x.image,
       alt: x.alt,
     })),
@@ -349,7 +351,7 @@ export function ProductCampaign({ item }: { item: Vehicle }) {
       </div>
       <div className="showroom-copy section-pad">
         <p className="cinema-eyebrow">
-          {item.category} <span>/</span> Unreal Engine 5.8
+          {item.category} <span>/</span> {item.engineVersions ?? 'Unreal Engine 5.8'}
         </p>
         <h1>
           {vehicleTitle}
@@ -374,7 +376,7 @@ export function ProductCampaign({ item }: { item: Vehicle }) {
           <Play weight="fill" aria-hidden="true" />
           Gameplay
         </a>
-        <div className="views" role="tablist" aria-label="Change the vehicle view">
+        <div className="views" role="tablist" aria-label="Change the product view">
           {frames.map((f, i) => (
             <button
               key={f.image}

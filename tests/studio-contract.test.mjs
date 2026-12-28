@@ -116,7 +116,8 @@ test(
     assert.match(read("dist/portfolio/index.html"), /noindex,nofollow/);
     assert.match(read("dist/privacy/index.html"), /Privacy/);
     assert.match(read("dist/guides/vr-steering-wheel-unreal/index.html"), /href="#wheel"/);
-    assert.equal([...catalog.matchAll(/role="tab" aria-selected=/g)].length, 14);
+    const templates = JSON.parse(read("src/templates.json"));
+    assert.equal([...catalog.matchAll(/role="tab" aria-selected=/g)].length, templates.length * 2);
     assert.match(catalog, /Forklift/);
     assert.doesNotMatch(home + catalog + read("dist/sitemap.xml"), /\/portfolio\//);
   },

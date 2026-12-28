@@ -12,10 +12,10 @@ for (const item of [null, ...templates]) {
   const path = item ? `/templates/${item.slug}/` : "/templates/";
   const title = item
     ? `${item.name} for Unreal Engine | Playframe`
-    : "VR Vehicle Templates for Unreal Engine | Playframe";
+    : "VR Templates for Unreal Engine | Playframe";
   const description = item
     ? item.summary
-    : "Explore seven Unreal Engine VR vehicle templates, from cars and helicopters to spacecraft and forklifts. Watch gameplay, try demos and read setup guides.";
+    : "Explore Unreal Engine VR templates for vehicles, an industrial mech and six sports. Watch gameplay, try demos and read setup guides.";
   const image = `${origin}/assets/templates/${item?.image || "car-hero"}.webp`;
   const schema = item
     ? {
@@ -25,7 +25,7 @@ for (const item of [null, ...templates]) {
         url: origin + path,
         description: item.summary,
         applicationCategory: "DeveloperApplication",
-        operatingSystem: "Windows, Android",
+        operatingSystem: item.operatingSystem ?? "Windows, Android",
         softwareRequirements: item.requirements.join(" "),
         image,
         author: { "@type": "Organization", name: "Playframe", url: origin },

@@ -4,7 +4,7 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const templates = JSON.parse(readFileSync('src/templates.json','utf8'));
-test('every vehicle has usable product media and public purchase/demo resources', () => {
+test('every template has usable product media and public purchase/demo resources', () => {
   const unique = new Set();
   for (const item of templates) {
     assert.ok(!unique.has(item.slug), `Duplicate URL: ${item.slug}`); unique.add(item.slug);
@@ -12,14 +12,17 @@ test('every vehicle has usable product media and public purchase/demo resources'
     assert.match(new URL(item.fab).pathname,/^\/listings\/[a-f0-9-]+$/);
     assert.ok(item.downloads.some(link=>/demo/i.test(link.label)),`No demo for ${item.name}`);
     for (const link of item.downloads) assert.match(link.url,/^https:\/\/drive.google.com\/file\/d\/[^/]+\/view$/);
-    for (const name of [item.image,`${item.image}-small`,...item.gallery.map(frame=>frame.image)]) {
+    const campaign = item.slug.replace(/^vr-/, '').replace(/-template$/, '') + '-campaign';
+    for (const name of [item.image,`${item.image}-small`,campaign,`${campaign}-small`,...item.gallery.map(frame=>frame.image)]) {
       const file = resolve('public/assets/templates',`${name}.webp`);
       assert.ok(existsSync(file),`Missing product media: ${file}`);
-      assert.ok(statSync(file).size > 1_000 && statSync(file).size < 200_000,`Image outside delivery budget: ${file}`);
+      const limit = name === campaign ? 350_000 : 200_000;
+      assert.ok(statSync(file).size > 1_000 && statSync(file).size < limit,`Image outside delivery budget: ${file}`);
     }
     if(item.video) assert.ok(existsSync(resolve('public',item.video.slice(1))));
   }
-  assert.equal(templates.length,7);
+  assert.ok(unique.has('vr-mech-template'));
+  assert.ok(unique.has('vr-sports-template'));
 });
 
 test('production pages contain crawlable content, metadata and working local targets', {skip:!existsSync('dist/templates/index.html')}, () => {

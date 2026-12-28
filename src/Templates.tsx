@@ -129,9 +129,9 @@ function Fleet() {
     <section className="fleet section-pad" id="choose" aria-labelledby="collection-title">
       <div className="template-section-heading">
         <h2 id="collection-title">
-          All seven <em>vehicles.</em>
+          All {templates.length} <em>templates.</em>
         </h2>
-        <span>Unreal Engine 5.8 · OpenXR</span>
+        <span>Unreal Engine · OpenXR</span>
       </div>
       <div className="fleet-body">
         <div className="fleet-display">
@@ -141,7 +141,7 @@ function Fleet() {
           <p>{item.summary}</p>
           <span className="vehicle-media-label">Promotional artwork</span>
         </div>
-        <nav aria-label="Browse all seven templates">
+        <nav aria-label="Browse all templates">
           {templates.map((vehicle, i) => (
             <a
               href={templatePath(vehicle)}
@@ -190,7 +190,7 @@ function Catalogue() {
           <div>
             <Code aria-hidden="true" />
             <h2>Open in Unreal.</h2>
-            <p>Get the plugin on Fab, follow its setup guide, and adapt the vehicle to your Unreal project.</p>
+            <p>Get the plugin on Fab, follow its setup guide, and adapt it to your Unreal project.</p>
           </div>
         </section>
         <section className="guide-teaser section-pad">
@@ -209,15 +209,15 @@ function Catalogue() {
           <details>
             <summary>Are these games or development templates?</summary>
             <p>
-              The packaged demos let you try the vehicles. The plugins include editable systems and content for
+              The packaged demos let you try the templates. The plugins include editable systems and content for
               Unreal Engine projects.
             </p>
           </details>
           <details>
             <summary>Which engine version and headsets do they support?</summary>
             <p>
-              The current collection targets Unreal Engine 5.8. Each product page links its hardware scope,
-              dependencies and setup guide. Try the relevant demo on your target hardware before buying.
+              Each product page lists its engine versions and hardware support. Try the relevant demo on your
+              target hardware before buying.
             </p>
           </details>
           <details>
@@ -387,7 +387,7 @@ function ProductPage({ item }: { item: VehicleTemplate }) {
               Public demos and documentation, straight from the product listing. Files open on Google Drive.
             </p>
             <p className="template-download-note">
-              Packaged demos let you try the vehicle. Some editable examples require the purchased plugin. Check
+              Packaged demos let you try the template. Some editable examples require the purchased plugin. Check
               the included guide for details.
             </p>
           </div>
