@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { medicalChapters, timestamp } from '../src/medical/chapters.js';
 import { bindScanDrag } from '../src/medical/scan-drag.js';
 
-const movie = '/assets/medical/showcase.mp4';
+const movie = '/assets/medical/showcase-english.mp4';
+const hebrewMovie = '/assets/medical/showcase.mp4';
 const read = (path) => readFileSync(path, 'utf8');
 
 function scanFixture(dir = 'ltr') {
@@ -66,13 +67,13 @@ test('FlyboxVR leads into the medical scan, followed by Cat Heist in both galler
   assert.doesNotMatch(home, /Clinical simulation|id="timeline"|medical-feature/i);
 });
 
-test('both languages use the same film cuts, thumbnails and minute boundaries', () => {
+test('both language versions use their own film cuts and shared thumbnails', () => {
   const english = medicalChapters('en');
   const hebrew = medicalChapters('he');
-  assert.deepEqual(english.map(([time]) => timestamp(time)), ['0:00', '0:19', '0:45', '1:18']);
+  assert.deepEqual(english.map(([time]) => timestamp(time)), ['0:00', '0:21', '0:46', '1:21']);
+  assert.deepEqual(hebrew.map(([time]) => timestamp(time)), ['0:00', '0:19', '0:45', '1:18']);
   assert.equal(hebrew.length, english.length);
   english.forEach(([time, label, image], i) => {
-    assert.equal(hebrew[i][0], time);
     assert.equal(hebrew[i][2], image);
     assert.notEqual(hebrew[i][1], label);
     assert.ok(existsSync(`public/assets/medical/${image}.webp`));
@@ -80,17 +81,22 @@ test('both languages use the same film cuts, thumbnails and minute boundaries', 
 });
 
 test('the web film fits the deployment limit and supports progressive playback', () => {
-  const path = join('public', movie);
-  assert.ok(statSync(path).size < 25 * 1024 ** 2);
-  const bytes = readFileSync(path);
-  assert.equal(bytes.toString('ascii', 4, 8), 'ftyp');
-  assert.ok(bytes.indexOf('moov') > 0 && bytes.indexOf('moov') < bytes.indexOf('mdat'));
+  for (const film of [movie, hebrewMovie]) {
+    const path = join('public', film);
+    assert.ok(statSync(path).size < 25 * 1024 ** 2);
+    const bytes = readFileSync(path);
+    assert.equal(bytes.toString('ascii', 4, 8), 'ftyp');
+    assert.ok(bytes.indexOf('moov') > 0 && bytes.indexOf('moov') < bytes.indexOf('mdat'));
+  }
+  const englishCues = read('public/assets/medical/showcase-english.vtt');
+  assert.match(englishCues, /^WEBVTT/);
+  assert.match(englishCues, /00:01:45\.500 --> 00:01:49\.980/);
   const cues = read('public/assets/medical/english.vtt');
   assert.match(cues, /^WEBVTT/);
   assert.match(cues, /00:01:47\.800 --> 00:01:49\.400/);
 });
 
-test('the home feature links both published paths and each page can play the same local video',
+test('the home feature and English lesson use the English video; the Hebrew lesson retains the original',
   { skip: !existsSync('dist/index.html') }, () => {
     const home = read('dist/index.html');
     const sitemap = read('dist/sitemap.xml');
@@ -103,9 +109,10 @@ test('the home feature links both published paths and each page can play the sam
       assert.ok(html.includes(`<html lang="${lang}" dir="${dir}">`));
       assert.ok(html.includes(`rel="canonical" href="https://playframe.studio${path}"`));
       assert.ok(sitemap.includes(`https://playframe.studio${path}</loc>`));
-      assert.ok(html.includes(`preload="none" poster="/assets/medical/room.webp" src="${movie}"`));
+      assert.ok(html.includes(`preload="none" poster="/assets/medical/room.webp" src="${lang === 'he' ? hebrewMovie : movie}"`));
       assert.match(html, /mailto:larion@playframe\.studio\?subject=/);
-      assert.equal(/<track [^>]* default>/.test(html), lang === 'en');
+      assert.doesNotMatch(html, /<track [^>]* default>/);
+      assert.ok(html.includes(lang === 'he' ? '/assets/medical/english.vtt' : '/assets/medical/showcase-english.vtt'));
       for (const [, file] of html.matchAll(/(?:src|href|poster)="(\/[^"#?]+)/g)) {
         assert.ok(existsSync(join('dist', file)), file);
       }

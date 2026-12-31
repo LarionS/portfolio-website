@@ -1,11 +1,11 @@
-// The home cinema and both versions of the lesson follow the same film cuts.
+// The home cinema and English lesson use the English film; the Hebrew lesson retains its original cuts.
 export function medicalChapters(language = 'en') {
   const hebrew = language === 'he';
   return [
     [0, hebrew ? 'חדר הבדיקה' : 'The exam room', 'monitor'],
-    [18.6, hebrew ? 'בחירת המתמר' : 'Choose a probe', 'probe'],
-    [45.3, hebrew ? 'סריקה ומדידה' : 'Scan and measure', 'measure'],
-    [78, hebrew ? 'סיכום התרגול' : 'Review results', 'result'],
+    [hebrew ? 18.6 : 20.9, hebrew ? 'בחירת המתמר' : 'Choose a probe', 'probe'],
+    [hebrew ? 45.3 : 45.6, hebrew ? 'סריקה ומדידה' : 'Scan and measure', 'measure'],
+    [hebrew ? 78 : 80.8, hebrew ? 'סיכום התרגול' : 'Review results', 'result'],
   ];
 }
 
