@@ -2,6 +2,9 @@ import './shared.css';
 import './personal.css';
 import { $, study, cinema, reduced, onProjectOpen } from './projects.js';
 import './film.js';
+import { mountStudioContact } from '../studio-contact.ts';
+import '../studio-contact.css';
+mountStudioContact();
 onProjectOpen(stopPreview);
 const hoverEntry = $('[data-project=hover]'),
   preview = $('.hover-preview');

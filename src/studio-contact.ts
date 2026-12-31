@@ -36,14 +36,15 @@ export function mountStudioContact() {
   };
 
   const dialog = document.createElement("dialog");
+  const title = location.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/") === "/portfolio/" ? "Talk to Larion" : strings.title;
   dialog.id = "studio-contact-dialog";
   dialog.className = "studio-contact-dialog";
   dialog.setAttribute("aria-labelledby", "studio-contact-title");
   dialog.innerHTML = `
     <div class="studio-contact-panel">
-      <button class="studio-contact-close" type="button" aria-label="${strings.close}" autofocus>×</button>
+      <button class="studio-contact-close" type="button" aria-label="${strings.close}" autofocus><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <p class="studio-contact-eyebrow">${strings.eyebrow}</p>
-      <h2 id="studio-contact-title">${strings.title}<span>.</span></h2>
+      <h2 id="studio-contact-title">${title}<span>.</span></h2>
       <nav aria-label="${strings.direct}">
         <a dir="ltr" href="tel:+66922470654">+66 92 247 0654</a>
         <a href="https://www.linkedin.com/in/larion-siments-b5bb82238/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
@@ -94,7 +95,7 @@ export function mountStudioContact() {
     button.disabled = true;
     status.textContent = strings.sending;
     try {
-      const page = window.location.pathname.replace(/\/?$/, "/");
+      const page = window.location.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
       const response = await fetch("/contact/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

@@ -62,12 +62,25 @@
   position: absolute;
   top: 15px;
   inset-inline-end: 15px;
-  font-size: 24px;
-  line-height: 1;
+  display: grid;
+  place-items: center;
   width: 40px;
   height: 40px;
   padding: 0;
+  text-align: center;
+  color: #11172b;
 }
+.studio-contact-panel .studio-contact-close svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.studio-contact-panel .studio-contact-close:hover { background: #cdd3ff; color: #11172b; }
 .studio-contact-status { margin: 0; color: #e3e6ff; font-size: 14px; }
 .studio-contact-status:empty { display: none; }
 @media (max-width: 430px) { .studio-contact-fields { grid-template-columns: 1fr; } }

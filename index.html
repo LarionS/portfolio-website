@@ -80,7 +80,7 @@
   <div class="wrap topbar">
     <a href="#top" class="logo" aria-label="Playframe home"><svg><use href="#brand"/></svg><span>playframe<span>.</span></span></a>
     <nav aria-label="Main"><a href="#work">Work</a><a href="#medical">Medical VR</a><a href="#about">Studio</a><a href="/templates/">VR templates <svg><use href="#arr"/></svg></a></nav>
-    <div class="top-tools"><button class="sound" aria-label="Enable sound" aria-pressed="false" title="Sound off"><i></i><i></i><i></i><i></i><i></i></button><a class="talk button" href="#contact">Let’s talk <svg><use href="#arr"/></svg></a></div>
+    <div class="top-tools"><button class="sound" aria-label="Enable sound" aria-pressed="false" title="Sound off"><i></i><i></i><i></i><i></i><i></i></button><a class="talk button" data-studio-contact aria-haspopup="dialog" href="#contact">Let’s talk <svg><use href="#arr"/></svg></a></div>
     <button class="mobile" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
   </div>
   <nav id="mobile-nav" aria-label="Mobile" hidden>
@@ -121,7 +121,7 @@
  <div class="theatre" data-current="medical" tabindex="0" aria-roledescription="Interactive project gallery">
   <div class="theatre-top wrap">
    <div class="eyeline mono"><svg class="badge"><use href="#brand"/></svg>Selected work <span class="idx" aria-live="polite">01 / 04</span></div>
-   <div class="stage-tools"><button class="pause-motion" aria-label="Pause motion"><svg><use href="#pause"/></svg><span>Pause motion</span></button><a href="#about" class="text-action jump-studio">Studio <svg><use href="#down"/></svg></a><a href="#contact" class="text-action stage-talk">Let’s talk <svg><use href="#arr"/></svg></a></div>
+   <div class="stage-tools"><button class="pause-motion" aria-label="Pause motion"><svg><use href="#pause"/></svg><span>Pause motion</span></button><a href="#about" class="text-action jump-studio">Studio <svg><use href="#down"/></svg></a><a href="#contact" class="text-action stage-talk" data-studio-contact aria-haspopup="dialog">Let’s talk <svg><use href="#arr"/></svg></a></div>
   </div>
   <nav class="reel wrap" aria-label="Choose a project">
    <button class="skip-scene prev" aria-label="Previous project"><svg><use href="#right"/></svg></button>
@@ -238,7 +238,7 @@
     <details><summary>Multiplayer training<i></i></summary><p>We build shared scenarios, controls for instructors and replay tools that help teams review a session together.</p></details>
     <details><summary>Hardware integration<i></i></summary><p>We connect motion trackers, wearable sensors and haptic devices to Unreal, along with the controls operators use on site.</p></details>
    </div>
-   <a class="text-action" href="#contact">Start a project <svg><use href="#arr"/></svg></a>
+   <a class="text-action" data-studio-contact aria-haspopup="dialog" href="#contact">Start a project <svg><use href="#arr"/></svg></a>
   </div>
  </div>
  <section id="mobile-products" class="apps" aria-label="Mobile projects">
@@ -278,7 +278,7 @@
     <div class="outro reveal">
       <div><div class="eyeline mono"><i class="bars"></i>Start a project</div><h2>What should<br>it <em>feel like?</em></h2></div>
       <div class="reach"><p>Tell us what you want people to do. We’ll help you decide what to prototype first.</p>
-        <a class="button primary" data-studio-contact href="mailto:larion@playframe.studio">Talk to Playframe <svg><use href="#arr"/></svg></a>
+        <a class="button primary" data-studio-contact aria-haspopup="dialog" href="mailto:larion@playframe.studio">Talk to Playframe <svg><use href="#arr"/></svg></a>
         <div class="alternates"><a href="mailto:larion@playframe.studio">larion@playframe.studio</a><button id="copy-email" type="button">Copy email</button></div>
       </div>
     </div>
