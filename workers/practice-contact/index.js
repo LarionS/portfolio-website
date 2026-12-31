@@ -3,7 +3,7 @@ const recipient = "larion@playframe.studio";
 const sender = "website@forms.playframe.studio";
 const titles = { stillmere: "Stillmere Therapy", "between-us": "Between Us", fieldline: "Fieldline Psychology" };
 const paths = /^\/therapists\/(stillmere|between-us|fieldline)\/(he\/)?(about\/)?$/;
-const studioPaths = /^(?:\/|\/templates\/(?:vr-[a-z-]+-template\/)?|\/guides\/vr-steering-wheel-unreal\/)$/;
+const studioPaths = /^(?:\/|\/templates\/(?:vr-[a-z-]+-template\/)?|\/guides\/vr-steering-wheel-unreal\/|\/medical\/(?:he\/)?)$/;
 const controls = /[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u;
 const emailPattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
 

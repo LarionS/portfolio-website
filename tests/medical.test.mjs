@@ -110,7 +110,7 @@ test('the home feature and English lesson use the English video; the Hebrew less
       assert.ok(html.includes(`rel="canonical" href="https://playframe.studio${path}"`));
       assert.ok(sitemap.includes(`https://playframe.studio${path}</loc>`));
       assert.ok(html.includes(`preload="none" poster="/assets/medical/room.webp" src="${lang === 'he' ? hebrewMovie : movie}"`));
-      assert.match(html, /mailto:larion@playframe\.studio\?subject=/);
+      assert.match(html, /data-studio-contact aria-haspopup="dialog" href="mailto:larion@playframe\.studio\?subject=/);
       assert.doesNotMatch(html, /<track [^>]* default>/);
       assert.ok(html.includes(lang === 'he' ? '/assets/medical/english.vtt' : '/assets/medical/showcase-english.vtt'));
       for (const [, file] of html.matchAll(/(?:src|href|poster)="(\/[^"#?]+)/g)) {

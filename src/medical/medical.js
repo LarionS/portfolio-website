@@ -1,5 +1,9 @@
 import { medicalChapters, setupSubtitles, timestamp } from './chapters.js';
 import { bindScanDrag } from './scan-drag.js';
+import { mountStudioContact } from '../studio-contact.ts';
+import '../studio-contact.css';
+
+mountStudioContact();
 
 const lang = document.documentElement.lang;
 const video = document.querySelector('#lesson');

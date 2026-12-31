@@ -107,10 +107,10 @@ test("the studio form emails the owner and rejects an empty message or a practic
   assert.equal(mail[0].replyTo, data.email);
   assert.equal(mail[0].subject, "[Website inquiry] Playframe Studio");
   assert.ok(mail[0].text.includes(data.question));
-  for (const page of ["/", "/templates/", "/guides/vr-steering-wheel-unreal/"]) {
+  for (const page of ["/", "/templates/", "/guides/vr-steering-wheel-unreal/", "/medical/", "/medical/he/"]) {
     assert.equal((await post({ target, data: { ...data, page } })).status, 202);
   }
-  for (const changed of [{ page: valid.page }, { question: " " }, { name: "" }]) {
+  for (const changed of [{ page: valid.page }, { page: "/medical/not-a-page/" }, { question: " " }, { name: "" }]) {
     assert.equal((await post({ target, data: { ...data, ...changed } })).status, 400);
   }
   assert.equal((await post({ data })).status, 400);

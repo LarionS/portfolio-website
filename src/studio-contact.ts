@@ -1,30 +1,64 @@
 export function mountStudioContact() {
   if (document.getElementById("studio-contact-dialog")) return;
 
+  const strings = document.documentElement.lang === "he" ? {
+    "close": "סגירת טופס יצירת קשר",
+    "eyebrow": "יצירת קשר",
+    "title": "דברו עם Playframe",
+    "emailLink": "דוא״ל",
+    "name": "השם שלכם",
+    "email": "דוא״ל",
+    "message": "הודעה",
+    "send": "שליחת הודעה",
+    "privacy": "מדיניות פרטיות",
+    "invalid": "נא להזין שם והודעה.",
+    "sending": "שולח הודעה…",
+    "rate": "נא להמתין דקה לפני שליחה נוספת.",
+    "sent": "ההודעה נשלחה. תודה שפניתם אלינו!",
+    "failed": "לא ניתן היה לשלוח את ההודעה. נסו שוב או השתמשו בקישור לדוא״ל שלמעלה.",
+    "direct": "אפשרויות יצירת קשר"
+  } : {
+    "close": "Close contact form",
+    "eyebrow": "Contact",
+    "title": "Talk to Playframe",
+    "emailLink": "Email",
+    "name": "Your name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "privacy": "Privacy notice",
+    "invalid": "Please enter your name and a message.",
+    "sending": "Sending.",
+    "rate": "Please wait a minute before sending again.",
+    "sent": "Message sent. Thanks for getting in touch.",
+    "failed": "Your message could not be sent. Try again or use the email link above.",
+    "direct": "Direct contact"
+  };
+
   const dialog = document.createElement("dialog");
   dialog.id = "studio-contact-dialog";
   dialog.className = "studio-contact-dialog";
   dialog.setAttribute("aria-labelledby", "studio-contact-title");
   dialog.innerHTML = `
     <div class="studio-contact-panel">
-      <button class="studio-contact-close" type="button" aria-label="Close contact form" autofocus>×</button>
-      <p class="studio-contact-eyebrow">Contact</p>
-      <h2 id="studio-contact-title">Talk to Playframe<span>.</span></h2>
-      <nav aria-label="Direct contact">
-        <a href="tel:+66922470654">+66 92 247 0654</a>
+      <button class="studio-contact-close" type="button" aria-label="${strings.close}" autofocus>×</button>
+      <p class="studio-contact-eyebrow">${strings.eyebrow}</p>
+      <h2 id="studio-contact-title">${strings.title}<span>.</span></h2>
+      <nav aria-label="${strings.direct}">
+        <a dir="ltr" href="tel:+66922470654">+66 92 247 0654</a>
         <a href="https://www.linkedin.com/in/larion-siments-b5bb82238/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a href="mailto:larion@playframe.studio">Email</a>
+        <a href="mailto:larion@playframe.studio">${strings.emailLink}</a>
       </nav>
       <form method="post" action="/contact/send" aria-labelledby="studio-contact-title">
         <div class="studio-contact-fields">
-          <label>Your name <input name="name" autocomplete="name" maxlength="60" required></label>
-          <label>Email <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label>${strings.name} <input name="name" autocomplete="name" maxlength="60" required></label>
+          <label>${strings.email} <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
         </div>
-        <label>Message <textarea name="question" rows="4" maxlength="500" required></textarea></label>
+        <label>${strings.message} <textarea name="question" rows="4" maxlength="500" required></textarea></label>
         <div hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="studio-contact-actions">
-          <button type="submit">Send message</button>
-          <a href="/privacy/">Privacy notice</a>
+          <button type="submit">${strings.send}</button>
+          <a href="/privacy/">${strings.privacy}</a>
         </div>
         <p class="studio-contact-status" role="status"></p>
       </form>
@@ -53,12 +87,12 @@ export function mountStudioContact() {
     const name = String(fields.get("name") ?? "").trim();
     const question = String(fields.get("question") ?? "").trim();
     if (!name || !question) {
-      status.textContent = "Please enter your name and a message.";
+      status.textContent = strings.invalid;
       form.querySelector<HTMLElement>(name ? "textarea" : "input[name=name]")?.focus();
       return;
     }
     button.disabled = true;
-    status.textContent = "Sending…";
+    status.textContent = strings.sending;
     try {
       const page = window.location.pathname.replace(/\/?$/, "/");
       const response = await fetch("/contact/send", {
@@ -67,14 +101,14 @@ export function mountStudioContact() {
         body: JSON.stringify({ page, name, email: fields.get("email"), question, website: fields.get("website") }),
       });
       if (response.status === 429) {
-        status.textContent = "Please wait a minute before sending again.";
+        status.textContent = strings.rate;
         return;
       }
       if (response.status !== 202 || !(await response.json()).accepted) throw new Error();
       form.reset();
-      status.textContent = "Message sent. Thanks for getting in touch.";
+      status.textContent = strings.sent;
     } catch {
-      status.textContent = "Your message could not be sent. Try again or use the email link above.";
+      status.textContent = strings.failed;
     } finally {
       button.disabled = false;
     }
